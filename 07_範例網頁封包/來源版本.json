@@ -1,0 +1,20 @@
+{
+  "repository": "https://github.com/changyi123456/wave-optics-multimodal-course",
+  "live_site": "https://changyi123456.github.io/wave-optics-multimodal-course/",
+  "commit": "f133373488d4012ee93d76da4d56ed00b23876d9",
+  "archive_url": "https://codeload.github.com/changyi123456/wave-optics-multimodal-course/zip/f133373488d4012ee93d76da4d56ed00b23876d9",
+  "download_date": "2026-10-06",
+  "archive_sha256": "203fde59948548eb63ccaa3b641ec8abb6b381d1b6120624ecdc2ab2740bfe66",
+  "files": 77,
+  "matches_local_files": 77,
+  "differences": [],
+  "publication": {
+    "date": "2026-10-19",
+    "source": "使用者指定的 v1.4.0 資料夾",
+    "preserved_local_edits": [
+      "index.html 的導覽及區段標題文字"
+    ],
+    "unchanged_source_files": 76,
+    "note": "上方 commit 與下載校驗碼為最初來源紀錄；本次發布檔案依檔案校驗.json 核對。"
+  }
+}

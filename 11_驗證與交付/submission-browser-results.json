@@ -1,0 +1,77 @@
+{
+  "date": "2026-10-07",
+  "engine": "Installed Chrome via Playwright; Browser plugin unavailable",
+  "scope": "Offline file:// reviewer and packaging prompt workflow; no real human approval or deployment",
+  "tests": [
+    {
+      "test": "離線審核入口辨識正確送審版本，完整顯示文件與證據",
+      "passed": true
+    },
+    {
+      "test": "選取配對成果 ZIP，瀏覽器實算 SHA-256 通過",
+      "passed": true
+    },
+    {
+      "test": "選錯成果 ZIP 顯示不一致，不冒充通過",
+      "passed": true
+    },
+    {
+      "test": "兩包同層解壓後，相對連結能開啟實際網站並操作",
+      "passed": true
+    },
+    {
+      "test": "回覆預設待審，審核者／日期／範圍未填時不直接匯出",
+      "passed": true
+    },
+    {
+      "test": "JSON／Markdown 回覆含本次編號、版本、網站指紋與實際意見",
+      "passed": true
+    },
+    {
+      "test": "瀏覽器下載的回覆可直接由接收端工具校驗",
+      "passed": true
+    },
+    {
+      "test": "審核回覆草稿可重開保留，依編號與成果指紋隔離",
+      "passed": true
+    },
+    {
+      "test": "另一版本回覆不能匯入，原草稿保留",
+      "passed": true
+    },
+    {
+      "test": "相同版本回覆 JSON 可還原續填",
+      "passed": true
+    },
+    {
+      "test": "C 通過仍不提供自動發布或跨段動作",
+      "passed": true
+    },
+    {
+      "test": "390×844 手機審查入口無整頁水平溢出且可填寫",
+      "passed": true
+    },
+    {
+      "test": "plan 只有通過可明確啟動正確下一段，改退修即撤回啟動選項",
+      "passed": true
+    },
+    {
+      "test": "ui 只有通過可明確啟動正確下一段，改退修即撤回啟動選項",
+      "passed": true
+    },
+    {
+      "test": "操作者入口 A／B／C 打包指令帶入正確段落與路徑（剪貼簿擷取）",
+      "passed": true
+    },
+    {
+      "test": "已測審核與操作入口無瀏覽器錯誤",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "審核入口手機.png",
+    "審核入口桌面.png",
+    "審核回覆可填.png"
+  ]
+}

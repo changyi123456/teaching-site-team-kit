@@ -1,0 +1,18 @@
+flowchart TD
+ ENTRY["團隊操作入口：開始使用.html<br/>首次設定、三段指令、五份可填表單、MD 匯出與 JSON 備份"]
+ ENTRY --> N0
+ N0["原公版＋真實素材＋正式 UI 基準<br/>五個 skills：intake／grill me／UI／build／review"]
+ N0 --> N1
+ N1["A：work/規劃成果<br/>來源、目標、結構、素材 CSV、缺口及規劃摘要"]
+ N1 --> N2
+ N2["reviews.plan：核定規劃<br/>審核原文＋版本＋固定附件；不自動啟動 B"]
+ N2 -->|通過| N3
+ N3["B：work/UI預覽＋UI驗證<br/>HTML 外框、styles.css、page-flow.js 與代表性內容"]
+ N3 --> N4
+ N4["reviews.ui：核定 UI<br/>畫面、導覽、翻頁及操作；不自動啟動 C"]
+ N4 -->|通過| N5
+ N5["C：site＋work/成品驗證<br/>完整教材、真實元件、跨裝置測試與公開清單"]
+ N5 --> N6
+ N6["reviews.site：核定成品<br/>固定 site 與證據；不自動發布"]
+ N6 -->|通過| N7
+ N7["另行授權的發布與維護<br/>只有 site 公開；input／work／review／private 不公開"]

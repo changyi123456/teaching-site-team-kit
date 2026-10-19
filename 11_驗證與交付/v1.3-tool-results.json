@@ -1,0 +1,42 @@
+[
+  {
+    "test": "A 初始化只有規劃空表與三項待審狀態，沒有 UI 或網頁",
+    "passed": true
+  },
+  {
+    "test": "既有專案拒絕覆寫",
+    "passed": true
+  },
+  {
+    "test": "三段成果未備齊時不能產生該段提交附件",
+    "passed": true
+  },
+  {
+    "test": "A 規劃文件可独立提交與核對，不需要 HTML",
+    "passed": true
+  },
+  {
+    "test": "B 提交包含 UI、差異、驗證與固定內容快照",
+    "passed": true
+  },
+  {
+    "test": "UI 工作檔新增／刪除、證據修改及固定快照修改都能檢出",
+    "passed": true
+  },
+  {
+    "test": "C 完整網站可提交，工作審核書後續更新不污染各段快照",
+    "passed": true
+  },
+  {
+    "test": "提交與驗證工具不自動核定、不更改段落或發布狀態",
+    "passed": true
+  },
+  {
+    "test": "初始化素材 CSV 沿用正式 12 欄",
+    "passed": true
+  },
+  {
+    "test": "v1.1 指紋可讀，沒有自動遷移審核核定",
+    "passed": true
+  }
+]

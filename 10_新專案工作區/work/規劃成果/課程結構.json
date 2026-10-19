@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "note": "製作對照；正式公版不會自動讀取此檔。由 agent 依來源與核定規劃填入。",
+  "course": {
+    "id": null,
+    "title": null,
+    "subject": null,
+    "audience": null,
+    "objectives": []
+  },
+  "units": []
+}

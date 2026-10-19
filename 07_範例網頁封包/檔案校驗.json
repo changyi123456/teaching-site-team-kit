@@ -1,0 +1,389 @@
+[
+  {
+    "path": ".nojekyll",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "README.md",
+    "bytes": 250,
+    "sha256": "175e431ed298c0750fed1ba60eb39c84d74ffd3ade4ac0d893ebe7bfc20b75fe"
+  },
+  {
+    "path": "app.js",
+    "bytes": 863,
+    "sha256": "1003d37c400014a1fc3d256c436869d93d9a4f6f0326096e1e61f28436053beb"
+  },
+  {
+    "path": "backlink.css",
+    "bytes": 710,
+    "sha256": "df231a9ece732781152c47e147a5a3928b975d93d206195f513bcbcbe1106d71"
+  },
+  {
+    "path": "index.html",
+    "bytes": 13292,
+    "sha256": "e0c8ce9b2a26a738e9b5a98af9cbb4389749a6937d51026e55471a8a158fe59a",
+    "source_sha256": "fd0c307390c4653a5e13cc9546453a37e19eb42219db3d0255ae2cfd5ed94ec5",
+    "note": "2026-10-19 發布時保留既有資料夾中的首頁標題文字修訂。"
+  },
+  {
+    "path": "library/lesson-1/no-device.html",
+    "bytes": 6893,
+    "sha256": "9c5a0fa65f05783ca574abc168edbc6c7bcc303074ad73edf73475d0ea131d90"
+  },
+  {
+    "path": "library/lesson-1/student.html",
+    "bytes": 31125,
+    "sha256": "cc2c5c6bd64b10436323347d4433071e87be362363dca249ef78744909a3f4f2"
+  },
+  {
+    "path": "library/lesson-1/teacher-guide.html",
+    "bytes": 10708,
+    "sha256": "015f3975f1f318032d88568472303d377e6c47311f68b9daf927429420559623"
+  },
+  {
+    "path": "library/lesson-1/teacher-projection.css",
+    "bytes": 16098,
+    "sha256": "4314c4126577c290bc7f340ae0b12c60823f746ec635f5919e69a528ca8af84c"
+  },
+  {
+    "path": "library/lesson-1/teacher-projection.html",
+    "bytes": 23443,
+    "sha256": "b83409020a5e20470c851477450d2ff86ed47e21a4198d910bb3f00b88af4332"
+  },
+  {
+    "path": "library/lesson-1/teacher-projection.js",
+    "bytes": 9251,
+    "sha256": "8020309483518f67b67921f4b5059e468cc8b952b2a7371b82febee721144d8d"
+  },
+  {
+    "path": "library/lesson-1/worksheet.pdf",
+    "bytes": 9520392,
+    "sha256": "63c4d387f87c15297c3dbda980510b5a25729ac769903fa106310aaf42795bc7"
+  },
+  {
+    "path": "library/lesson-2/no-device.html",
+    "bytes": 7279,
+    "sha256": "028913981eeb3225df75d571d9367e0d5966927443b06eee0c1e32fc6333d2e1"
+  },
+  {
+    "path": "library/lesson-2/student.html",
+    "bytes": 19615,
+    "sha256": "03dcc4287b35ab02aac1830b86d23133802ebc5973f80937f4bff9e58fd5f4c4"
+  },
+  {
+    "path": "library/lesson-2/teacher-guide.html",
+    "bytes": 11948,
+    "sha256": "dd15998b5eaf515187226065313ec0333c0a35eb8b16a3ab873fd00f54e216de"
+  },
+  {
+    "path": "library/lesson-2/teacher-projection.html",
+    "bytes": 36715,
+    "sha256": "03182676bb8f9a5c75d7d202af2af9be9521dd08d807be3c2fea7d818708c1cc"
+  },
+  {
+    "path": "library/lesson-2/worksheet.pdf",
+    "bytes": 3679580,
+    "sha256": "67c22df4afc2e41f45b2bfd04a8a1e9e73f36c3c276ac9afcb402a6527fbc7c1"
+  },
+  {
+    "path": "library/lesson-3/no-device.html",
+    "bytes": 8726,
+    "sha256": "1f3c7e88af51ca8445259bb3b4161950fbee791e9eb3e4e84bc2fa0437ebda04"
+  },
+  {
+    "path": "library/lesson-3/student.html",
+    "bytes": 17990,
+    "sha256": "4720c42975e2792811510a020f787bff047d378611cb7cbf05391bcef4856360"
+  },
+  {
+    "path": "library/lesson-3/teacher-guide.html",
+    "bytes": 12723,
+    "sha256": "30d873b98bd305596df749eef417f6b37e82ebbe173b59da11d4a8e0e1da5adf"
+  },
+  {
+    "path": "library/lesson-3/teacher-projection.html",
+    "bytes": 34107,
+    "sha256": "a6121e3f1327b6a0ff9fb6d21b8bccded5b864560a5b1ab4e4c01b3bca1ef4d6"
+  },
+  {
+    "path": "library/lesson-3/worksheet.pdf",
+    "bytes": 7902888,
+    "sha256": "1151187b24f4a290f831ae1d77fa1c7e284c814ae1a4c8b8a35cd8eacfa6222e"
+  },
+  {
+    "path": "library/supplements/light-interference.html",
+    "bytes": 17809,
+    "sha256": "434fdda187a06aed8deff0fbfb2fcec1b0dda1b6241bc8bf09552eaa3ea930be"
+  },
+  {
+    "path": "library/supplements/thin-film.html",
+    "bytes": 28463,
+    "sha256": "3774ae2cc264e8790acc4cc590b1d990728c4142de599acb997ac05ae25cf5d8"
+  },
+  {
+    "path": "library/supplements/water-interference.html",
+    "bytes": 25816,
+    "sha256": "dec4bc0a88d5af74f6836cda12e8229d01a8ceedfd009658622dc92c26d5d270"
+  },
+  {
+    "path": "library/supplements/wave-superposition.html",
+    "bytes": 16316,
+    "sha256": "30733e10175dd1e52bd17b467f27aa7d90e7799323e9d0090cb7c6bb0911d329"
+  },
+  {
+    "path": "library/textbook/index.html",
+    "bytes": 68038,
+    "sha256": "96f308cb6292fcdcdbc883ce766fe2bbb7b82cbd8fad782985f13d3d73d9a724"
+  },
+  {
+    "path": "library/textbook/paper-book.pdf",
+    "bytes": 2601464,
+    "sha256": "af4fcabcbf2cb4b929c8715ba6691e49ecd3e3e922ab3a2b4ad0b1db632e7380"
+  },
+  {
+    "path": "media/combined.css",
+    "bytes": 50731,
+    "sha256": "073abcf1b1a5c5569f272057747ead217cf2ea870740553df9f9e49090896d46"
+  },
+  {
+    "path": "media/combined.js",
+    "bytes": 19880,
+    "sha256": "64c530dcce47635c74bcb33dee738e4c9373c72b7c7d5b19c91c13e4dad76327"
+  },
+  {
+    "path": "media/封面/干涉與繞射_封面主視覺.png",
+    "bytes": 1533018,
+    "sha256": "8b270bec1d00cdd64e24e4dcc87c9f24572b6c740b191bbb0c2d639986890cb9"
+  },
+  {
+    "path": "media/第1節/app.js",
+    "bytes": 31750,
+    "sha256": "9a6eda198a1a1270bd888c553d8e7725a8b5fa4202fa8ed3c28dbe0a7a3ed4ea"
+  },
+  {
+    "path": "media/第1節/content.js",
+    "bytes": 4687,
+    "sha256": "21b03a63f5cf6823040a474741ac2c08010c25c26a0fb83fd62ce723daabeca8"
+  },
+  {
+    "path": "media/第1節/simulations.js",
+    "bytes": 34429,
+    "sha256": "2b8094f850ee30f95a104be28a73a9c129711f08c3892bd4f3a00bdf061fe075"
+  },
+  {
+    "path": "media/第1節/styles.css",
+    "bytes": 31775,
+    "sha256": "c33e0a37cee20d4752c6d60d1063bd0fe5462a1b03f509d19efe7cfeb37d7198"
+  },
+  {
+    "path": "media/第1節/vendor/OrbitControls.r128.js",
+    "bytes": 26375,
+    "sha256": "02bb4ade710f3e607329e37a21f098bc3ac70eb6e33daf8a65e79f4db785e7b2"
+  },
+  {
+    "path": "media/第1節/vendor/THREE-LICENSE.txt",
+    "bytes": 1081,
+    "sha256": "7dddf7c5b8fd10ee654db8857d75d104b5557889aa5a91fc4ca545ea7c07062f"
+  },
+  {
+    "path": "media/第1節/vendor/three.r128.min.js",
+    "bytes": 603445,
+    "sha256": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2"
+  },
+  {
+    "path": "media/第2節/app.js",
+    "bytes": 24658,
+    "sha256": "6c336091c3e103d7f5ac19fbe0063bf87a880d2e90b54459a4ab20edd54c778b"
+  },
+  {
+    "path": "media/第2節/content.js",
+    "bytes": 1596,
+    "sha256": "8f44284d8045f6943a4bdc6e5e06840f79429fdf1d7e5f939617b535c36d84a3"
+  },
+  {
+    "path": "media/第2節/simulations.js",
+    "bytes": 15699,
+    "sha256": "4eb99f692119707f43a3d78d26649a59c255786f08099e7197c96915bdcfcb5d"
+  },
+  {
+    "path": "media/第2節/styles.css",
+    "bytes": 22075,
+    "sha256": "2f029a37b850843a2c3881d9431b6797e4d78051367e1250690ac3b3fdbdc804"
+  },
+  {
+    "path": "media/第2節/惠更斯原理_示意圖解說.png",
+    "bytes": 67097,
+    "sha256": "3eb0bccbe489943d3711ad0566ccbbc5e9874fcbf15aa2920993891ef5d2f582"
+  },
+  {
+    "path": "media/第2節/真實實驗照片/光凳器材組_Waifer-X_Cuesta-College_CC-BY-2.0.jpg",
+    "bytes": 525332,
+    "sha256": "e1893160877b72ddc9a27aa508c6fb517e05918f7f64fe2a23395682dca3909e"
+  },
+  {
+    "path": "media/第2節/真實實驗照片/光凳實際架設_Cantons-de-lEst_CC-BY-SA-4.0.jpg",
+    "bytes": 326764,
+    "sha256": "0ad12d97179a14e990a4d1343445669836f7966e55a1448fcb403fab2540c456"
+  },
+  {
+    "path": "media/第2節/真實實驗照片/單狹縫與雙狹縫實驗_Patrick_Edwin_Moran_CC-BY-SA-3.0.jpg",
+    "bytes": 273411,
+    "sha256": "b1a21e2a8bedee1ab8a7d4bc5a79f00de91836e7d6bafa34153517db01061ee2"
+  },
+  {
+    "path": "media/第2節/真實實驗照片/授權與來源.md",
+    "bytes": 4434,
+    "sha256": "88a95f7b339653079bbdb069729e17ff3e1708fcdb5b7f3959b53e30a5453f96"
+  },
+  {
+    "path": "media/第2節/真實實驗照片/楊氏雙狹縫_綠光雷射_Graham_Beards_CC-BY-SA-4.0.jpg",
+    "bytes": 51419,
+    "sha256": "d836b079d39cc8e20bbef3c1042a575d5cf7a7538e3af1371ffc4f44cbe4a251"
+  },
+  {
+    "path": "media/第2節/真實實驗照片/雙狹縫干涉_紅光實拍_Bryan-Tong-Minh_PD.jpg",
+    "bytes": 897405,
+    "sha256": "e0d88e69b68146bbd45c5830bc397a880c80c7e77f15880f395fd686aac4ac8c"
+  },
+  {
+    "path": "media/第2節/真實實驗照片/雙狹縫干涉_紅光實拍_裁切_Patrick_Edwin_Moran_CC-BY-SA-3.0.jpg",
+    "bytes": 171194,
+    "sha256": "95d041d393d591908278fbbf333ce1b8b1ca1ffd4706313c0009afa8bf60ab82"
+  },
+  {
+    "path": "media/第2節/雙狹縫實驗架設_空間位置示意.svg",
+    "bytes": 6078,
+    "sha256": "fd18b7848c81ad0222c7fc088d4d885ef2d76f93e961d88e090b75e0d15c4c22"
+  },
+  {
+    "path": "media/第2節/雙狹縫次波模型_自製題圖.png",
+    "bytes": 53861,
+    "sha256": "2df6bf2abae06dff62ebe3d4c79b7e2d9a9b15f0314b512b82c3ccdb4b88e028"
+  },
+  {
+    "path": "media/第2節/雙狹縫裝置_預測題圖.png",
+    "bytes": 41834,
+    "sha256": "19f92244c54915060917e9d9259b29037ce4584e3f60641479353100f278d22c"
+  },
+  {
+    "path": "media/第3節/app.js",
+    "bytes": 29175,
+    "sha256": "2017495c8a2c85aa97b6b20bb1b2f4dcf04cdfb246548f78c10f1c2099c24ef9"
+  },
+  {
+    "path": "media/第3節/styles.css",
+    "bytes": 19994,
+    "sha256": "aec894fbd1124488f62a6bb31aa9291438ad72f7bf7a99a0423e2f2d0495b128"
+  },
+  {
+    "path": "media/第3節/單狹縫實驗架設_空間位置示意.svg",
+    "bytes": 3531,
+    "sha256": "9490a798e340d0123f22c4c7e228325fbd90b733d2b9e94c76c44f9cca379826"
+  },
+  {
+    "path": "media/第3節/單狹縫繞射_實拍_文件用.png",
+    "bytes": 300076,
+    "sha256": "e73d4b4150c16e0b106b45d6f5af4344f609404b71e6316a8ed895dff98a29d7"
+  },
+  {
+    "path": "media/第3節/單狹縫繞射_理想圖樣.png",
+    "bytes": 31390,
+    "sha256": "9e3aa25af336e913d048145028f13171a04c8cd62a7c8b4ee5776568ee22efd7"
+  },
+  {
+    "path": "media/第3節/生活中的干涉與繞射_實拍.png",
+    "bytes": 828906,
+    "sha256": "444cdb56ad007cac7ceb5777d5c67d78ac1dc8decb67b7ab72ce966203c1a532"
+  },
+  {
+    "path": "media/第3節/真實照片/一般鏡片與抗反射鏡片_Maximilian-Schoenherr_CC0.jpg",
+    "bytes": 3874608,
+    "sha256": "331c2d5d5743ae089f50082e0b922a9923191016ed2ed4942c8642bf66aa0eec"
+  },
+  {
+    "path": "media/第3節/真實照片/光凳器材組_Waifer-X_Cuesta-College_CC-BY-2.0.jpg",
+    "bytes": 525332,
+    "sha256": "e1893160877b72ddc9a27aa508c6fb517e05918f7f64fe2a23395682dca3909e"
+  },
+  {
+    "path": "media/第3節/真實照片/光凳實際架設_Cantons-de-lEst_CC-BY-SA-4.0.jpg",
+    "bytes": 326764,
+    "sha256": "0ad12d97179a14e990a4d1343445669836f7966e55a1448fcb403fab2540c456"
+  },
+  {
+    "path": "media/第3節/真實照片/光碟繞射_Hapecko_CC-BY-SA-4.0.jpg",
+    "bytes": 1035030,
+    "sha256": "8ccf30d31561077f03cfc1f6d1ad59c98f9f12a5109455a60023d8f0d11f44f5"
+  },
+  {
+    "path": "media/第3節/真實照片/可調式單狹縫器_Jan-Krieger_CC-BY-SA-3.0.jpg",
+    "bytes": 691046,
+    "sha256": "fd20e12b20436f5d2d5126b4055e43939a3d888e1343f780548f9eaa3c042af2"
+  },
+  {
+    "path": "media/第3節/真實照片/單狹縫繞射_藍光雷射_Xyqorophibian_CC-BY-SA-4.0.jpg",
+    "bytes": 158308,
+    "sha256": "5b2e72625c5fd50816bfc1e3e141b7ab05c62db500496e657ffba23b738f8852"
+  },
+  {
+    "path": "media/第3節/真實照片/單狹縫繞射實驗架設_Luiz-Sauerbronn_PD.jpg",
+    "bytes": 23974,
+    "sha256": "ec992d9988d6910338edec45cb39ea15df45272610f56099e6e80b50eac70da8"
+  },
+  {
+    "path": "media/第3節/真實照片/教科書補充/孔雀羽毛_Bernard-Spragg_CC0.jpg",
+    "bytes": 1088840,
+    "sha256": "1aa774770f3a7be06ee6743506b3e0d82b06f33b0ebc21516b578314cf9559bf"
+  },
+  {
+    "path": "media/第3節/真實照片/教科書補充/望遠鏡繞射尖峰_ESA-Hubble_CC-BY-4.0.jpg",
+    "bytes": 376840,
+    "sha256": "677b96856f1bf30e7e4f9eed252128aeda23cf513d4fcec8ff905a3b6eec0c66"
+  },
+  {
+    "path": "media/第3節/真實照片/教科書補充/牛頓環_Ulfbastel_PD.jpg",
+    "bytes": 131619,
+    "sha256": "10a5208b26f5690b37d09922bcbd790c32b187c2b567dfbf8ee976dada2e4853"
+  },
+  {
+    "path": "media/第3節/真實照片/教科書補充/藍閃蝶_Alias0591_CC-BY-2.0.jpg",
+    "bytes": 409544,
+    "sha256": "e6fa511b32238ea4011c7f65b65bcd857ad6c46d599cee2abe5927379cd5e8ff"
+  },
+  {
+    "path": "media/第3節/真實照片/水面油膜_gambier20_CC-BY-2.0.jpg",
+    "bytes": 3109978,
+    "sha256": "43fa6f7c1590eb3a4b6a895f6df49a2ebc6cb22fcb117b333b98b587873738a8"
+  },
+  {
+    "path": "media/第3節/真實照片/肥皂泡薄膜干涉_Pksois23_CC-BY-SA-4.0.jpg",
+    "bytes": 2337320,
+    "sha256": "29a8413caa3bf0f018a5025e203e2a672e5ddcf3b51ca4c08962f3960e60816b"
+  },
+  {
+    "path": "media/第3節/真實照片/肥皂膜薄膜干涉_Yaroslav-Ulyushin_CC-BY-4.0.jpg",
+    "bytes": 567669,
+    "sha256": "d6c2231e2521c8116001fb4aeac214c4f283a3030567745cd4ed2a661c07a15e"
+  },
+  {
+    "path": "media/第3節/薄膜干涉_實拍與剖面.png",
+    "bytes": 631279,
+    "sha256": "02e45809e8bd263369e74fa8e8a5fdb026dc3828b35f2454be22f6e5e9a52b4a"
+  },
+  {
+    "path": "media/第3節/雙狹縫與單狹縫_次波源分布.png",
+    "bytes": 58041,
+    "sha256": "3419d98416816723e9f48e4886108452f378db9df89d331e0306b00f86fd5f1c"
+  },
+  {
+    "path": "og.png",
+    "bytes": 1533018,
+    "sha256": "8b270bec1d00cdd64e24e4dcc87c9f24572b6c740b191bbb0c2d639986890cb9"
+  },
+  {
+    "path": "styles.css",
+    "bytes": 15121,
+    "sha256": "a1814a6b505d4b3cf55097b8093743dc2a010e91c71d77f56be3b8b2258358cc"
+  }
+]

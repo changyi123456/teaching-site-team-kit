@@ -1,0 +1,27 @@
+[
+  {
+    "skill": "teaching-site-build",
+    "passed": true,
+    "output": "Skill is valid!"
+  },
+  {
+    "skill": "teaching-site-review",
+    "passed": true,
+    "output": "Skill is valid!"
+  },
+  {
+    "skill": "teaching-material-intake",
+    "passed": true,
+    "output": "Skill is valid!"
+  },
+  {
+    "skill": "teaching-template-ui-designer",
+    "passed": true,
+    "output": "Skill is valid!"
+  },
+  {
+    "skill": "grill-and-plan-zh-tw",
+    "passed": true,
+    "output": "Skill is valid!"
+  }
+]

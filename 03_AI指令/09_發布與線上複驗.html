@@ -1,0 +1,9 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>成品核定後：另行授權發布｜教材網站製作封裝包</title><link rel="stylesheet" href="../tools/reading.css"></head><body><nav class="top"><a href="../開始使用.html">教材網站製作封裝包</a><small>Cowork · 跨科共用 · v1.4.0</small></nav><main class="layout"><div class="docmeta">03_AI指令/09_發布與線上複驗.md · <a href="09_發布與線上複驗.md">原始 Markdown</a></div><article><h1>成品核定後：另行授權發布</h1><p>這不是第四段製作；是 C 成品驗收通過後，使用者選擇是否發布的動作。</p><button class="copy" type="button">複製這段指令</button><pre><code>請發布已核定教材網站。
+專案位置：〔填寫〕
+發布平台與精確目標：〔填寫〕
+核定成品版本：〔填寫〕
+本次授權：將上述版本的 site 發布到上述目標。
+
+先讀真實成品審核回覆、版本、reviews.site 與附件指紋，執行 verify。成品有改動、沒有通過或目標不明就指出缺件，不推測。
+以 verify_submission.py --review 審核ZIP --artifact 完整網站ZIP --reply 真實審核回覆JSON --require-approved 核對兩包與回覆。核對身分與另行發布授權後，只將該完整網站 ZIP 解壓縮內容推送至指定部署目錄；index.html 位於根目錄。沒有檔案式回覆的舊專案仍依原始證據核定，不能偽造 JSON 補通過。
+只發布核定的 site，不公開 input/work/review/private 或整個封裝包。發布後檢查正式入口、子路徑、章節、翻頁、素材、下載與核定功能，記 URL、版本、結果及回復方法。無發布能力則提供可部署成品與交接步驟，不宣稱已上線。</code></pre></article></main><script>document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const t=b.nextElementSibling.innerText;try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t)}else{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();if(!document.execCommand('copy'))throw Error();a.remove()}b.textContent='已複製'}catch{b.textContent='請選取下方文字手動複製'}}));</script></body></html>

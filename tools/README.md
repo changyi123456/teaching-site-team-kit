@@ -1,0 +1,51 @@
+# 工具說明（v1.2）
+
+工具使用 Python 3 標準函式庫，不會連線、安裝套件、核定或發布。交給 agent 執行即可。
+
+## A 段初始化
+
+```sh
+python3 tools/init_project.py --destination "/你的專案/新教材" --name "教材名稱"
+```
+
+目的地需在封裝包外且為空；已有專案只接續，不覆寫。建立工作區、規劃 JSON／CSV 空表、同一審核書及公版 manifest。**不建立網頁預覽**，B 段才從正式公版複製到 work/UI預覽。
+
+## 三段固定附件
+
+```sh
+python3 tools/fingerprint_project.py --project "/你的專案/新教材" --stage plan --version "plan-001" --output "review/submissions/plan-001"
+python3 tools/fingerprint_project.py --project "/你的專案/新教材" --stage ui --version "ui-001" --output "review/submissions/ui-001"
+python3 tools/fingerprint_project.py --project "/你的專案/新教材" --stage site --version "site-001" --output "review/submissions/site-001"
+```
+
+一次只執行本段那一行。plan 需要 work/規劃成果 的來源盤點.md、缺口與決策.md、課程結構.json、素材清單.csv、規劃摘要.md 五個非空檔。ui 需要 work/UI預覽 的 HTML，另收錄存在的 work/UI對照與差異.md、work/UI驗證。site 需要 site 的 HTML，另收錄存在的 work/成品驗證。工具只檢查檔案存在與完整性，不評判內容是否足以核定。
+
+每次使用新的 review/submissions 目錄，工具複製內容與當時審核書作固定快照並計算 SHA-256。
+
+```sh
+python3 tools/fingerprint_project.py --project "/你的專案/新教材" --verify "review/submissions/ui-001/manifest.json"
+```
+
+verify 核對目前段落檔案與固定快照的雜湊，新增／刪除／修改都會指出。工作中的審核書可繼續填 R10，不改已提交快照。這不是數位簽章或批准，真實審核回覆與版本仍是必要證據。舊 v1.1 manifest 可讀，但舊 approved 不自動轉成三段核定。
+
+## 素材與封裝檢查
+
+```sh
+python3 tools/check_materials.py --csv "/你的專案/新教材/work/規劃成果/素材清單.csv" --base "/你的專案/新教材/input"
+python3 tools/check_package.py
+```
+
+素材檢查包含正式 12 欄、素材 ID／單元／小節／類型及本機檔案；出處與實際授權、外部 URL、插入完整性及學科正確另查。封裝檢查核對 20 DOCX、77 原站檔、12 正式 UI 原件、工作版差異、連結及 skill ZIP。
+
+- `python3 tools/extract_docx.py INPUT_PATH OUTPUT.json`：只擷取正文與表格，圖片／公式另核對，不覆寫既有輸出。
+- `python3 tools/render_reading.py`：重建 Markdown 閱讀版、三段入口與圖表總覽。
+
+## v1.3 操作者工作台與可填表單
+
+`render_reading.py` 重建文件總覽、閱讀版與工作台；`render_operator.py` 將 A/B/C 原始 TXT、form-definitions.json、驗收表項目及 checklist 內嵌，離線不用 fetch。表單 HTML 舊連結導向可填入口。修改表單欄位後重建並實測備份相容性。
+
+初始化也複製空白 checklist、驗收表與送審摘要至 review。表單暫存只是瀏覽器草稿，下載檔案仍須由操作者放入專案；不更新狀態或審核決定。
+
+## v1.4 分離送審工具
+
+`package_submission.py` 產生兩個自足 ZIP 與交付清單，不依賴舊專案路徑即可轉交。`verify_submission.py` 可直接檢查 ZIP 及審核回覆，無須解壓或安裝套件。`submission-review.tpl` 是審核入口，會內嵌本次資料，支援離線回覆下載、草稿與成果 ZIP SHA-256 比對。詳見 [檔案交付說明](../13_送審與分離交付/README.md)。舊 fingerprint_project.py 保留專案內快照功能。

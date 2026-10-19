@@ -1,0 +1,74 @@
+[
+  {
+    "test": "plan 產生可獨立校驗的成果＋審核 ZIP",
+    "passed": true
+  },
+  {
+    "test": "ui 產生可獨立校驗的成果＋審核 ZIP",
+    "passed": true
+  },
+  {
+    "test": "site 產生可獨立校驗的成果＋審核 ZIP",
+    "passed": true
+  },
+  {
+    "test": "C 網站 ZIP 根目錄為 index.html，審核書／證據／填答 JSON 僅在審核包",
+    "passed": true
+  },
+  {
+    "test": "打包不修改專案狀態、不核定或發布",
+    "passed": true
+  },
+  {
+    "test": "拒絕覆寫已產生的送審資料夾",
+    "passed": true
+  },
+  {
+    "test": "缺少驗收表停止，不留下部分送審包",
+    "passed": true
+  },
+  {
+    "test": "公開網站混入 review 資料夾時拒絕打包",
+    "passed": true
+  },
+  {
+    "test": "公開網站混入環境檔時拒絕打包",
+    "passed": true
+  },
+  {
+    "test": "成果缺少靜態連結依賴時拒絕打包",
+    "passed": true
+  },
+  {
+    "test": "不沿符號連結把審核資料帶入網站包",
+    "passed": true
+  },
+  {
+    "test": "錯配另一階段成果 ZIP 能被檢出",
+    "passed": true
+  },
+  {
+    "test": "回覆編號、階段、版本、成果指紋相符才接受配對",
+    "passed": true
+  },
+  {
+    "test": "審查文件快照不符的回覆不能沿用，即使網站相同",
+    "passed": true
+  },
+  {
+    "test": "另一版本的通過回覆不能套用",
+    "passed": true
+  },
+  {
+    "test": "待審回覆不能通過 require-approved",
+    "passed": true
+  },
+  {
+    "test": "送審表單內容遭修改能被完整性校驗檢出",
+    "passed": true
+  },
+  {
+    "test": "刪除原始專案後，收件者僅靠兩個 ZIP 與附帶工具即可校驗",
+    "passed": true
+  }
+]

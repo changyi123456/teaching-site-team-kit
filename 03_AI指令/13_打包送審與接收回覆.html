@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>本段打包送審與接收回覆｜教材網站製作封裝包</title><link rel="stylesheet" href="../tools/reading.css"></head><body><nav class="top"><a href="../開始使用.html">教材網站製作封裝包</a><small>Cowork · 跨科共用 · v1.4.0</small></nav><main class="layout"><div class="docmeta">03_AI指令/13_打包送審與接收回覆.md · <a href="13_打包送審與接收回覆.md">原始 Markdown</a></div><article><h1>本段打包送審與接收回覆</h1><p>先把本段填答匯出保存到專案 review，再複製指令。入口會依 A／B／C 帶入段落與共用路徑。</p><button class="copy" type="button">複製這段指令</button><pre><code>請打包〔段落〕段已完成成果，供檔案傳遞式送審。本次只做核對與打包，不擴充功能、不代為核定或發布。
+封裝包位置：〔填寫〕
+專案位置：〔填寫〕
+送審專案代號：〔沿用既有代號，新案用簡短名稱〕
+送審版本：〔填寫，不覆寫已提交版本〕
+製作者：〔填寫〕
+
+先讀封裝包 13_送審與分離交付/README.md、本段狀態與同一份 R01–R10。確認網頁表單已匯出至專案 review，瀏覽器暫存不代表已寫入專案；不要抓舊檔冒充新填答。
+依本段核對必交成果與表單，未測寫原因。A 不需要網頁驗收，B 只驗代表性預覽，C 需完整網站、全站驗收及 review/部署交接說明.md。缺件先列出並停在目前段落，不產生假完成包、不自填通過。
+使用 tools/package_submission.py，--stage 對應 A=plan、B=ui、C=site，指定 --project、--project-id、--version、--submitter、--output；輸出到全新的 review/transfers/階段版本資料夾。只有 site 可公開，表單、原始教材與內部資料不能混入完整網站包。
+交付兩個 ZIP：本段成果＋審核資料，附交付清單。C 網站 ZIP 的 index.html 在根目錄，可供核定後推送部署；審核 ZIP 包含本次審查入口、表單、證據、回覆表及版本配對資料。
+用 verify_submission.py 核對產出的兩包。若能實際操作瀏覽器，解壓到同一層同名資料夾並開啟審查入口，確認成果與文件可開；不能操作就如實列未測，不能把讀程式當操作驗證。
+完成回報兩包路徑、送審編號、版本、檢查與限制，停在本段待審，不發布。接收真實回覆後先 --reply 校驗配對，再確認審核者原文；保存原始回覆到 review/回覆紀錄/送審編號/，更新 R10 與狀態。退修另提新版本；通過只適用該包，A／B 下一段另啟動，C 發布另授權。
+</code></pre></article></main><script>document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const t=b.nextElementSibling.innerText;try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t)}else{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();if(!document.execCommand('copy'))throw Error();a.remove()}b.textContent='已複製'}catch{b.textContent='請選取下方文字手動複製'}}));</script></body></html>

@@ -1,0 +1,218 @@
+{
+  "date": "2026-10-07",
+  "engine": "Installed Chrome via Playwright; localhost HTTP; external requests blocked",
+  "scope": "Blank official template and package docs, not a completed course or Cowork runtime",
+  "tests": [
+    {
+      "test": "主題 forest",
+      "passed": true
+    },
+    {
+      "test": "主題 blue",
+      "passed": true
+    },
+    {
+      "test": "主題 clay",
+      "passed": true
+    },
+    {
+      "test": "主題 teal",
+      "passed": true
+    },
+    {
+      "test": "主題設定重新載入保留",
+      "passed": true
+    },
+    {
+      "test": "領域切換",
+      "passed": true
+    },
+    {
+      "test": "AI 預留標示与右欄開關",
+      "passed": true
+    },
+    {
+      "test": "Escape 關閉右欄",
+      "passed": true
+    },
+    {
+      "test": "desktop 全小節／兩模式分頁完整性",
+      "passed": true,
+      "detail": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "pages_inspected": 25,
+        "clipped": [],
+        "scaled": []
+      }
+    },
+    {
+      "test": "chromebook 全小節／兩模式分頁完整性",
+      "passed": true,
+      "detail": {
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "pages_inspected": 36,
+        "clipped": [],
+        "scaled": []
+      }
+    },
+    {
+      "test": "tablet-portrait 全小節／兩模式分頁完整性",
+      "passed": true,
+      "detail": {
+        "viewport": {
+          "width": 768,
+          "height": 1024
+        },
+        "pages_inspected": 21,
+        "clipped": [],
+        "scaled": []
+      }
+    },
+    {
+      "test": "tablet-portrait 選單開關与章節選取",
+      "passed": true
+    },
+    {
+      "test": "tablet-portrait 選單選取後關閉",
+      "passed": true
+    },
+    {
+      "test": "tablet-landscape 全小節／兩模式分頁完整性",
+      "passed": true,
+      "detail": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "pages_inspected": 36,
+        "clipped": [],
+        "scaled": []
+      }
+    },
+    {
+      "test": "tablet-landscape 選單開關与章節選取",
+      "passed": true
+    },
+    {
+      "test": "tablet-landscape 選單選取後關閉",
+      "passed": true
+    },
+    {
+      "test": "phone-portrait 全小節／兩模式分頁完整性",
+      "passed": true,
+      "detail": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "pages_inspected": 33,
+        "clipped": [],
+        "scaled": []
+      }
+    },
+    {
+      "test": "phone-portrait 選單開關与章節選取",
+      "passed": true
+    },
+    {
+      "test": "phone-portrait 選單選取後關閉",
+      "passed": true
+    },
+    {
+      "test": "phone-landscape 全小節／兩模式分頁完整性",
+      "passed": true,
+      "detail": {
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "pages_inspected": 72,
+        "clipped": [],
+        "scaled": []
+      }
+    },
+    {
+      "test": "phone-landscape 選單開關与章節選取",
+      "passed": true
+    },
+    {
+      "test": "phone-landscape 選單選取後關閉",
+      "passed": true
+    },
+    {
+      "test": "長正文壓力測試完整文字與字級保留",
+      "passed": true,
+      "detail": {
+        "pages": 11,
+        "characters": 3600,
+        "exact": true,
+        "minFont": 15
+      }
+    },
+    {
+      "test": "短答離頁清空符合公版聲明",
+      "passed": true
+    },
+    {
+      "test": "正式公版四項下載可用",
+      "passed": true,
+      "detail": [
+        {
+          "url": "http://127.0.0.1:8773/05_%E5%85%B1%E7%94%A8%E7%B6%B2%E7%AB%99%E6%AF%8D%E7%89%88/site/downloads/%E6%95%99%E6%9D%90%E7%B4%A0%E6%9D%90%E5%A1%AB%E5%AF%AB%E6%A8%A1%E6%9D%BF.docx",
+          "status": 200,
+          "bytes": 12389
+        },
+        {
+          "url": "http://127.0.0.1:8773/05_%E5%85%B1%E7%94%A8%E7%B6%B2%E7%AB%99%E6%AF%8D%E7%89%88/site/downloads/%E4%BA%92%E5%8B%95%E5%85%83%E4%BB%B6%E9%9C%80%E6%B1%82%E6%A8%A1%E6%9D%BF.docx",
+          "status": 200,
+          "bytes": 10643
+        },
+        {
+          "url": "http://127.0.0.1:8773/05_%E5%85%B1%E7%94%A8%E7%B6%B2%E7%AB%99%E6%AF%8D%E7%89%88/site/downloads/%E7%B4%A0%E6%9D%90%E6%B8%85%E5%96%AE.csv",
+          "status": 200,
+          "bytes": 136
+        },
+        {
+          "url": "http://127.0.0.1:8773/05_%E5%85%B1%E7%94%A8%E7%B6%B2%E7%AB%99%E6%AF%8D%E7%89%88/site/downloads/%E4%BA%A4%E4%BB%98%E8%B3%87%E6%96%99%E5%A4%BE%E7%AF%84%E6%9C%AC.zip",
+          "status": 200,
+          "bytes": 26873
+        }
+      ]
+    },
+    {
+      "test": "閱讀入口可複製完整一鍵指令",
+      "passed": true,
+      "detail": {
+        "characters": 1299
+      }
+    },
+    {
+      "test": "三張 SVG 架構圖載入",
+      "passed": true
+    },
+    {
+      "test": "工作公版無外部網路依賴",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "test": "瀏覽器程式錯誤",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "test": "新增 UI 快捷入口可複製完整指令",
+      "passed": true,
+      "detail": {
+        "characters": 798
+      }
+    }
+  ],
+  "failures": []
+}

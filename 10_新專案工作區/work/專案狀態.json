@@ -1,0 +1,60 @@
+{
+  "schema_version": 2,
+  "package_version": "1.4.0",
+  "project_name": "待填",
+  "project_version": "draft-001",
+  "template_id": "official-template-20261007",
+  "template_manifest_sha256": null,
+  "stage": "planning",
+  "owner": "待填",
+  "updated_at": null,
+  "inputs": [],
+  "capabilities": {
+    "file_read": "unknown",
+    "file_write": "unknown",
+    "execution": "unknown",
+    "browser": "unknown",
+    "publish": "unknown"
+  },
+  "outputs": [],
+  "open_questions": [],
+  "next_action": "執行 A：整理 work/規劃成果，完成後停在規劃審核",
+  "publish_target": null,
+  "publication_authorization": null,
+  "active_segment": "plan",
+  "reviews": {
+    "plan": {
+      "decision": "pending",
+      "reviewer": null,
+      "reviewed_version": null,
+      "evidence": null,
+      "artifact_manifest": null,
+      "submission_id": null,
+      "artifact_zip_sha256": null,
+      "review_snapshot_sha256": null,
+      "reply_file": null
+    },
+    "ui": {
+      "decision": "pending",
+      "reviewer": null,
+      "reviewed_version": null,
+      "evidence": null,
+      "artifact_manifest": null,
+      "submission_id": null,
+      "artifact_zip_sha256": null,
+      "review_snapshot_sha256": null,
+      "reply_file": null
+    },
+    "site": {
+      "decision": "pending",
+      "reviewer": null,
+      "reviewed_version": null,
+      "evidence": null,
+      "artifact_manifest": null,
+      "submission_id": null,
+      "artifact_zip_sha256": null,
+      "review_snapshot_sha256": null,
+      "reply_file": null
+    }
+  }
+}

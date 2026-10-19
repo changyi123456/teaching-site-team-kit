@@ -1,0 +1,26 @@
+[
+  {
+    "test": "初始化正式公版與待審狀態",
+    "passed": true
+  },
+  {
+    "test": "既有專案拒絕覆寫",
+    "passed": true
+  },
+  {
+    "test": "提交預覽與固定審核書後指紋通過",
+    "passed": true
+  },
+  {
+    "test": "修改／新增／刪除內容可檢出；工作審核書更新不污染固定附件",
+    "passed": true
+  },
+  {
+    "test": "空白 site 不可當成品提交",
+    "passed": true
+  },
+  {
+    "test": "素材 CSV 格式／對應 ID／真實檔案與缺檔檢查",
+    "passed": true
+  }
+]

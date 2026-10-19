@@ -1,0 +1,6 @@
+interface:
+  display_name: "追問與規劃（繁中）"
+  short_description: "用繁體中文逐題追問、驗證假設並整理成可執行的決策規劃"
+  default_prompt: "使用 $grill-and-plan-zh-tw 逐題挑戰我的想法，確認後整理成可執行規劃。"
+policy:
+  allow_implicit_invocation: false

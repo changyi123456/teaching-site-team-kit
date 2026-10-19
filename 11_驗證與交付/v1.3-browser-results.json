@@ -1,0 +1,100 @@
+{
+  "date": "2026-10-07",
+  "engine": "Installed Chrome via Playwright (Browser skill unavailable)",
+  "scope": "v1.3 workbench, actual editable forms, HTTP and offline file://; not Cowork end-to-end",
+  "tests": [
+    {
+      "test": "入口載入五份可填表單，16 個驗收項目預設未測",
+      "passed": true
+    },
+    {
+      "test": "首次設定可複製／下載、共用路徑，含五個 skill 與直接讀取模式",
+      "passed": true
+    },
+    {
+      "test": "A 段共用路徑、複製與 TXT 下載和原指令相符，保留審核停點",
+      "passed": true
+    },
+    {
+      "test": "B 段共用路徑、複製與 TXT 下載和原指令相符，保留審核停點",
+      "passed": true
+    },
+    {
+      "test": "C 段共用路徑、複製與 TXT 下載和原指令相符，保留審核停點",
+      "passed": true
+    },
+    {
+      "test": "A/B/C 頁籤可使用鍵盤左右鍵",
+      "passed": true
+    },
+    {
+      "test": "舊驗收 HTML 連結開啟可填表單，輸入／選項／日期重開後保留",
+      "passed": true
+    },
+    {
+      "test": "Markdown 匯出包含實填結果、證據、多行與表格特殊字元",
+      "passed": true
+    },
+    {
+      "test": "R01–R10 可輸入、展開、新增與刪除表格列並完整匯出",
+      "passed": true
+    },
+    {
+      "test": "製作者 checklist 可勾选並匯出",
+      "passed": true
+    },
+    {
+      "test": "送審摘要可輸入與匯出",
+      "passed": true
+    },
+    {
+      "test": "審核回覆可填寫，預設待審且不啟動下一段",
+      "passed": true
+    },
+    {
+      "test": "JSON 備份包含五份表單，確認清空後可還原跨表單內容",
+      "passed": true
+    },
+    {
+      "test": "錯誤 JSON 不覆蓋現有草稿",
+      "passed": true
+    },
+    {
+      "test": "填答文字安全呈現，不作 HTML 執行",
+      "passed": true
+    },
+    {
+      "test": "390×844 手機入口及表單可填，無整頁水平溢出",
+      "passed": true
+    },
+    {
+      "test": "文件總覽搜尋仍可用",
+      "passed": true
+    },
+    {
+      "test": "三張流程與架構圖可載入",
+      "passed": true
+    },
+    {
+      "test": "五份舊表單連結全部導向相應可填表單",
+      "passed": true
+    },
+    {
+      "test": "斷網＋file:// 直接開啟可填、重開保留並下載 Markdown",
+      "passed": true
+    },
+    {
+      "test": "剪貼簿受限時展開並選取指令，提供手動複製",
+      "passed": true
+    },
+    {
+      "test": "瀏覽器禁止儲存時明確提示，JSON 下載仍保留填答",
+      "passed": true
+    },
+    {
+      "test": "所有已測操作無瀏覽器未處理錯誤",
+      "passed": true
+    }
+  ],
+  "errors": []
+}

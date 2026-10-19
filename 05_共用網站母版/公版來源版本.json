@@ -1,0 +1,84 @@
+{
+  "template_id": "official-template-20261007",
+  "retrieved_on": "2026-10-07",
+  "source_url": "https://physics-g10.myagent.tw/template/index.html#downloads",
+  "role": "使用者指定的版面與素材規格基準；原站標示提案示範版，內容及進階功能仍為佔位",
+  "files": [
+    {
+      "path": "assets/guide.js",
+      "source_url": "https://physics-g10.myagent.tw/template/assets/guide.js",
+      "bytes": 3933,
+      "sha256": "60d1a1f781f626379fdec52883c2d1d5cb1f1d61d7aee6d4d0786ad5bf2d0970"
+    },
+    {
+      "path": "assets/lucide.min.js",
+      "source_url": "https://physics-g10.myagent.tw/template/assets/lucide.min.js",
+      "bytes": 442433,
+      "sha256": "c3291ea757ff3da0fc45a41d3ff60d61da9b257314962c5cdded94ca0df05d7a"
+    },
+    {
+      "path": "assets/page-flow.js",
+      "source_url": "https://physics-g10.myagent.tw/template/assets/page-flow.js",
+      "bytes": 7361,
+      "sha256": "69a6507f778a837c1d4564c786a1f94303b5ffb46c89ff60e227c34fbead6079"
+    },
+    {
+      "path": "assets/preview.js",
+      "source_url": "https://physics-g10.myagent.tw/template/assets/preview.js",
+      "bytes": 16400,
+      "sha256": "a471dfeddd9db10be17f26b63f92d8604a201f04ec303935e34b8bb829a210dc"
+    },
+    {
+      "path": "assets/styles.css",
+      "source_url": "https://physics-g10.myagent.tw/template/assets/styles.css",
+      "bytes": 25070,
+      "sha256": "76f329f0f22b53d3daa582cae353744a4aa9b1e7d5115f819cb201fce9421238"
+    },
+    {
+      "path": "assets/template-data.js",
+      "source_url": "https://physics-g10.myagent.tw/template/assets/template-data.js",
+      "bytes": 4939,
+      "sha256": "e396f2d715580e320dad41b287279db5566ad27b5e50a888b83d0f5becced881"
+    },
+    {
+      "path": "downloads/互動元件需求模板.docx",
+      "source_url": "https://physics-g10.myagent.tw/template/downloads/互動元件需求模板.docx",
+      "bytes": 10643,
+      "sha256": "5cb5fa3fc7cad913b422282d32eccd16a0d81743592d561097117b7a2a204002"
+    },
+    {
+      "path": "downloads/交付資料夾範本.zip",
+      "source_url": "https://physics-g10.myagent.tw/template/downloads/交付資料夾範本.zip",
+      "bytes": 26873,
+      "sha256": "c355fe7c1566cd03d657e6a3a93292128726b184cbd2bef268323e7576be5424"
+    },
+    {
+      "path": "downloads/教材素材填寫模板.docx",
+      "source_url": "https://physics-g10.myagent.tw/template/downloads/教材素材填寫模板.docx",
+      "bytes": 12389,
+      "sha256": "7a5a5c28b3e786b33460baf5a56b8d69722271513474d4a7c4eac39c9fbadcca"
+    },
+    {
+      "path": "downloads/素材清單.csv",
+      "source_url": "https://physics-g10.myagent.tw/template/downloads/素材清單.csv",
+      "bytes": 136,
+      "sha256": "5d4f890199dcb1d30ad21b633971854ae61a7c4a3ac176c382a99061b199c495"
+    },
+    {
+      "path": "index.html",
+      "source_url": "https://physics-g10.myagent.tw/template/index.html",
+      "bytes": 9105,
+      "sha256": "499c310bc0a8b0740ae105887eb75e9cce6c86e9bcdf4cd12abcc35881b0d462"
+    },
+    {
+      "path": "preview.html",
+      "source_url": "https://physics-g10.myagent.tw/template/preview.html",
+      "bytes": 4221,
+      "sha256": "23b31ed6d88ebad0d35e4365ef3751f9bacb5205650bce21779f76921b8520da"
+    }
+  ],
+  "working_copy_changes": [
+    "index.html 與 preview.html 移除 Cloudflare 外站流量統計 script；不改版面與分頁程式",
+    "新增 .nojekyll，便於 GitHub Pages 靜態發布"
+  ]
+}

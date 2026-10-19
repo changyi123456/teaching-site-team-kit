@@ -1,0 +1,603 @@
+{
+  "book": {
+    "title": "教學網站規劃與審核書",
+    "filename": "教學網站規劃與審核書.md",
+    "role": "製作者整合與填寫；教師核對學科內容；審核者填核定紀錄。A、B、C 沿同一份文件。",
+    "sections": [
+      {
+        "id": "R01",
+        "title": "基本資料",
+        "fields": [
+          {
+            "id": "course",
+            "label": "教材名稱／科目／單元"
+          },
+          {
+            "id": "audience",
+            "label": "學習對象、先備條件及預計時間"
+          },
+          {
+            "id": "people",
+            "label": "資料提供者／製作者／學科確認者／審核者"
+          },
+          {
+            "id": "version",
+            "label": "文件／內容版本"
+          },
+          {
+            "id": "template",
+            "label": "公版版本",
+            "default": "official-template-20261007"
+          },
+          {
+            "id": "phase",
+            "label": "本次填寫段落",
+            "type": "select",
+            "options": [
+              "A 規劃",
+              "B UI",
+              "C 完整網站"
+            ]
+          },
+          {
+            "id": "location",
+            "label": "專案位置與使用情境",
+            "type": "textarea"
+          }
+        ]
+      },
+      {
+        "id": "R02",
+        "title": "教學目標與範圍",
+        "fields": [
+          {
+            "id": "objectives",
+            "label": "可觀察目標",
+            "type": "table",
+            "columns": [
+              "目標 ID",
+              "學生能做什麼",
+              "成功證據與判準",
+              "先備與範圍"
+            ]
+          },
+          {
+            "id": "scope",
+            "label": "本次涵蓋、延後項目及學生學習路徑",
+            "type": "textarea"
+          }
+        ]
+      },
+      {
+        "id": "R03",
+        "title": "來源、缺口與衝突",
+        "fields": [
+          {
+            "id": "sources",
+            "label": "內容來源",
+            "type": "table",
+            "columns": [
+              "來源 ID",
+              "檔名／版本／定位",
+              "採用內容",
+              "公開分類",
+              "狀態／查核人"
+            ]
+          },
+          {
+            "id": "gaps",
+            "label": "缺口或矛盾",
+            "type": "table",
+            "columns": [
+              "問題 ID",
+              "缺漏或衝突",
+              "影響目標／頁面",
+              "建議與依據",
+              "負責人／決定"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "R04",
+        "title": "網站結構與 UI",
+        "fields": [
+          {
+            "id": "structure",
+            "label": "章節、小節、導覽與學習流程",
+            "type": "textarea"
+          },
+          {
+            "id": "pages",
+            "label": "頁面／小節對照",
+            "type": "table",
+            "columns": [
+              "頁面或小節 ID",
+              "名稱／用途",
+              "目標",
+              "入口與下一步",
+              "頁型／預覽位置"
+            ]
+          },
+          {
+            "id": "ui",
+            "label": "主題、三區、翻頁、長內容處理與裝置預覽",
+            "type": "textarea",
+            "help": "A 填需求；實際預覽留 B，不把尚未做的畫面寫成已驗證。"
+          },
+          {
+            "id": "deviations",
+            "label": "UI 差異、理由、影響與核定結果",
+            "type": "textarea"
+          }
+        ]
+      },
+      {
+        "id": "R05",
+        "title": "教材、活動與評量對照",
+        "fields": [
+          {
+            "id": "alignment",
+            "label": "逐目標對照",
+            "type": "table",
+            "columns": [
+              "目標 ID",
+              "來源 ID",
+              "教材位置",
+              "活動／題目",
+              "學習證據",
+              "成功判準"
+            ]
+          },
+          {
+            "id": "content_review",
+            "label": "學科確認者、已核對內容與待決事項",
+            "type": "textarea"
+          }
+        ]
+      },
+      {
+        "id": "R06",
+        "title": "素材與互動規格",
+        "fields": [
+          {
+            "id": "materials",
+            "label": "採用素材",
+            "type": "table",
+            "columns": [
+              "素材 ID",
+              "用途／落點",
+              "實際檔案／來源",
+              "狀態",
+              "授權／署名",
+              "缺件替代"
+            ]
+          },
+          {
+            "id": "interactions",
+            "label": "主要互動",
+            "type": "table",
+            "columns": [
+              "互動 ID",
+              "教學目的",
+              "初始狀態",
+              "操作與回應",
+              "錯誤／重設／完成",
+              "手機／無設備替代"
+            ]
+          },
+          {
+            "id": "status",
+            "label": "素材 CSV 位置、未採用類型及各功能狀態",
+            "type": "textarea",
+            "help": "明確區分未選用、佔位、已實作未測、已驗證；AI、錄音、保存不是公版現成功能。"
+          }
+        ]
+      },
+      {
+        "id": "R07",
+        "title": "新增內容與待決事項",
+        "fields": [
+          {
+            "id": "new_content",
+            "label": "AI／製作者草案",
+            "type": "table",
+            "columns": [
+              "內容 ID",
+              "新增／改寫內容",
+              "原因",
+              "依據或無依據聲明",
+              "影響",
+              "審核決定"
+            ]
+          },
+          {
+            "id": "decisions",
+            "label": "本段必須解決的問題、可延後事項與期限",
+            "type": "textarea"
+          }
+        ]
+      },
+      {
+        "id": "R08",
+        "title": "公開、保存與發布規劃",
+        "fields": [
+          {
+            "id": "visibility",
+            "label": "公開／教師內部／待審內容及位置",
+            "type": "textarea"
+          },
+          {
+            "id": "data",
+            "label": "是否收集或保存資料、格式、失敗提示、匯出與清除",
+            "type": "textarea"
+          },
+          {
+            "id": "deployment",
+            "label": "發布平台、目標、負責人與授權狀態",
+            "type": "textarea"
+          },
+          {
+            "id": "dependencies",
+            "label": "外部依賴、斷網備援及範圍外功能",
+            "type": "textarea"
+          }
+        ]
+      },
+      {
+        "id": "R09",
+        "title": "成品驗收與差異",
+        "fields": [
+          {
+            "id": "verified_version",
+            "label": "本次成果位置／版本及核定基準"
+          },
+          {
+            "id": "evidence",
+            "label": "驗收表、操作紀錄與截圖位置",
+            "type": "textarea",
+            "help": "A 可填待 B／C；B 只記預覽實測；C 補完整網站。"
+          },
+          {
+            "id": "tests",
+            "label": "測試摘要",
+            "type": "table",
+            "columns": [
+              "測試 ID",
+              "步驟",
+              "預期",
+              "實際與證據",
+              "結果／修正"
+            ]
+          },
+          {
+            "id": "changes",
+            "label": "與核定規劃的差異",
+            "type": "table",
+            "columns": [
+              "差異 ID",
+              "核定內容",
+              "實際成果",
+              "理由與影響",
+              "回 A／B／留 C"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "R10",
+        "title": "審核與修訂紀錄",
+        "fields": [
+          {
+            "id": "reviews",
+            "label": "由審核者提供的實際決定",
+            "type": "table",
+            "columns": [
+              "審核類型",
+              "審核者／日期",
+              "版本／附件 manifest",
+              "決定",
+              "原文證據位置"
+            ],
+            "rows": [
+              [
+                "規劃",
+                "",
+                "",
+                "待審",
+                ""
+              ],
+              [
+                "UI",
+                "",
+                "",
+                "待審",
+                ""
+              ],
+              [
+                "成品",
+                "",
+                "",
+                "待審",
+                ""
+              ]
+            ]
+          },
+          {
+            "id": "feedback",
+            "label": "意見處理",
+            "type": "table",
+            "columns": [
+              "意見 ID",
+              "原意見",
+              "修改位置",
+              "結果與證據",
+              "是否結案"
+            ]
+          },
+          {
+            "id": "publication",
+            "label": "發布後附記：正式網址、版本、複驗、回復方式與維護人",
+            "type": "textarea",
+            "help": "沒有發布就填尚未發布；不因填表自動核定或上線。"
+          }
+        ]
+      }
+    ]
+  },
+  "acceptance": {
+    "title": "一致性與功能驗收表",
+    "filename": "一致性與功能驗收表.md",
+    "role": "製作者／開發者實測並填表，可由 AI 協助整理；教師核對學科內容；審核者依成果與證據決定。預設全部未測。",
+    "sections": [
+      {
+        "id": "基本資料",
+        "title": "本次驗收範圍",
+        "fields": [
+          {
+            "id": "project",
+            "label": "專案名稱／內容版本"
+          },
+          {
+            "id": "scope",
+            "label": "範圍",
+            "type": "select",
+            "options": [
+              "尚未開始驗收",
+              "B：代表性 UI 預覽",
+              "C：完整網站"
+            ]
+          },
+          {
+            "id": "tester",
+            "label": "實測者／核對者"
+          },
+          {
+            "id": "date",
+            "label": "測試日期",
+            "type": "date"
+          },
+          {
+            "id": "environment",
+            "label": "瀏覽器、裝置尺寸、成果位置與測試環境",
+            "type": "textarea"
+          }
+        ]
+      },
+      {
+        "id": "驗收項目",
+        "title": "逐項填實際結果與證據",
+        "fields": [
+          {
+            "id": "checks",
+            "label": "驗收紀錄",
+            "type": "acceptance"
+          }
+        ]
+      },
+      {
+        "id": "未完成與交接",
+        "title": "未測、限制與修正",
+        "fields": [
+          {
+            "id": "limits",
+            "label": "未測項目、原因、影響與負責人",
+            "type": "textarea"
+          },
+          {
+            "id": "fixes",
+            "label": "已修正與回測證據",
+            "type": "textarea"
+          },
+          {
+            "id": "review",
+            "label": "學科確認／審核者回覆的位置（非代填通過）",
+            "type": "textarea"
+          }
+        ]
+      }
+    ]
+  },
+  "checklist": {
+    "title": "製作者 checklist",
+    "filename": "製作者checklist.md",
+    "role": "製作者在送審前自查；勾選只代表自查紀錄，不是審核者核定。",
+    "sections": [
+      {
+        "id": "基本資料",
+        "title": "本次自查",
+        "fields": [
+          {
+            "id": "project",
+            "label": "專案／版本"
+          },
+          {
+            "id": "owner",
+            "label": "製作者／日期"
+          },
+          {
+            "id": "stage",
+            "label": "本次段落",
+            "type": "select",
+            "options": [
+              "A 規劃",
+              "B UI",
+              "C 完整網站"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "自查項目",
+        "title": "依本段範圍填寫",
+        "fields": [
+          {
+            "id": "items",
+            "label": "檢查清單",
+            "type": "checklist"
+          },
+          {
+            "id": "notes",
+            "label": "不適用理由、待補及未完成項目",
+            "type": "textarea"
+          }
+        ]
+      }
+    ]
+  },
+  "submission": {
+    "title": "製作者送審摘要",
+    "filename": "製作者送審摘要.md",
+    "role": "製作者整理成果給審核者；此表不包含自行填寫核定。",
+    "sections": [
+      {
+        "id": "送審摘要",
+        "title": "一段一份，附同一審核書",
+        "fields": [
+          {
+            "id": "project",
+            "label": "專案名稱"
+          },
+          {
+            "id": "stage",
+            "label": "送審段落",
+            "type": "select",
+            "options": [
+              "A 規劃",
+              "B UI",
+              "C 完整網站"
+            ]
+          },
+          {
+            "id": "owner",
+            "label": "製作者／日期"
+          },
+          {
+            "id": "version",
+            "label": "提交版本"
+          },
+          {
+            "id": "entry",
+            "label": "成果入口、固定附件 manifest 及審核書位置",
+            "type": "textarea"
+          },
+          {
+            "id": "completed",
+            "label": "本段已完成",
+            "type": "textarea"
+          },
+          {
+            "id": "evidence",
+            "label": "自查／驗收表、畫面與實測證據位置",
+            "type": "textarea"
+          },
+          {
+            "id": "pending",
+            "label": "待補、未測、限制與影響",
+            "type": "textarea"
+          },
+          {
+            "id": "decision",
+            "label": "需要教師或審核者決定的事項",
+            "type": "textarea"
+          }
+        ]
+      }
+    ]
+  },
+  "reply": {
+    "title": "審核回覆",
+    "filename": "審核回覆.md",
+    "role": "本入口是通用回覆草稿，不含固定送審配對資料。正式檔案送審請開收到的審核 ZIP 內「開始審查.html」，由審核者填寫並下載綁定版本的回覆 JSON；製作者不得代為通過。",
+    "sections": [
+      {
+        "id": "審核回覆",
+        "title": "請對照指定成果版本",
+        "fields": [
+          {
+            "id": "project",
+            "label": "專案名稱"
+          },
+          {
+            "id": "kind",
+            "label": "審核類型",
+            "type": "select",
+            "options": [
+              "規劃",
+              "UI",
+              "成品"
+            ]
+          },
+          {
+            "id": "reviewer",
+            "label": "審核者"
+          },
+          {
+            "id": "date",
+            "label": "審核日期",
+            "type": "date"
+          },
+          {
+            "id": "version",
+            "label": "審核版本與附件 manifest"
+          },
+          {
+            "id": "decision",
+            "label": "決定",
+            "type": "select",
+            "options": [
+              "待審",
+              "退修",
+              "通過"
+            ]
+          },
+          {
+            "id": "scope",
+            "label": "核定／退修範圍與理由",
+            "type": "textarea"
+          },
+          {
+            "id": "changes",
+            "label": "需修改或待補內容",
+            "type": "textarea"
+          },
+          {
+            "id": "next",
+            "label": "是否明確啟動下一段",
+            "type": "select",
+            "options": [
+              "不啟動下一段",
+              "明確啟動 B（限規劃通過）",
+              "明確啟動 C（限 UI 通過）"
+            ]
+          },
+          {
+            "id": "evidence",
+            "label": "原文或確認證據的位置",
+            "type": "textarea"
+          }
+        ]
+      }
+    ]
+  }
+}
