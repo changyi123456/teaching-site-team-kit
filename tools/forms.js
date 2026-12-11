@@ -1,14 +1,17 @@
 /* Fillable, local-only working documents. No uploads or project approval side effects. */
 (()=>{'use strict';
 const D=JSON.parse(document.getElementById('forms-data').textContent),$=s=>document.querySelector(s),KEY='teaching-kit:operator-forms:v1';
-const checks=D.acceptance,checklist=D.checklist,defs=D.definitions;
-let active='acceptance',draft,saveTimer,serial=0;
+const checks=D.acceptance,checklist=D.checklist,defs=D.definitions,planSchema=D.plan_summary;
+const planFields=[...planSchema.fields,planSchema.pending_field],planContent=new Set(['project','version','owner',...planFields.map(f=>f.id)]);
+let active='acceptance',draft,saveTimer,serial=0,planAction=0;
+const isPlan=()=>active==='submission'&&draft.forms.submission.stage==='A 規劃';
 function initial(){
- const result={schema_version:1,kit_version:'1.5.0',updated_at:null,forms:{}};
+ const result={schema_version:1,kit_version:'1.6.0',updated_at:null,forms:{}};
  for(const [id,def] of Object.entries(defs)){
   result.forms[id]={};
   for(const section of def.sections)for(const field of section.fields){
    let v=field.default||'';
+   if(field.type==='checkbox')v=false;
    if(field.type==='select')v=field.options[0];
    if(field.type==='table')v=field.rows?field.rows.map(r=>[...r]):[field.columns.map(()=> '')];
    if(field.type==='acceptance')v=Object.fromEntries(checks.map(c=>[c.id,{result:'未測',evidence:''}]));
@@ -26,7 +29,8 @@ function normalize(input){
   for(const section of def.sections)for(const f of section.fields){
    const v=source[f.id];if(v===undefined)continue;
    const text=x=>typeof x==='string'?x.slice(0,100000):'';
-   if(f.type==='table'){
+   if(f.type==='checkbox')clean.forms[id][f.id]=v===true;
+   else if(f.type==='table'){
     if(!Array.isArray(v)||v.length>250)throw Error('表格資料格式不正確');
     clean.forms[id][f.id]=v.map(r=>{if(!Array.isArray(r))throw Error('表格列格式不正確');return f.columns.map((_,i)=>text(r[i]));});
    }else if(f.type==='select'){if(f.options.includes(v))clean.forms[id][f.id]=v;}
@@ -35,10 +39,11 @@ function normalize(input){
    else clean.forms[id][f.id]=text(v);
   }
  }
+ if(clean.forms.submission.team_confirmed&&!/^[a-f0-9]{64}$/.test(clean.forms.submission.team_content_hash||''))clean.forms.submission.team_confirmed=false;
  clean.updated_at=typeof input.updated_at==='string'?input.updated_at:null;
  return clean;
 }
-const status=message=>{$('#form-status').textContent=message;};
+const status=message=>{$('#form-status').textContent=message;const bottom=$('#plan-review-status');if(bottom)bottom.textContent=message;};
 function persist(){
  clearTimeout(saveTimer);draft.updated_at=new Date().toISOString();
  try{localStorage.setItem(KEY,JSON.stringify(draft));status('已暫存在此瀏覽器 · '+new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'})+'。交接前請下載 JSON 備份。');}
@@ -51,11 +56,21 @@ function makeLabel(label,control){const wrap=node('label',undefined,'fill-field'
 function fieldControl(f,value){
  const el=document.createElement(f.type==='textarea'?'textarea':f.type==='select'?'select':'input');
  el.id='fill-'+active+'-'+f.id;el.dataset.field=f.id;
- if(el.tagName==='INPUT'){el.type=f.type==='date'?'date':'text';el.autocomplete='off';}
+ if(el.tagName==='INPUT'){el.type=f.type==='date'?'date':f.type==='checkbox'?'checkbox':'text';el.autocomplete='off';}
  if(el.tagName==='TEXTAREA')el.rows=4;
  if(f.type==='select')for(const choice of f.options){const o=node('option',choice);o.value=choice;el.append(o);}
- el.value=value||'';const target=active;
- el.addEventListener('input',()=>{draft.forms[target][f.id]=el.value;changed();});
+ if(f.type==='checkbox')el.checked=value===true;else el.value=value||'';const target=active;
+ el.addEventListener('input',()=>{draft.forms[target][f.id]=f.type==='checkbox'?el.checked:el.value;
+  if(target==='submission'){
+   planAction++;
+   if(planContent.has(f.id)){
+    draft.forms.submission.team_confirmed=false;draft.forms.submission.team_content_hash='';
+    const confirmation=$('#fill-submission-team_confirmed');if(confirmation)confirmation.checked=false;
+   }
+   if(f.id==='team_confirmed')draft.forms.submission.team_content_hash='';
+   if(f.id==='stage'){render();document.dispatchEvent(new CustomEvent('submission-stage',{detail:el.value.slice(0,1)}));}
+  }
+  changed();if(target==='submission')fitSummary();});
  return el;
 }
 function table(f){
@@ -80,23 +95,36 @@ function acceptance(){
 }
 function checklistControl(){const wrap=node('div',undefined,'editable-checklist');checklist.forEach((text,i)=>{const label=node('label'),input=node('input');input.type='checkbox';input.checked=draft.forms.checklist.items['item'+i];input.addEventListener('input',()=>{draft.forms.checklist.items['item'+i]=input.checked;changed();});label.append(input,node('span',text));wrap.append(label);});return wrap;}
 function render(){
- const def=defs[active];$('#form-picker').value=active;$('#form-role').textContent=def.role;$('#form-document-title').textContent=def.title;
+ const def=defs[active],plan=isPlan();$('#form-picker').value=active;$('#form-role').textContent=def.role;$('#form-document-title').textContent=plan?planSchema.title:def.title;
+ $('#plan-summary-tools').hidden=!plan;$('#plan-export-md').hidden=!plan;
+ $('#form-instructions').textContent=plan?'匯入 Cowork 產生的 A階段整合摘要.json，核對五項內容後，下載送審 JSON 交回 Cowork。版本與附件由工具整理。':'選表單填寫，匯出 Markdown 放入專案 review/。';
+ if(plan&&!draft.forms.submission.team_date)draft.forms.submission.team_date=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
  const container=$('#form-fields');container.replaceChildren();
- def.sections.forEach((section,i)=>{const detail=node('details',undefined,'form-section');detail.open=i===0||active==='acceptance'&&i===1;detail.append(node('summary',section.id+'　'+section.title));const fields=node('div',undefined,'form-fields');
+ def.sections.filter(s=>!s.stages||s.stages.includes(draft.forms.submission.stage)).forEach((section,i)=>{const detail=node('details',undefined,'form-section');detail.open=active==='submission'||i===0||active==='acceptance'&&i===1;detail.append(node('summary',section.id+'　'+section.title));const fields=node('div',undefined,'form-fields');
   for(const f of section.fields){
-   if(f.type==='table')fields.append(table(f));
+   if(f.type==='hidden')continue;
+   if(f.type==='checkbox'){const label=node('label',undefined,'confirmation');label.append(fieldControl(f,draft.forms[active][f.id]),node('span',f.label));fields.append(label);}
+   else if(f.type==='table')fields.append(table(f));
    else if(f.type==='acceptance')fields.append(acceptance());
    else if(f.type==='checklist')fields.append(checklistControl());
    else{const label=makeLabel(f.label,fieldControl(f,draft.forms[active][f.id]));if(f.help)label.append(node('small',f.help));fields.append(label);}
   }
+  if(plan&&section.id==='團隊核對'){const button=node('button','核對完成，下載送審 JSON','primary');button.id='export-plan-confirmed';button.type='button';button.addEventListener('click',exportPlanSummary);const note=node('p',undefined,'action-status');note.id='plan-review-status';fields.append(button,note);}
   detail.append(fields);container.append(detail);
  });
- $('#export-form').textContent='匯出這份表單 Markdown';
+ if(plan){
+  const old=defs.submission.sections.find(s=>s.id==='成果送審紀錄').fields.filter(f=>draft.forms.submission[f.id]);
+  if(old.length){const detail=node('details',undefined,'form-section');detail.append(node('summary','舊版紀錄（保留供參考）'));const p=node('div',undefined,'form-fields');for(const f of old)p.append(node('h4',f.label),node('p',draft.forms.submission[f.id]));detail.append(p);container.append(detail);}
+ }
+ $('#export-form').textContent=plan?'核對完成，下載送審 JSON':'匯出這份表單 Markdown';
+ requestAnimationFrame(fitSummary);
 }
+function fitSummary(){if(!isPlan())return;for(const f of planFields){const el=$('#fill-submission-'+f.id);if(el){el.style.height='auto';el.style.height=Math.min(600,Math.max(130,el.scrollHeight+2))+'px';}}}
+window.addEventListener('resize',fitSummary);
 const safeCell=value=>String(value||'〔未填〕').replace(/\|/g,'\\|').replace(/\r?\n/g,'<br>');
 function markdown(){
  const def=defs[active],values=draft.forms[active];const lines=['# '+def.title,'',def.role,'','本檔為填寫紀錄；不因匯出自動核定、啟動下一段或發布。',''];
- for(const section of def.sections){lines.push('## '+section.id+' '+section.title,'');for(const f of section.fields){const v=values[f.id];
+ for(const section of def.sections.filter(s=>!s.stages||s.stages.includes(draft.forms.submission.stage))){lines.push('## '+section.id+' '+section.title,'');for(const f of section.fields){if(f.type==='hidden')continue;const v=values[f.id];
   if(f.type==='table'){lines.push('### '+f.label,'','| '+f.columns.join(' | ')+' |','| '+f.columns.map(()=> '---').join(' | ')+' |');for(const row of v)lines.push('| '+row.map(safeCell).join(' | ')+' |');lines.push('');}
   else if(f.type==='acceptance'){lines.push('| ID | 檢查項目 | 預期 | 實際結果 | 證據／理由與修正 |','|---|---|---|---|---|');for(const c of checks)lines.push('| '+[c.id,c.title,c.expected,v[c.id].result,v[c.id].evidence].map(safeCell).join(' | ')+' |');lines.push('');}
   else if(f.type==='checklist'){checklist.forEach((x,i)=>lines.push('- ['+(v['item'+i]?'x':' ')+'] '+x));lines.push('');}
@@ -105,17 +133,71 @@ function markdown(){
  return lines.join('\n');
 }
 function download(name,text,type){const url=URL.createObjectURL(new Blob([text],{type})),a=node('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-function choose(id,scroll=true){if(!defs[id])return;active=id;render();try{history.replaceState(null,'','#form-'+id);}catch{}if(scroll)$('#forms').scrollIntoView({behavior:'auto',block:'start'});}
-function route(){const m=location.hash.match(/^#form-(book|acceptance|checklist|submission|reply)$/);if(m)choose(m[1]);}
+function choose(id,scroll=true){if(!defs[id])return;active=id;render();if(id==='submission')document.dispatchEvent(new CustomEvent('submission-stage',{detail:draft.forms.submission.stage.slice(0,1)}));try{history.replaceState(null,'','#form-'+id);}catch{}if(scroll)$('#forms').scrollIntoView({behavior:'auto',block:'start'});}
+function route(){const m=location.hash.match(/^#form-(book|acceptance|checklist|submission|reply)(?:-([ABC]))?$/);if(m){if(m[1]==='submission'&&m[2])draft.forms.submission.stage={A:'A 規劃',B:'B UI',C:'C 完整網站'}[m[2]];choose(m[1]);}}
+const planClean=v=>{if(typeof v!=='string')throw Error('摘要欄位必須是文字。');return v.replace(/\r\n?/g,'\n').trim();};
+function planPayload(raw){
+ if(!raw||raw.schema_version!==1||raw.kind!==planSchema.kind)throw Error('請選擇 Cowork 產生的 A階段整合摘要.json；全部表單備份請使用「還原備份」。');
+ const data={schema_version:1,kind:planSchema.kind};
+ for(const k of ['project','version','owner']){data[k]=planClean(raw[k]??'');if(!data[k]||['〔填寫〕','待填','TODO'].includes(data[k]))throw Error('請由 Cowork 補齊教材名稱、提交版本與整合製作者。');}
+ if(!raw.summary||typeof raw.summary!=='object')throw Error('缺少五項整合摘要。');
+ data.summary={};for(const f of planFields){let value=planClean(raw.summary[f.id]??'');if(f.id==='pending_decisions'&&!value)value='無';if(!value||['〔填寫〕','待填','TODO'].includes(value))throw Error('請補齊「'+f.title+'」。');data.summary[f.id]=value;}
+ return data;
+}
+async function planHash(data){
+ if(!globalThis.crypto?.subtle)throw Error('此瀏覽器無法產生送審指紋；請改用 HTTPS 工作台或支援的離線瀏覽器。');
+ return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(data))))).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+function planDate(value){if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;const d=new Date(value+'T00:00:00Z');return !Number.isNaN(d.getTime())&&d.toISOString().slice(0,10)===value;}
+async function planData(requireTeam){
+ const v=draft.forms.submission,token=planAction;
+ const data=planPayload({schema_version:1,kind:planSchema.kind,project:v.project,version:v.version,owner:v.owner,summary:Object.fromEntries(planFields.map(f=>[f.id,v[f.id]]))});
+ data.team_review={status:'pending',reviewer:'',reviewed_at:'',content_sha256:''};
+ if(requireTeam&&!v.team_confirmed)throw Error('請先核對五項內容，填核對人與日期，並勾選團隊核對確認。');
+ if(v.team_confirmed){
+  const reviewer=planClean(v.team_reviewer||''),when=v.team_date||'';
+  if(!reviewer||!planDate(when))throw Error('請填團隊核對人與有效核對日期。');
+  const hash=await planHash(planPayload(data));if(token!==planAction)throw Error('摘要剛有變更，請核對目前內容後再下載。');
+  if(v.team_content_hash&&v.team_content_hash!==hash){v.team_confirmed=false;v.team_content_hash='';const checkbox=$('#fill-submission-team_confirmed');if(checkbox)checkbox.checked=false;persist();throw Error('摘要與儲存的核對紀錄不符，請重新核對並勾選確認。');}
+  data.team_review={status:'checked',reviewer,reviewed_at:when,content_sha256:hash};v.team_content_hash=hash;
+ }
+ return data;
+}
+function planMarkdown(data){
+ const r=data.team_review,lines=['# '+planSchema.title,'','教材／專案：'+data.project,'提交版本：'+data.version,'整合製作者：'+data.owner,'','本摘要說明整合後的教學與網站規劃；A 階段功能為預計需求。',''];
+ planFields.forEach((f,i)=>lines.push('## '+(i+1)+'. '+f.title,'',data.summary[f.id],''));
+ lines.push('## 團隊核對','','核對狀態：'+(r.status==='checked'?'已核對，可送審':'待團隊核對'),'核對人／日期：'+(r.status==='checked'?r.reviewer+'／'+r.reviewed_at:'尚未核對'),'','團隊核對僅確認整合摘要，正式規劃核定仍由審核者回覆；不自動啟動 B。','');return lines.join('\n');
+}
+$('#import-plan-summary').addEventListener('change',async e=>{
+ const file=e.target.files[0];e.target.value='';if(!file)return;const token=++planAction;
+ try{
+  if(file.size>2*1024*1024)throw Error('摘要 JSON 需小於 2 MB。');
+  const raw=JSON.parse((await file.text()).replace(/^\uFEFF/,'')),data=planPayload(raw),review=raw.team_review||{};
+  if(!['pending','checked'].includes(review.status||'pending'))throw Error('團隊核對狀態不正確。');
+  if(review.status==='checked'){
+   if(!planClean(review.reviewer||'')||!planDate(review.reviewed_at||''))throw Error('已核對摘要缺少核對人或日期。');
+   if(review.content_sha256!==await planHash(data))throw Error('這份已核對摘要的內容已變更，請取得正確版本。');
+  }
+  if(token!==planAction)return;
+  if(planFields.some(f=>draft.forms.submission[f.id]&&draft.forms.submission[f.id]!=='無')&&!confirm('要以此份 Cowork 摘要取代目前的 A 摘要草稿嗎？其他表單會保留。'))return;
+  const target=draft.forms.submission;Object.assign(target,{project:data.project,version:data.version,owner:data.owner,stage:'A 規劃'},data.summary,
+   {team_confirmed:review.status==='checked',team_reviewer:review.status==='checked'?review.reviewer:'',team_date:review.status==='checked'?review.reviewed_at:'',team_content_hash:review.status==='checked'?review.content_sha256:''});
+  choose('submission',false);persist();status(review.status==='checked'?'已匯入核對後摘要；如有修正，需重新勾選核對並下載 JSON。':'已匯入 Cowork 的五項摘要；請逐項核對，填核對人與日期，確認後下載送審 JSON。');
+ }catch(error){status('摘要匯入失敗：'+error.message+' 原草稿保留。');}
+});
+$('#plan-export-md').addEventListener('click',async()=>{try{const data=await planData(false);download('規劃摘要.md',planMarkdown(data),'text/markdown;charset=utf-8');status('已準備規劃摘要.md（閱讀用）。正式送審請下載核對後 JSON 交回 Cowork。');}catch(e){status(e.message);}});
 try{const stored=localStorage.getItem(KEY);draft=stored?normalize(JSON.parse(stored)):initial();if(stored)status('已還原此瀏覽器中的草稿。請核對專案與版本，再繼續填寫。');else status('尚未填寫；輸入後會嘗試自動暫存。');}
 catch{draft=initial();status('無法讀取本機草稿；目前為空白表單。若有 JSON 備份可匯入還原。');}
 for(const [id,def] of Object.entries(defs)){const option=node('option',def.title);option.value=id;$('#form-picker').append(option);}
 $('#form-picker').addEventListener('change',e=>choose(e.target.value,false));
 $('#save-forms').addEventListener('click',persist);
-$('#export-form').addEventListener('click',()=>{persist();let filename=defs[active].filename;if(active==='reply')filename='審核回覆_'+draft.forms.reply.kind+'.md';download(filename,markdown(),'text/markdown;charset=utf-8');status('已準備 '+filename+' 下載。請將檔案放入專案 review，並交由相應負責人確認。');});
+async function exportPlanSummary(){try{const data=await planData(true);persist();download(planSchema.filename,JSON.stringify(data,null,2)+'\n','application/json');status('已準備核對後的 A階段整合摘要.json；請交回 Cowork，存入 work/規劃成果，再產生規劃摘要與送審包。');}catch(e){status(e.message);}}
+$('#export-form').addEventListener('click',async()=>{
+ if(isPlan()){await exportPlanSummary();return;}
+ persist();let filename=defs[active].filename;if(active==='reply')filename='審核回覆_'+draft.forms.reply.kind+'.md';download(filename,markdown(),'text/markdown;charset=utf-8');status('已準備 '+filename+' 下載。請將檔案放入專案 review，並交由相應負責人確認。');});
 $('#backup-forms').addEventListener('click',()=>{persist();download('團隊表單備份.json',JSON.stringify(draft,null,2),'application/json');status('已準備 JSON 備份下載，包含五份表單；可交接或在本入口還原。');});
-$('#import-forms').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const token=++serial;try{if(f.size>5*1024*1024)throw Error('備份需小於 5 MB');const parsed=normalize(JSON.parse(await f.text()));if(token!==serial)return;if(!confirm('匯入將取代目前這五份表單的草稿。若有未備份資料，請先取消並下載備份。是否繼續？'))return;clearTimeout(saveTimer);draft=parsed;render();persist();status('已匯入備份；請核對專案、版本與原審核證據。');}catch(error){status('匯入失敗：'+error.message+'。原本的草稿已保留。');}});
-$('#new-forms').addEventListener('click',()=>{if(!confirm('要建立空白草稿嗎？目前五份表單將清空，請先下載 JSON 備份。'))return;serial++;clearTimeout(saveTimer);draft=initial();render();persist();status('已建立空白草稿；先前下載的 JSON 備份仍可還原。');});
+$('#import-forms').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const token=++serial;try{if(f.size>5*1024*1024)throw Error('備份需小於 5 MB');const parsed=normalize(JSON.parse(await f.text()));if(token!==serial)return;if(!confirm('匯入將取代目前這五份表單的草稿。若有未備份資料，請先取消並下載備份。是否繼續？'))return;planAction++;clearTimeout(saveTimer);draft=parsed;render();if(active==='submission')document.dispatchEvent(new CustomEvent('submission-stage',{detail:draft.forms.submission.stage.slice(0,1)}));persist();status('已匯入備份；請核對專案、版本與原審核證據。');}catch(error){status('匯入失敗：'+error.message+'。原本的草稿已保留。');}});
+$('#new-forms').addEventListener('click',()=>{if(!confirm('要建立空白草稿嗎？目前五份表單將清空，請先下載 JSON 備份。'))return;serial++;planAction++;clearTimeout(saveTimer);draft=initial();render();if(active==='submission')document.dispatchEvent(new CustomEvent('submission-stage',{detail:'A'}));persist();status('已建立空白草稿；先前下載的 JSON 備份仍可還原。');});
 window.addEventListener('hashchange',route);
 window.addEventListener('pagehide',()=>{clearTimeout(saveTimer);try{localStorage.setItem(KEY,JSON.stringify(draft));}catch{}});
 render();route();

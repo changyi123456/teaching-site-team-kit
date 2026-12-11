@@ -4,14 +4,14 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="團隊教材網站製作：準備教材、選擇 A 規劃／B UI／C 完整網站，再複製指令。"><title>團隊工作台｜教材網站製作</title>
   <link rel="icon" href="tools/team-icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="tools/operator.css">
+  <link rel="stylesheet" href="tools/operator.css?v=1.6.0">
   <script id="operator-data" type="application/json">__OPERATOR_DATA__</script>
   <script id="forms-data" type="application/json">__FORMS_DATA__</script>
-  <script src="tools/operator.js" defer></script><script src="tools/forms.js" defer></script>
+  <script src="tools/operator.js?v=1.6.0" defer></script><script src="tools/forms.js?v=1.6.0" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">跳至操作內容</a>
-<header class="topbar"><a class="brand" href="#workflow">教材網站・團隊工作台</a><span>v1.5.0 · 範例更新 2026.12.11</span><a class="library-link" href="文件總覽.html">完整文件</a></header>
+<header class="topbar"><a class="brand" href="#workflow">教材網站・團隊工作台</a><span>v1.6.0 · 範例更新 2026.12.11</span><a class="library-link" href="文件總覽.html">完整文件</a></header>
 <div class="workbench">
   <aside class="rail" aria-label="工作台導覽">
     <div class="rail-title">這次要做什麼？</div>
@@ -22,7 +22,7 @@
     <section class="intro" id="start" data-screen="work" aria-labelledby="intro-title">
       <p class="eyebrow">把教材做成網站，從這裡開始</p><h1 id="intro-title">選一段，複製指令。</h1>
       <p class="lead">先下載並解壓縮，讓 Cowork 讀取封裝包與教材。</p>
-      <div class="quick-actions"><a class="download-kit" id="kit-download" href="downloads/teaching-site-kit-v1.5.0.zip" download>下載最新工作包</a><a href="#resources">看最新教學範例 ↗</a></div>
+      <div class="quick-actions"><a class="download-kit" id="kit-download" href="downloads/teaching-site-kit-v1.6.0.zip" download>下載最新工作包</a><a href="#resources">看最新教學範例 ↗</a></div>
       <p class="small">第一次使用，先完成<a href="#setup">首次設定</a>；已設定可直接選下方段落。</p>
       <details class="project-settings"><summary>填入資料夾位置（選填，會帶入指令）</summary><div class="settings-fields">
         <label>封裝包位置<input id="kit-path" type="text" autocomplete="off" placeholder="解壓縮後的資料夾"></label>
@@ -43,7 +43,7 @@
         <div class="review-stop"><b id="stage-stop-title"></b><p id="stage-stop-body"></p></div>
         <details id="prompt-details"><summary>查看完整指令</summary><label class="sr-only" for="prompt-preview">本段完整指令</label><textarea id="prompt-preview" readonly spellcheck="false" rows="16"></textarea><a id="original-prompt-link" href="03_AI指令/A_一鍵規劃.html">閱讀指令說明</a></details>
         <details class="stage-more"><summary>本段要交的檔案與參考文件</summary><div class="work-columns"><section><h4>完成後交付</h4><ul id="stage-deliverables" class="deliverable-list"></ul></section><section><h4>需要時查閱</h4><ul id="stage-reading" class="link-list"></ul></section></div></details>
-        <p class="stage-next"><a href="#form-submission">填寫送審摘要</a><a href="#review">打包與送審 →</a></p>
+        <p class="stage-next"><a href="#form-submission-A" data-submission-link>核對五項整合摘要</a><a href="#review">打包與送審 →</a></p>
       </div>
       <p id="action-status" class="action-status" role="status" aria-live="polite"></p>
       <noscript><p>請直接開啟 <a href="03_AI指令/A_一鍵規劃.html">A 規劃</a>、<a href="03_AI指令/B_一鍵UI製作.html">B UI</a>、<a href="03_AI指令/C_一鍵完整網站.html">C 完整網站</a>，手動複製指令。</p></noscript>
@@ -71,9 +71,10 @@
 
     <section id="forms" data-screen="forms" aria-labelledby="forms-title">
       <p class="eyebrow">製作者填寫，審核者決定</p><h1 id="forms-title">填寫與匯出</h1>
-      <p>選表單填寫，匯出 Markdown 放入專案 <code>review/</code>。</p>
+      <p id="form-instructions">選表單填寫，匯出 Markdown 放入專案 review/。</p>
+      <div id="plan-summary-tools" class="plan-intake" hidden><strong>1　匯入 Cowork 摘要　→　2　團隊核對　→　3　下載送審 JSON</strong><label class="fill-field"><span>選擇 Cowork 產生的 A階段整合摘要.json</span><input id="import-plan-summary" type="file" accept=".json,application/json"></label><p class="small">只更新本份 A 摘要，其他表單保留。草稿核對不等於正式規劃核定。</p></div>
       <label class="fill-field form-choice"><span>選擇表單</span><select id="form-picker"></select></label>
-      <div class="form-toolbar"><button class="primary" id="export-form" type="button">匯出這份表單 Markdown</button><button class="secondary" id="save-forms" type="button">暫存草稿</button><button class="secondary" id="backup-forms" type="button">下載 JSON 備份</button></div>
+      <div class="form-toolbar"><button class="primary" id="export-form" type="button">匯出這份表單 Markdown</button><button class="secondary" id="plan-export-md" type="button" hidden>下載摘要 Markdown（閱讀用）</button><button class="secondary" id="save-forms" type="button">暫存草稿</button><button class="secondary" id="backup-forms" type="button">下載 JSON 備份</button></div>
       <details class="backup-options"><summary>還原備份／建立空白草稿</summary><label class="fill-field"><span>選擇工作台匯出的 JSON 備份</span><input id="import-forms" type="file" accept=".json,application/json"></label><button class="text-button" id="new-forms" type="button">建立空白草稿</button><p class="small">每個瀏覽器保留一組草稿；交接或換專案前請先備份。正式審核回覆使用審核包內「開始審查.html」。</p></details>
       <p id="form-status" class="action-status" role="status" aria-live="polite"></p>
       <h2 id="form-document-title"></h2><p id="form-role" class="review-stop"></p><div id="form-fields"></div>
@@ -82,7 +83,7 @@
 
     <section id="review" data-screen="review" aria-labelledby="review-title">
       <p class="eyebrow">每一段完成後</p><h1 id="review-title">打包、送審、等回覆</h1>
-      <ol class="simple-steps"><li>製作者填<a href="#form-submission">送審摘要</a>；B、C 再附<a href="#form-acceptance">驗收結果</a>。</li><li>匯出表單至專案 <code>review/</code>，複製本段打包指令給 Cowork。</li><li>交付「成果 ZIP＋審核 ZIP」。審核者開啟「開始審查.html」回覆。</li></ol>
+      <ol class="simple-steps"><li>A 先<a href="#form-submission-A" data-submission-link>核對五項整合摘要</a>；B、C 填送審摘要並附<a href="#form-acceptance">驗收結果</a>。</li><li>A 將核對後的 JSON 交回 Cowork；B、C 匯出表單到 review/，再複製本段打包指令。</li><li>交付「成果 ZIP＋審核 ZIP」。審核者開啟「開始審查.html」回覆。</li></ol>
       <p class="review-stop">目前選擇：<strong id="review-stage">A 規劃</strong>。請先在<a href="#workflow">開始製作</a>確認本次段落。</p>
       <div class="form-toolbar"><button class="primary" type="button" id="copy-package">複製本段打包送審指令</button><button class="secondary" id="copy-submission" type="button">複製送審摘要格式</button></div>
       <p id="review-status" class="action-status" role="status" aria-live="polite"></p>

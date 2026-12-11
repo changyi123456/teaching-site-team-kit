@@ -58,6 +58,21 @@ for name in ['A_一鍵規劃','B_一鍵UI製作','C_一鍵完整網站','0_首�
  if txt not in md:errors.append('TXT and Markdown prompt differ: '+name)
 for d in CONFIG['documents']:
  if 'href="'+example['root']+'/'+d['path']+'"' not in portal:errors.append('Missing exact example download on operator page: '+d['path'])
+from plan_summary import SCHEMA, FIELDS
+form_definitions=json.loads((root/'tools/form-definitions.json').read_text())
+form_fields=[f for s in form_definitions['submission']['sections'] for f in s['fields']]
+for field in FIELDS:
+ matches=[f for f in form_fields if f['id']==field['id']]
+ if len(matches)!=1 or matches[0]['label']!=field['title'] or matches[0].get('help')!=field['help']:errors.append('A summary form contract differs: '+field['id'])
+embedded_forms=re.search(r'<script id="forms-data" type="application/json">(.*?)</script>',portal,re.S)
+if not embedded_forms:errors.append('No embedded form definitions')
+else:
+ form_data=json.loads(embedded_forms[1])
+ if form_data['definitions']!=form_definitions or form_data.get('plan_summary')!=SCHEMA:errors.append('Stale A summary schema or embedded form definitions')
+scaffold=json.loads((root/'10_新專案工作區/work/規劃成果/A階段整合摘要.json').read_text())
+if scaffold.get('kind')!=SCHEMA['kind'] or set(scaffold.get('summary',{}))!={f['id'] for f in FIELDS} or scaffold.get('team_review',{}).get('status')!='pending':errors.append('A summary scaffold differs from current contract')
+stats['a_summary_fields']=len(SCHEMA['fields'])
+if len(SCHEMA['fields'])!=5:errors.append('A summary must contain exactly five core fields')
 template=root/'05_共用網站母版'
 official=json.loads((template/'公版來源版本.json').read_text())
 for r in official['files']:

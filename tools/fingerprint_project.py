@@ -6,6 +6,7 @@ import json
 import shutil
 from datetime import datetime, timezone
 from pathlib import Path
+from plan_summary import validate_snapshot
 
 def digest(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -72,6 +73,7 @@ def main():
             required=['來源盤點.md','缺口與決策.md','課程結構.json','素材清單.csv','規劃摘要.md']
             if any(not (base/name).is_file() or not (base/name).stat().st_size for name in required):
                 raise ValueError('Required planning outputs are missing or empty.')
+            validate_snapshot(base, version=a.version)
         elif not content or not any(p.suffix == '.html' for p in content):
             raise ValueError('No HTML content to submit.')
         roots=[root_name]

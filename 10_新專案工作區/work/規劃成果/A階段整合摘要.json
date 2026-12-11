@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "kind": "teaching-plan-summary",
+  "project": "",
+  "version": "",
+  "owner": "",
+  "summary": {
+    "content_structure": "",
+    "teaching_flow": "",
+    "learning_tasks": "",
+    "media_scripts": "",
+    "web_interactions": "",
+    "pending_decisions": ""
+  },
+  "team_review": {
+    "status": "pending",
+    "reviewer": "",
+    "reviewed_at": "",
+    "content_sha256": ""
+  }
+}

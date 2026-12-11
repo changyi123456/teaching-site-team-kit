@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "kind": "teaching-plan-summary",
+  "title": "A 階段：教材整合與網站規劃摘要",
+  "filename": "A階段整合摘要.json",
+  "fields": [
+    {"id": "content_structure", "title": "教材內容架構", "help": "整合哪些核心概念？章節順序、適用對象與先備為何？哪些放課堂、哪些供課後學習？"},
+    {"id": "teaching_flow", "title": "教學活動安排", "help": "學習流程如何推進？各階段教師與學生做什麼？概略時間如何安排？"},
+    {"id": "learning_tasks", "title": "學習單／學習活動", "help": "學生完成哪些題目或任務、留下什麼作答或成果？如何對應學習目標並判斷是否學會？"},
+    {"id": "media_scripts", "title": "多模態素材與腳本", "help": "各教學環節使用哪些素材？畫面或操作順序如何？列出代表性檔名或素材 ID，區分已有、待補與待製作。"},
+    {"id": "web_interactions", "title": "網站架構與互動功能", "help": "入口與各頁如何串接？學生操作後網站如何回應？若採用作答保存或匯出，說明預計行為；A 階段記需求，實作與測試留 B、C。"}
+  ],
+  "pending_field": {"id": "pending_decisions", "title": "待補內容與需要審核者決定的事項", "help": "只列會影響本次規劃的缺件、衝突與需決定事項；沒有則寫「無」。"}
+}

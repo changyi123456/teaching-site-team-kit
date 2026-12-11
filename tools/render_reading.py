@@ -24,7 +24,7 @@ def inline(s,source):
 copyjs="""<script>document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const t=b.nextElementSibling.innerText;try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t)}else{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();if(!document.execCommand('copy'))throw Error();a.remove()}b.textContent='已複製'}catch{b.textContent='請選取下方文字手動複製'}}));</script>"""
 def shell(title,body,base):
  css=rel(root/'tools/reading.css',base);home=rel(root/'開始使用.html',base)
- return '<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+html.escape(title)+'｜教材網站製作封裝包</title><link rel="icon" href="'+rel(root/'tools/team-icon.svg',base)+'" type="image/svg+xml"><link rel="stylesheet" href="'+css+'"></head><body><nav class="top"><a href="'+home+'">教材網站製作封裝包</a><small>Cowork · 跨科共用 · v1.5.0</small></nav><main class="layout">'+body+'</main>'+copyjs+'</body></html>'
+ return '<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+html.escape(title)+'｜教材網站製作封裝包</title><link rel="icon" href="'+rel(root/'tools/team-icon.svg',base)+'" type="image/svg+xml"><link rel="stylesheet" href="'+css+'"></head><body><nav class="top"><a href="'+home+'">教材網站製作封裝包</a><small>Cowork · 跨科共用 · v1.6.0</small></nav><main class="layout">'+body+'</main>'+copyjs+'</body></html>'
 def markdown(text,source):
  lines=text.splitlines();out=[];i=0
  while i<len(lines):

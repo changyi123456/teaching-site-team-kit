@@ -6,13 +6,14 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit, unquote
 from verify_submission import verify
+from plan_summary import validate_snapshot, FIELDS
 
 TOOLS = Path(__file__).resolve().parent
 STAGES = {'plan': ('A', '規劃成果', 'work/規劃成果'), 'ui': ('B', 'UI預覽', 'work/UI預覽'), 'site': ('C', '完整網站', 'site')}
 COMMON = ['教學網站規劃與審核書.md', '製作者checklist.md', '製作者送審摘要.md']
 IGNORED = {'.DS_Store', '__MACOSX', '__pycache__', '.git'}
 INTERNAL = {'input', 'private', 'review', 'work', 'node_modules', '.codex', '.claude'}
-PRIVATE_NAMES = set(COMMON + ['一致性與功能驗收表.md', '團隊表單備份.json', '專案狀態.json', '審核回覆.json'])
+PRIVATE_NAMES = set(COMMON + ['一致性與功能驗收表.md', '團隊表單備份.json', '專案狀態.json', '審核回覆.json', 'A階段整合摘要.json', '規劃摘要.md'])
 
 
 def sha(data): return hashlib.sha256(data).hexdigest()
@@ -109,13 +110,24 @@ def main():
         if args.stage == 'plan':
             for n in ['來源盤點.md', '缺口與決策.md', '課程結構.json', '素材清單.csv', '規劃摘要.md']:
                 if not content.get(n, b'').strip(): raise ValueError('Planning output missing or empty: ' + n)
+            plan_summary = validate_snapshot(base, version=args.version)
             entry = '規劃摘要.md'; roots = []
         else:
             entry = 'preview.html' if args.stage=='ui' and 'preview.html' in content else 'index.html'
             if entry not in content: raise ValueError('Artifact requires ' + entry)
             roots = check_links(content)
         review_content = {}; documents = []; attachments = []
-        names = COMMON + (['一致性與功能驗收表.md'] if args.stage!='plan' else [])
+        if args.stage == 'plan':
+            target = '審查文件/A階段教材整合摘要.md'
+            review_content[target] = content['規劃摘要.md']
+            documents.append({'title': 'A 階段：五項整合摘要（先讀）', 'path': target,
+                              'text': content['規劃摘要.md'].decode('utf-8'), 'primary': True,
+                              'summary_sections': [{'title': f['title'], 'text': plan_summary['summary'][f['id']]} for f in FIELDS],
+                              'summary_meta': '教材：' + plan_summary['project'] + '　版本：' + plan_summary['version'] +
+                                  '　團隊核對：' + plan_summary['team_review']['reviewer'] + '／' + plan_summary['team_review']['reviewed_at']})
+            target = '補充附件/A階段整合摘要.json'
+            review_content[target] = content['A階段整合摘要.json']; attachments.append(target)
+        names = COMMON[:2] if args.stage == 'plan' else COMMON + ['一致性與功能驗收表.md']
         if args.stage=='site': names += ['部署交接說明.md']
         for name in names:
             p = path_in(project, 'review/'+name)
@@ -125,7 +137,7 @@ def main():
         # Planning text is readable in the review entry; the separate artifact ZIP remains authoritative.
         if args.stage=='plan':
             for name, raw in content.items():
-                if name.endswith('.md'):
+                if name.endswith('.md') and name != '規劃摘要.md':
                     target = '規劃閱讀副本/'+name; review_content[target] = raw
                     documents.append({'title':'規劃成果：'+name, 'path':target, 'text':raw.decode('utf-8')})
         else:
@@ -157,6 +169,10 @@ def main():
                         'root_relative_links':roots,
                         'limits':['File presence and static href/src/poster/CSS url checks only; dynamic JS, actual teaching content and test truth need human review.',
                                   'No approval or publication. JSON forms backup is included only if exported into review.']}
+            if args.stage == 'plan':
+                manifest['plan_summary'] = {'path': '審查文件/A階段教材整合摘要.md',
+                    'content_sha256': plan_summary['team_review']['content_sha256'],
+                    'team_review': plan_summary['team_review'], 'note': 'Team content check, not formal plan approval.'}
             review_content['送審資訊.json'] = json_text(manifest).encode()
             review_content['公開檔案清單.md'] = ('# 本次成果檔案清單\n\n'+ '\n'.join('- '+r['path'] for r in records)+'\n').encode()
             blank = {'schema_version':1, 'submission_id':sid, 'stage':args.stage, 'version':args.version,

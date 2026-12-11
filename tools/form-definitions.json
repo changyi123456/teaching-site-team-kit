@@ -468,11 +468,11 @@
   "submission": {
     "title": "製作者送審摘要",
     "filename": "製作者送審摘要.md",
-    "role": "製作者整理成果給審核者；此表不包含自行填寫核定。",
+    "role": "A：Cowork 先產生五項整合摘要，團隊匯入、核對後下載送審 JSON；B、C 沿用成果送審摘要。團隊核對不等於審核者核定。",
     "sections": [
       {
-        "id": "送審摘要",
-        "title": "一段一份，附同一審核書",
+        "id": "基本資料",
+        "title": "由 Cowork 帶入，團隊確認",
         "fields": [
           {
             "id": "project",
@@ -490,12 +490,105 @@
           },
           {
             "id": "owner",
-            "label": "製作者／日期"
+            "label": "整合製作者／日期（Cowork 先帶入）"
           },
           {
             "id": "version",
-            "label": "提交版本"
+            "label": "提交版本（Cowork 先帶入）"
+          }
+        ]
+      },
+      {
+        "id": "五項整合摘要",
+        "title": "教材 → 活動 → 任務 → 素材 → 網站互動",
+        "stages": [
+          "A 規劃"
+        ],
+        "fields": [
+          {
+            "id": "content_structure",
+            "label": "教材內容架構",
+            "type": "textarea",
+            "help": "整合哪些核心概念？章節順序、適用對象與先備為何？哪些放課堂、哪些供課後學習？"
           },
+          {
+            "id": "teaching_flow",
+            "label": "教學活動安排",
+            "type": "textarea",
+            "help": "學習流程如何推進？各階段教師與學生做什麼？概略時間如何安排？"
+          },
+          {
+            "id": "learning_tasks",
+            "label": "學習單／學習活動",
+            "type": "textarea",
+            "help": "學生完成哪些題目或任務、留下什麼作答或成果？如何對應學習目標並判斷是否學會？"
+          },
+          {
+            "id": "media_scripts",
+            "label": "多模態素材與腳本",
+            "type": "textarea",
+            "help": "各教學環節使用哪些素材？畫面或操作順序如何？列出代表性檔名或素材 ID，區分已有、待補與待製作。"
+          },
+          {
+            "id": "web_interactions",
+            "label": "網站架構與互動功能",
+            "type": "textarea",
+            "help": "入口與各頁如何串接？學生操作後網站如何回應？若採用作答保存或匯出，說明預計行為；A 階段記需求，實作與測試留 B、C。"
+          }
+        ]
+      },
+      {
+        "id": "待補與決定",
+        "title": "沒有則寫「無」",
+        "stages": [
+          "A 規劃"
+        ],
+        "fields": [
+          {
+            "id": "pending_decisions",
+            "help": "只列會影響本次規劃的缺件、衝突與需決定事項；沒有則寫「無」。",
+            "label": "待補內容與需要審核者決定的事項",
+            "type": "textarea",
+            "default": "無"
+          }
+        ]
+      },
+      {
+        "id": "團隊核對",
+        "title": "確認內容後送審",
+        "stages": [
+          "A 規劃"
+        ],
+        "fields": [
+          {
+            "id": "team_reviewer",
+            "label": "團隊核對人"
+          },
+          {
+            "id": "team_date",
+            "label": "核對日期",
+            "type": "date"
+          },
+          {
+            "id": "team_confirmed",
+            "label": "我已核對以上五項整合摘要及待補事項，內容符合本次規劃。",
+            "type": "checkbox"
+          },
+          {
+            "id": "team_content_hash",
+            "type": "hidden",
+            "label": "摘要內容指紋"
+          }
+        ]
+      },
+      {
+        "id": "成果送審紀錄",
+        "title": "B／C 的成果、驗收與待決事項",
+        "stages": [
+          "B UI",
+          "C 完整網站"
+        ],
+        "fields": [
           {
             "id": "entry",
             "label": "成果入口、固定附件 manifest 及審核書位置",

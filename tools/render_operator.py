@@ -9,17 +9,18 @@ def delivery(title,path):return {'title':title,'path':path}
 stages={
  'A':{
   'short':'規劃','title':'教材與網站規劃','file':'A_一鍵規劃','boundary':'可直接開始｜收到部分公版也能先盤點',
-  'description':'整理教材、目標、課程路徑與缺件。只交規劃文件。',
+  'description':'Cowork 先產生五項整合摘要，團隊核對後送規劃審核。',
   'reading':[
    link('原公版對照與資料缺口','01_講解與流程/03_公版對照與資料缺口.html','先整合教師已交的內容，不重填整套表。'),
    link('教師需要補交什麼','12_教師素材交付包/README.html','核心文本、答案規準、真實素材與來源。'),
    link('R01–R10 空白審核書','02_審核與清單/教學網站規劃與審核書.html','A 先填規劃；UI 畫面與成品測試留後段。')],
   'deliverables':[
+   delivery('五項整合摘要：團隊核對後送審','work/規劃成果/A階段整合摘要.json、規劃摘要.md'),
    delivery('來源、缺口、素材與課程結構','work/規劃成果/'),
    delivery('同一份規劃與審核書','review/教學網站規劃與審核書.md'),
-   delivery('自查、送審摘要與規劃版本','review/製作者checklist.md、review/製作者送審摘要.md、review/submissions/')],
+   delivery('自查與規劃版本','review/製作者checklist.md、review/submissions/')],
   'state':'waiting_plan_review','stopTitle':'A 完成後：停下，送規劃審核',
-  'stopBody':'交規劃成果與待補清單；核定後，再啟動 B。'},
+  'stopBody':'先匯入 Cowork 摘要，團隊核對後送審；審核者核定後，再啟動 B。'},
  'B':{
   'short':'UI','title':'正式公版 UI 預覽','file':'B_一鍵UI製作','boundary':'開始條件｜規劃已核定，且負責人明確啟動 B',
   'description':'套用 UI 公版，做一個代表性小節，確認版面與操作。',
@@ -60,12 +61,12 @@ for line in (root/'02_審核與清單/一致性與功能驗收表.md').read_text
   checks.append(dict(id=cells[0],title=cells[1],expected=cells[2]))
 checklist=[line[6:] for line in (root/'02_審核與清單/製作者checklist.md').read_text().splitlines() if line.startswith('- [ ] ')]
 assert len(checks)==16 and len(checklist)>=15
-forms={'definitions':json.loads((root/'tools/form-definitions.json').read_text()),'acceptance':checks,'checklist':checklist}
+forms={'definitions':json.loads((root/'tools/form-definitions.json').read_text()),'acceptance':checks,'checklist':checklist,'plan_summary':json.loads((root/'tools/plan-summary-schema.json').read_text())}
 template=(root/'tools/operator-workbench.tpl').read_text()
 assert template.count('__OPERATOR_DATA__')==template.count('__FORMS_DATA__')==1
 example=json.loads((root/'06_原始公版與範本/範例索引.json').read_text())
 example_links='<ul>'+''.join('<li><a href="'+html.escape(example['root']+'/'+d['path'],quote=True)+'">'+html.escape(Path(d['path']).name)+'</a><small>'+html.escape(d['role'])+'</small></li>' for d in example['documents'])+'</ul>'
-result=template.replace('__EXAMPLE_LINKS__',example_links).replace('__OPERATOR_DATA__',encode({'version':'1.5.0','example_root':example['root'],'stages':stages,'setup':(root/'03_AI指令/0_首次設定與Skills就緒.txt').read_text(),'package_prompt':(root/'03_AI指令/13_打包送審與接收回覆.txt').read_text()})).replace('__FORMS_DATA__',encode(forms))
+result=template.replace('__EXAMPLE_LINKS__',example_links).replace('__OPERATOR_DATA__',encode({'version':'1.6.0','example_root':example['root'],'stages':stages,'setup':(root/'03_AI指令/0_首次設定與Skills就緒.txt').read_text(),'package_prompt':(root/'03_AI指令/13_打包送審與接收回覆.txt').read_text()})).replace('__FORMS_DATA__',encode(forms))
 (root/'開始使用.html').write_text(result,encoding='utf-8')
 (root/'index.html').write_text(result,encoding='utf-8')
 print('Built offline operator entry: 3 canonical prompts, 5 editable forms, 16 acceptance items')
