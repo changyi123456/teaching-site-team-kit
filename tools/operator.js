@@ -28,13 +28,14 @@ function render(changeHash=false){
  $('#stage-panel').setAttribute('aria-labelledby','tab-'+stage);
  set($('#stage-boundary'),s.boundary);set($('#stage-title'),stage+' 段｜'+s.title);set($('#stage-description'),s.description);
  set($('#copy-prompt'),'複製 '+stage+' 段完整指令');set($('#copy-submission'),'複製 '+stage+' 段送審摘要格式');
+ set($('#review-stage'),stage+' '+s.short);
  const reading=$('#stage-reading');reading.replaceChildren();
  for(const item of s.reading){const li=document.createElement('li'),a=document.createElement('a'),span=document.createElement('span');a.href=item.path;set(a,item.title);set(span,item.note);li.append(a,span);reading.append(li);}
  const output=$('#stage-deliverables');output.replaceChildren();
  for(const item of s.deliverables){const li=document.createElement('li'),strong=document.createElement('strong'),code=document.createElement('code');set(strong,item.title);set(code,item.path);li.append(strong,code);output.append(li);}
  set($('#stage-stop-title'),s.stopTitle);set($('#stage-stop-body'),s.stopBody);
  $('#original-prompt-link').href=s.document;updateText();
- if(changeHash){try{history.replaceState(null,'','#'+stage);}catch{/* Local-file browsers may restrict history replacement. */}}
+ if(changeHash){try{history.replaceState(null,'','#'+stage);}catch{/* Local-file browsers may restrict history replacement. */}showScreen('work');}
 }
 tabs.forEach((tab,i)=>{
  tab.addEventListener('click',()=>{stage=tab.dataset.stage;render(true);});
@@ -43,7 +44,17 @@ tabs.forEach((tab,i)=>{
   e.preventDefault();stage=tabs[next].dataset.stage;render(true);tabs[next].focus();
  });
 });
-window.addEventListener('hashchange',()=>{if(/^#[ABC]$/.test(location.hash)){stage=location.hash.slice(1);render();}});
+function showScreen(view){
+ document.querySelectorAll('[data-screen]').forEach(el=>{el.hidden=el.dataset.screen!==view;});
+ document.querySelectorAll('[data-view]').forEach(el=>{if(el.dataset.view===view)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');});
+}
+function route(){
+ const hash=location.hash;
+ const view=hash.startsWith('#form-')||hash==='#forms'?'forms':['#setup','#resources','#review'].includes(hash)?hash.slice(1):'work';
+ if(/^#[ABC]$/.test(hash)){stage=hash.slice(1);render();}
+ showScreen(view);
+}
+window.addEventListener('hashchange',route);
 ['#kit-path','#materials-path','#project-path'].forEach(id=>$(id).addEventListener('input',()=>{actionSerial++;updateText();}));
 async function copyText(text,textarea,details,label,statusNode=$('#action-status')){
  const serial=++actionSerial;
@@ -58,12 +69,14 @@ async function copyText(text,textarea,details,label,statusNode=$('#action-status
  else{details.open=true;textarea.focus();textarea.select();set(statusNode,'無法自動複製，已選取'+label+'，請按 Ctrl/Cmd+C 手動複製。');}
 }
 $('#copy-prompt').addEventListener('click',()=>copyText(promptText(),$('#prompt-preview'),$('#prompt-details'),stage+' 段完整指令'));
-$('#copy-submission').addEventListener('click',()=>copyText(submissionText(),$('#submission-preview'),$('#submission-details'),stage+' 段送審摘要'));
+$('#copy-submission').addEventListener('click',()=>copyText(submissionText(),$('#submission-preview'),$('#submission-details'),stage+' 段送審摘要',$('#review-status')));
 $('#download-prompt').addEventListener('click',()=>{
  const blob=new Blob([promptText()],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=stage+'_'+data.stages[stage].title+'_指令.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);set($('#action-status'),'已準備 '+stage+' 段指令 TXT 下載；請依瀏覽器提示儲存。');
 });
-$('#copy-package').addEventListener('click',()=>copyText(packageText(),$('#package-preview'),$('#package-details'),stage+' 段打包送審完整指令'));
+$('#copy-package').addEventListener('click',()=>copyText(packageText(),$('#package-preview'),$('#package-details'),stage+' 段打包送審完整指令',$('#review-status')));
+$('#use-example').addEventListener('click',()=>{$('#materials-path').value='封裝包內 '+data.example_root;actionSerial++;updateText();});
 $('#copy-setup').addEventListener('click',()=>copyText(setupText(),$('#setup-preview'),$('#setup-details'),'首次設定完整指令',$('#setup-status')));
 $('#download-setup').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([setupText()],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='0_首次設定與Skills就緒.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);set($('#setup-status'),'已準備首次設定 TXT 下載；請貼到 Cowork 執行。');});
-render();
+if(location.protocol==='file:'){$('#kit-download').href='https://changyi123456.github.io/teaching-site-team-kit/';$('#kit-download').removeAttribute('download');set($('#kit-download'),'線上版本與下載');}
+render();route();
 })();

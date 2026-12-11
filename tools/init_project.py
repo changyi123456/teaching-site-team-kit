@@ -13,6 +13,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--destination', required=True)
     p.add_argument('--name', required=True)
+    p.add_argument('--example', action='store_true', help='Copy the current bundled example into input; never copy legacy examples')
     args = p.parse_args()
     target = Path(args.destination).expanduser()
     if target.is_symlink():
@@ -34,6 +35,14 @@ def main():
     shutil.copyfile(manifest, target / 'work/公版來源版本.json')
     state_file = target / 'work/專案狀態.json'
     state = json.loads(state_file.read_text())
+    if args.example:
+        example = json.loads((KIT / '06_原始公版與範本/範例索引.json').read_text())
+        dest = target / 'input/光的干涉與繞射'
+        shutil.copytree(KIT / example['root'], dest)
+        shutil.copyfile(KIT / '06_原始公版與範本/範例索引.json', target / 'work/規劃成果/範例來源索引.json')
+        shutil.copyfile(KIT / '06_原始公版與範本/流水線文件對照.csv', target / 'work/規劃成果/流水線文件對照.csv')
+        state['example_source'] = {'version': example['version'], 'input_root': 'input/光的干涉與繞射',
+                                   'index': 'work/規劃成果/範例來源索引.json', 'note': 'Example input only; planning and all reviews remain pending.'}
     state.update(project_name=args.name, updated_at=datetime.now(timezone.utc).isoformat(),
                  template_manifest_sha256=hashlib.sha256(manifest.read_bytes()).hexdigest())
     state['outputs'] = ['work/規劃成果', 'review/教學網站規劃與審核書.md']

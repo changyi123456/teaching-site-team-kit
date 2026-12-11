@@ -1,4 +1,4 @@
-# 工具說明（v1.2）
+# 工具說明（v1.5）
 
 工具使用 Python 3 標準函式庫，不會連線、安裝套件、核定或發布。交給 agent 執行即可。
 
@@ -35,7 +35,7 @@ python3 tools/check_materials.py --csv "/你的專案/新教材/work/規劃成�
 python3 tools/check_package.py
 ```
 
-素材檢查包含正式 12 欄、素材 ID／單元／小節／類型及本機檔案；出處與實際授權、外部 URL、插入完整性及學科正確另查。封裝檢查核對 20 DOCX、77 原站檔、12 正式 UI 原件、工作版差異、連結及 skill ZIP。
+素材檢查包含正式 12 欄、素材 ID／單元／小節／類型及本機檔案；出處與實際授權、外部 URL、插入完整性及學科正確另查。封裝檢查核對最新 87 個來源檔、11 份 Word、36 項素材索引，另檢查舊資料、12 正式 UI 原件、工作版差異、連結及 skill ZIP。
 
 - `python3 tools/extract_docx.py INPUT_PATH OUTPUT.json`：只擷取正文與表格，圖片／公式另核對，不覆寫既有輸出。
 - `python3 tools/render_reading.py`：重建 Markdown 閱讀版、三段入口與圖表總覽。
@@ -49,3 +49,29 @@ python3 tools/check_package.py
 ## v1.4 分離送審工具
 
 `package_submission.py` 產生兩個自足 ZIP 與交付清單，不依賴舊專案路徑即可轉交。`verify_submission.py` 可直接檢查 ZIP 及審核回覆，無須解壓或安裝套件。`submission-review.tpl` 是審核入口，會內嵌本次資料，支援離線回覆下載、草稿與成果 ZIP SHA-256 比對。詳見 [檔案交付說明](../13_送審與分離交付/README.md)。舊 fingerprint_project.py 保留專案內快照功能。
+
+
+## 最新範例同步與流水線
+
+```sh
+python3 tools/sync_example.py --source "/最新公版/光的干涉與繞射"
+python3 tools/sync_example.py --check --source "/最新公版/光的干涉與繞射"
+```
+
+同步保留來源結構及原內容，排除 .DS_Store、Word 鎖定檔與版本庫；只更新包內最新範例，不修改來源。先按 tools/example-config.json 核對必要文件，再複製原件、更新索引、正文與表格文字資料、兩份 CSV 與範例入口。`--check` 只讀核對。
+
+`範例索引.json` 包含實際路徑、SHA-256、L01–L36、附件引用對照、缺件及同內容重複檔。`流水線文件對照.csv` 是原文件與 AI Ready 表號的製作參考；`AI_Ready_Data_資料表.docx` 是欄位草案，不能直接當成已填物理教材。`來源素材對照.csv` 保留原 L 編號；另在規劃中建立工程素材 ID 與落點。
+
+初始化練習專案可加 `--example`：
+
+```sh
+python3 tools/init_project.py --destination "/你的專案/光學練習" --name "光學練習" --example
+```
+
+最新原件複製到 input/光的干涉與繞射，來源索引與文件對照放到 work/規劃成果；不建立 UI，也不改為已核定。
+
+```sh
+python3 tools/build_release.py
+```
+
+重建閱讀頁、工作台、Skill ZIP 與 SHA256SUMS，再檢查並產生 v1.5 最新工作包。為避免重複夾帶十月網站，下載包的歷史網站入口指向線上快照；儲存庫中的 77 個原站檔仍保留，最新 87 個來源檔完整入包。

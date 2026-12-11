@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
+# -*- coding: utf-8 -*-
 """Render this kit's Markdown subset to portable, offline HTML. No dependencies."""
 from pathlib import Path
 import re,html,os,subprocess,sys
 root=Path(__file__).resolve().parents[1]
 folders=['01_講解與流程','02_審核與清單','03_AI指令','09_示範走讀','11_驗證與交付']
-docs=[root/'13_送審與分離交付/README.md',root/'團隊操作者手冊.md',root/'一鍵啟動指令.md',root/'12_教師素材交付包/README.md',root/'README.md',root/'來源與使用說明.md',root/'04_Skills/安裝與使用.md',root/'05_共用網站母版/README.md',root/'05_共用網站母版/資料規格.md',root/'07_範例網頁封包/README.md',root/'07_範例網頁封包/外部網址盤點.md',root/'tools/README.md']
+docs=[root/'06_原始公版與範本/最新範例說明.md',root/'06_原始公版與範本/README.md',root/'13_送審與分離交付/README.md',root/'團隊操作者手冊.md',root/'一鍵啟動指令.md',root/'12_教師素材交付包/README.md',root/'README.md',root/'來源與使用說明.md',root/'04_Skills/安裝與使用.md',root/'05_共用網站母版/README.md',root/'05_共用網站母版/資料規格.md',root/'07_範例網頁封包/README.md',root/'07_範例網頁封包/外部網址盤點.md',root/'tools/README.md']
 for folder in folders:docs.extend(sorted((root/folder).glob('*.md')))
 rendered={p.resolve() for p in docs if p.exists()}
 def rel(p,base):return Path(os.path.relpath(p,base)).as_posix()
@@ -23,7 +24,7 @@ def inline(s,source):
 copyjs="""<script>document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const t=b.nextElementSibling.innerText;try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t)}else{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();if(!document.execCommand('copy'))throw Error();a.remove()}b.textContent='已複製'}catch{b.textContent='請選取下方文字手動複製'}}));</script>"""
 def shell(title,body,base):
  css=rel(root/'tools/reading.css',base);home=rel(root/'開始使用.html',base)
- return '<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+html.escape(title)+'｜教材網站製作封裝包</title><link rel="stylesheet" href="'+css+'"></head><body><nav class="top"><a href="'+home+'">教材網站製作封裝包</a><small>Cowork · 跨科共用 · v1.4.0</small></nav><main class="layout">'+body+'</main>'+copyjs+'</body></html>'
+ return '<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+html.escape(title)+'｜教材網站製作封裝包</title><link rel="icon" href="'+rel(root/'tools/team-icon.svg',base)+'" type="image/svg+xml"><link rel="stylesheet" href="'+css+'"></head><body><nav class="top"><a href="'+home+'">教材網站製作封裝包</a><small>Cowork · 跨科共用 · v1.5.0</small></nav><main class="layout">'+body+'</main>'+copyjs+'</body></html>'
 def markdown(text,source):
  lines=text.splitlines();out=[];i=0
  while i<len(lines):
@@ -62,7 +63,7 @@ for p in sorted((root/'08_流程與架構圖').glob('*.svg')):
  body+='<section class="diagram"><h2>'+html.escape(p.stem)+'</h2><p><a href="'+p.with_suffix('.mmd').name+'">Mermaid 原始碼</a> · <a href="'+p.name+'">SVG 原圖</a></p><img src="'+p.name+'" alt="'+html.escape(p.stem)+'"></section>'
 (root/'08_流程與架構圖/圖表總覽.html').write_text(shell('流程與架構圖',body,root/'08_流程與架構圖'))
 # 入口與可搜尋閱讀目錄
-body="""<p class="kicker">教材網站製作封裝包 · 2026.10</p><h1>把手邊教材，做成一致的學習網站。</h1><p class="intro">A 先規劃教學與結構，B 套正式公版做 UI，C 完成全站與驗收。每次只啟動一段，完成即停；核定後再由你啟動下一段。</p><div class="entry-links"><a href="03_AI指令/A_一鍵規劃.html">A｜一鍵規劃</a><a class="secondary" href="03_AI指令/B_一鍵UI製作.html">B｜一鍵 UI</a><a class="secondary" href="03_AI指令/C_一鍵完整網站.html">C｜一鍵完整網站</a><a class="secondary" href="一鍵啟動指令.html">三段操作說明</a><a class="secondary" href="05_共用網站母版/site/preview.html">查看正式公版</a></div><p class="notice">A 完成 → 審規劃；B 完成 → 審 UI；C 完成 → 驗收成品。三段不自動連跑，C 不包含發布。</p><p><a href="08_流程與架構圖/圖表總覽.html">查看完整流程與架構圖</a> · <a href="11_驗證與交付/驗證紀錄.html">查看實際驗證與限制</a></p><label for="search">尋找文件或階段指令</label><p><input id="search" type="search" placeholder="例如：審核、發布、grill、手機"></p><div class="sections">"""
+body="""<p class="kicker">教材網站製作封裝包 · 2026.12</p><h1>把手邊教材，做成一致的學習網站。</h1><p class="intro">A 先規劃教學與結構，B 套正式公版做 UI，C 完成全站與驗收。每次只啟動一段，完成即停；核定後再由你啟動下一段。</p><div class="entry-links"><a href="03_AI指令/A_一鍵規劃.html">A｜一鍵規劃</a><a class="secondary" href="03_AI指令/B_一鍵UI製作.html">B｜一鍵 UI</a><a class="secondary" href="03_AI指令/C_一鍵完整網站.html">C｜一鍵完整網站</a><a class="secondary" href="一鍵啟動指令.html">三段操作說明</a><a class="secondary" href="05_共用網站母版/site/preview.html">查看正式公版</a></div><p class="notice">A 完成 → 審規劃；B 完成 → 審 UI；C 完成 → 驗收成品。三段不自動連跑，C 不包含發布。</p><p><a href="08_流程與架構圖/圖表總覽.html">查看完整流程與架構圖</a> · <a href="11_驗證與交付/驗證紀錄.html">查看實際驗證與限制</a></p><label for="search">尋找文件或階段指令</label><p><input id="search" type="search" placeholder="例如：審核、發布、grill、手機"></p><div class="sections">"""
 groups=[('講解與操作',[p for p in docs if p.parent.name=='01_講解與流程']),('審核與清單',[p for p in docs if p.parent.name=='02_審核與清單']),('各階段 AI 指令',[p for p in docs if p.parent.name=='03_AI指令']),('範例、母版與交付',[p for p in docs if p.parent.name not in folders[:3] and p.exists()])]
 for name,ps in groups:
  body+='<section class="group"><h2>'+name+'</h2><ul>'

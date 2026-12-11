@@ -3,7 +3,7 @@
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit,unquote
-import json,hashlib,zipfile,re,sys
+import json,hashlib,zipfile,re,sys,csv
 root=Path(__file__).resolve().parents[1];errors=[];stats={}
 class Links(HTMLParser):
  def __init__(self):super().__init__();self.links=[]
@@ -13,13 +13,51 @@ class Links(HTMLParser):
 files=list(root.rglob('*'));stats['files']=sum(p.is_file() for p in files)
 manifest=json.loads((root/'07_範例網頁封包/檔案校驗.json').read_text())
 base=root/'07_範例網頁封包/干涉與繞射_原站快照'
-for r in manifest:
- p=base/r['path']
- if not p.exists() or hashlib.sha256(p.read_bytes()).hexdigest()!=r['sha256']:errors.append('Original hash mismatch: '+r['path'])
+archived=root/'07_範例網頁封包/歷史快照外置.json'
+if archived.exists():
+ info=json.loads(archived.read_text())
+ if info.get('manifest_sha256')!=hashlib.sha256((root/'07_範例網頁封包/檔案校驗.json').read_bytes()).hexdigest() or not (base/'index.html').is_file():errors.append('Historical reference metadata mismatch')
+ stats['historical_snapshot']='Online reference; omitted from latest working bundle'
+else:
+ for r in manifest:
+  p=base/r['path']
+  if not p.exists() or hashlib.sha256(p.read_bytes()).hexdigest()!=r['sha256']:errors.append('Original hash mismatch: '+r['path'])
 stats['original_files']=len(manifest);stats['docx_templates']=len(list((root/'06_原始公版與範本').rglob('*.docx')))
-for r in json.loads((root/'06_原始公版與範本/公版來源清單.json').read_text()):
- p=root/'06_原始公版與範本'/r['path']
+for r in json.loads((root/'06_原始公版與範本/舊版公版參考/公版來源清單.json').read_text()):
+ p=root/'06_原始公版與範本/舊版公版參考'/r['path']
  if not p.is_file() or hashlib.sha256(p.read_bytes()).hexdigest()!=r['sha256']:errors.append('DOCX hash mismatch: '+r['path'])
+from sync_example import BASE, CONFIG, files as example_files, record, build_index
+example=json.loads((root/'06_原始公版與範本/範例索引.json').read_text())
+if [record(p) for p in example_files(BASE)]!=example['files']:errors.append('Latest example file/hash mismatch')
+rebuilt,extracted=build_index()
+if rebuilt!=example:errors.append('Latest example index is stale; run tools/sync_example.py')
+if json.loads((root/'06_原始公版與範本/範例文字資料.json').read_text())!=extracted:errors.append('Latest example text extraction is stale')
+stats['latest_example_files']=len(example['files']);stats['latest_example_docx']=len(CONFIG['documents'])
+stats['latest_material_items']=len(example['assets']);stats['source_gaps_reported']=len(example['source_gaps'])
+with (root/'06_原始公版與範本/流水線文件對照.csv').open(encoding='utf-8-sig',newline='') as f:
+ rows=list(csv.DictReader(f))
+hashes={r['path']:r['sha256'] for r in example['files']}
+expected=[{'實際相對路徑':d['path'],'用途':d['role'],'AI Ready表號（製作對照）':'、'.join(d['ready_tables']),'SHA256':hashes[d['path']]} for d in CONFIG['documents']]
+if rows!=expected:errors.append('Pipeline document CSV differs from canonical example index')
+with (root/'06_原始公版與範本/來源素材對照.csv').open(encoding='utf-8-sig',newline='') as f:
+ rows=list(csv.DictReader(f))
+expected=[{'來源ID':a['source_id'],'類型':r['kind'],'實際相對路徑':r['path'],'檔案狀態':'存在' if r['exists'] else '待補','用途':a['usage'],'來源與授權（原文）':a['source_and_rights']} for a in example['assets'] for r in a['files']]
+if rows!=expected:errors.append('Source material CSV differs from canonical example index')
+portal=(root/'index.html').read_text()
+if portal!=(root/'開始使用.html').read_text():errors.append('The two operator entry pages differ')
+embedded=re.search(r'<script id="operator-data" type="application/json">(.*?)</script>',portal,re.S)
+if not embedded:errors.append('No operator data')
+else:
+ data=json.loads(embedded[1])
+ for stage in 'ABC':
+  prompt=(root/'03_AI指令'/(data['stages'][stage]['file']+'.txt')).read_text()
+  if data['stages'][stage]['prompt']!=prompt:errors.append('Stale embedded prompt: '+stage)
+for name in ['A_一鍵規劃','B_一鍵UI製作','C_一鍵完整網站','0_首次設定與Skills就緒','13_打包送審與接收回覆']:
+ txt=(root/'03_AI指令'/(name+'.txt')).read_text().strip()
+ md=(root/'03_AI指令'/(name+'.md')).read_text()
+ if txt not in md:errors.append('TXT and Markdown prompt differ: '+name)
+for d in CONFIG['documents']:
+ if 'href="'+example['root']+'/'+d['path']+'"' not in portal:errors.append('Missing exact example download on operator page: '+d['path'])
 template=root/'05_共用網站母版'
 official=json.loads((template/'公版來源版本.json').read_text())
 for r in official['files']:

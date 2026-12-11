@@ -4,7 +4,7 @@ const D=JSON.parse(document.getElementById('forms-data').textContent),$=s=>docum
 const checks=D.acceptance,checklist=D.checklist,defs=D.definitions;
 let active='acceptance',draft,saveTimer,serial=0;
 function initial(){
- const result={schema_version:1,kit_version:'1.4.0',updated_at:null,forms:{}};
+ const result={schema_version:1,kit_version:'1.5.0',updated_at:null,forms:{}};
  for(const [id,def] of Object.entries(defs)){
   result.forms[id]={};
   for(const section of def.sections)for(const field of section.fields){

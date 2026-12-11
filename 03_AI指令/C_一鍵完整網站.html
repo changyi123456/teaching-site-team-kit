@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>C｜一鍵完整網站｜教材網站製作封裝包</title><link rel="stylesheet" href="../tools/reading.css"></head><body><nav class="top"><a href="../開始使用.html">教材網站製作封裝包</a><small>Cowork · 跨科共用 · v1.4.0</small></nav><main class="layout"><div class="docmeta">03_AI指令/C_一鍵完整網站.md · <a href="C_一鍵完整網站.md">原始 Markdown</a></div><article><h1>C｜一鍵完整網站</h1><p>填入位置後複製下段。本指令只執行本段；每段完成皆停下，等待審核及下一段明確啟動。</p><button class="copy" type="button">複製這段指令</button><pre><code>請執行 C 段：完整教材網站製作與驗收。
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>C｜一鍵完整網站｜教材網站製作封裝包</title><link rel="icon" href="../tools/team-icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../tools/reading.css"></head><body><nav class="top"><a href="../開始使用.html">教材網站製作封裝包</a><small>Cowork · 跨科共用 · v1.5.0</small></nav><main class="layout"><div class="docmeta">03_AI指令/C_一鍵完整網站.md · <a href="C_一鍵完整網站.md">原始 Markdown</a></div><article><h1>C｜一鍵完整網站</h1><p>填入位置後複製下段。本指令只執行本段；每段完成皆停下，等待審核及下一段明確啟動。</p><button class="copy" type="button">複製這段指令</button><pre><code>請執行 C 段：完整教材網站製作與驗收。
 封裝包位置：〔填寫〕
 專案位置：〔填寫 A、B 段同一專案〕
 UI 審核回覆：〔填寫檔案位置，或提供審核者對指定版本的原文〕
@@ -6,6 +6,7 @@ UI 審核回覆：〔填寫檔案位置，或提供審核者對指定版本的�
 先讀封裝包「團隊操作者手冊.md」、「一鍵啟動指令.md」、01_講解與流程/11_一鍵工作流程與共同開發.md，以及專案規則、work/專案狀態.json、專案狀態.md、變更紀錄及實際審核回覆。沿用已確認決定；狀態檔不是通過證據，不得代替審核者核定。
 本段必要 skill 文件：04_Skills/teaching-site-build/SKILL.md、04_Skills/teaching-template-ui-designer/SKILL.md、04_Skills/teaching-site-review/SKILL.md。先從本封裝包實際讀取，並解析同目錄下的 references；已安裝也核對來源版本。未安裝時直接依文件工作，標為文件模式，不呼叫不存在的 skill 工具、不宣稱已安裝。無法讀到必要文件時先處理該缺口。
 使用者採用跨科、Cowork、正式公版 official-template-20261007、三區外框及左右自適應分頁。原始公版與正式 UI 快照不修改。讀不到必要檔案先指出缺口；無瀏覽器就標未測，不偽造測試與截圖。能力不足時繼續能獨立完成的工作。
+最新教學範例以 06_原始公版與範本/範例索引.json、流水線文件對照.csv 及 最新範例說明.md 為準。原件在 06_原始公版與範本/光的干涉與繞射：01–08、09多模態輔助教材/素材/09A_多模態輔助教材素材清單.docx、09多模態輔助教材/腳本圖片/09B_多模態輔助教材需求腳本.docx、AI_Ready_Data_資料表.docx。04 的實際檔名是 04_延伸學習資源（新）.docx。AI Ready 是欄位草案，L 編號與原檔名保留，工程 ID 另建對照；缺少的圖像腳本不以舊版補成已交。十月舊站只參考整合方法。若本案使用其他教材，以本案實際來源為準。
 本次只執行指定一段，修訂時仍留在本段。結束後交付檔案與待審問題，更新狀態並停止；收到通過也不自動啟動下一段，除非使用者明確下達下一段指令。換人接手沿同份 R01–R10，不重問既有決策。
 
 開始前核對 A 段規劃與 B 段 UI 均有真實通過回覆、指定版本及相符附件指紋。缺任何一項就留在相應審核點，列缺件；不能把 C 段指令本身當作核定。已提供可核對的回覆則記錄，不重問。
@@ -16,5 +17,4 @@ UI 審核回覆：〔填寫檔案位置，或提供審核者對指定版本的�
 使用 fingerprint_project.py --stage site 固定成品版本與附件，狀態設 waiting_site_review，reviews.site 保留 pending。
 回覆「C 段完成，請驗收成品版本〔版本〕」，提供可操作位置、已測／未測與限制後停止。本段不包含發布；即使已有平台帳號也不自行上線。使用者核定成品並另明確授權目標後，再使用 09_發布與線上複驗 指令。
 
-本段送審採檔案傳遞：依 13_送審與分離交付/README.md 及 03_AI指令/13_打包送審與接收回覆.txt，使用 package_submission.py 產生成果 ZIP＋審核 ZIP。C 的完整網站包只收 site，部署交接說明放 review/部署交接說明.md。確認操作者表單最新版本已存到 review；缺件先列出，不宣稱送審完成。兩包校驗後一起交付並停止，收到回覆以 verify_submission.py --reply 核對。
-</code></pre></article></main><script>document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const t=b.nextElementSibling.innerText;try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t)}else{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();if(!document.execCommand('copy'))throw Error();a.remove()}b.textContent='已複製'}catch{b.textContent='請選取下方文字手動複製'}}));</script></body></html>
+本段送審採檔案傳遞：依 13_送審與分離交付/README.md 及 03_AI指令/13_打包送審與接收回覆.txt，使用 package_submission.py 產生成果 ZIP＋審核 ZIP。C 的完整網站包只收 site，部署交接說明放 review/部署交接說明.md。確認操作者表單最新版本已存到 review；缺件先列出，不宣稱送審完成。兩包校驗後一起交付並停止，收到回覆以 verify_submission.py --reply 核對。</code></pre></article></main><script>document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const t=b.nextElementSibling.innerText;try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t)}else{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();if(!document.execCommand('copy'))throw Error();a.remove()}b.textContent='已複製'}catch{b.textContent='請選取下方文字手動複製'}}));</script></body></html>
