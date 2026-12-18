@@ -52,6 +52,14 @@ else:
  for stage in 'ABC':
   prompt=(root/'03_AI指令'/(data['stages'][stage]['file']+'.txt')).read_text()
   if data['stages'][stage]['prompt']!=prompt:errors.append('Stale embedded prompt: '+stage)
+ if data.get('package_prompt')!=(root/'03_AI指令/13_打包送審與接收回覆.txt').read_text():errors.append('Stale embedded packing prompt')
+ from package_submission import STAGES, BROWSER_LIMITS
+ for key,(letter,_,_) in STAGES.items():
+  if data['stages'][letter].get('tool_stage')!=key:errors.append('Packing stage mapping differs: '+letter)
+ for forbidden in ['送審專案代號：','送審版本：','確認網頁表單已匯出','--require-reviewed']:
+  if forbidden in data['package_prompt']:errors.append('Outdated packing instruction: '+forbidden)
+ for required in ['製作團隊：送審','審核者：審核','id="reviewer"','data-package-stage="A"','data-package-stage="B"']:
+  if required not in portal:errors.append('Missing role/packing entry: '+required)
 
 rule=(root/'00_內容使用與網站製作限制.txt').read_text()
 if data.get('content_use_rule')!=rule:errors.append('Stale content-use rule on workbench')
@@ -77,6 +85,7 @@ embedded_forms=re.search(r'<script id="forms-data" type="application/json">(.*?)
 if not embedded_forms:errors.append('No embedded form definitions')
 else:
  form_data=json.loads(embedded_forms[1])
+ if form_data.get('review_zip_limits')!=BROWSER_LIMITS:errors.append('Browser/producer ZIP limits differ')
  if form_data.get('plan_summary')!=SCHEMA or form_data.get('plan_contract_sha256')!=hashlib.sha256((root/'tools/plan-summary-schema.json').read_bytes()).hexdigest():errors.append('Stale A summary schema or fingerprint')
  if any(x in portal for x in ['id="form-picker"','id="form-fields"','id="export-form"','id="import-forms"','id="copy-submission"']):errors.append('Obsolete editable form controls remain on workbench')
  ids=re.findall(r'\bid="([^"]+)"',portal)

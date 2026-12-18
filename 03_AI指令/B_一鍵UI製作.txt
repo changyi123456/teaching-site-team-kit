@@ -34,6 +34,6 @@ B 製作與自查必須實際完成教材整合：左側依原件的單元、小
 B 審核須能抓出以上製作品質問題：左欄只有來源／素材清單、教材與活動未連動、模擬縮得無法正常閱讀或操作、內部超界／下捲、圖片重排造成輸入失效，均列具體位置、重現步驟及退修理由。這些是 B 製作與審核的品質要求，不變更 A→B→C 的段落順序與核定門檻。
 
 送審前由製作者填 review/製作者checklist.md、review/製作者送審摘要.md；B／C 另填 review/一致性與功能驗收表.md（B 只記預覽）。教師核學科，審核者決定。製作者文件由本段產生並存到 review；B 審核者在本網站匯入審核 ZIP 後填回覆，C 直接整包交付，不另填網站審核表；不代填核定，不把未測寫通過。
-使用 fingerprint_project.py --stage ui 固定 UI 附件與版本。狀態設 waiting_ui_review，reviews.ui 保留 pending；回覆「B 段完成，請審核 UI 版本〔版本〕」，列畫面、差異及限制，然後停止。通過後由使用者另貼 C 段。
+依打包指令由工具自動產生本段交付版本，再讀交付清單的 version，以同版執行 tools/fingerprint_project.py --project 專案位置 --stage ui --version 自動產生的版本 --output review/submissions/本段自動版本 固定附件；不要求使用者手填代號或版本。狀態設 waiting_ui_review，reviews.ui 保留 pending；回覆「B 段完成，請審核 UI 版本〔版本〕」，列畫面、差異及限制，然後停止。通過後由使用者另貼 C 段。
 
-本段送審採檔案傳遞：依 13_送審與分離交付/README.md 及 03_AI指令/13_打包送審與接收回覆.txt，使用 package_submission.py 產生成果 ZIP＋審核 ZIP。C 的完整網站包只收 site，部署交接說明放 review/部署交接說明.md。確認操作者表單最新版本已存到 review；缺件先列出，不宣稱送審完成。兩包校驗後一起交付並停止，收到回覆以 verify_submission.py --reply 核對。
+本段送審採檔案傳遞：依 13_送審與分離交付/README.md 及 03_AI指令/13_打包送審與接收回覆.txt，使用 package_submission.py 產生成果 ZIP＋審核 ZIP。C 的完整網站包只收 site，部署交接說明放 review/部署交接說明.md。確認本段由 Cowork 產生的製作者文件與實測紀錄已存到 review；不要求網站匯出舊表單；缺件先列出，不宣稱送審完成。兩包校驗後一起交付並停止，收到回覆以 verify_submission.py --reply 核對。

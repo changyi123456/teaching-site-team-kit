@@ -74,7 +74,7 @@ python3 tools/init_project.py --destination "/你的專案/光學練習" --name 
 python3 tools/build_release.py
 ```
 
-重建閱讀頁、工作台、Skill ZIP 與 SHA256SUMS，再檢查並產生 v1.7.0 工作包。為避免重複夾帶十月網站，下載包的歷史網站入口指向線上快照；儲存庫中的 77 個原站檔仍保留，最新 87 個來源檔完整入包。
+重建閱讀頁、工作台、Skill ZIP 與 SHA256SUMS，再檢查並產生 v1.7.3 工作包。為避免重複夾帶十月網站，下載包的歷史網站入口指向線上快照；儲存庫中的 77 個原站檔仍保留，最新 87 個來源檔完整入包。
 
 
 ## v1.7：A 先釐清確認，再整併五項摘要
@@ -91,7 +91,7 @@ python3 tools/plan_summary.py --project "/你的專案/新教材"
 
 團隊核對內容涵蓋教材名稱、版本、製作者、五項摘要與待決事項。指紋在工作台由瀏覽器產生，避免修改後沿用舊核對；這不能驗證人員身分或取代正式規劃核定。工具不會代填已核對。
 
-A 的 fingerprint_project.py／package_submission.py 先檢查 grill me 問答及使用者確認紀錄，再檢查團隊核對後 JSON、同版本與對應 Markdown，未完成就停止。審核包以五項摘要為第一份且預設展開，其他規劃明細與審核書收合於後。B／C 仍採原送審摘要與驗收表；舊版表單備份可還原。
+A 的 fingerprint_project.py／package_submission.py 先檢查 grill me 問答及使用者確認紀錄，再檢查團隊核對後 JSON、同版本與對應 Markdown，未完成就停止。審核包以五項摘要為第一份且預設展開，其他規劃明細與審核書收合於後。B／C 的送審摘要與驗收表由 Cowork 產生；網站已移除舊版表單備份及還原入口。
 
 ## A 產出格式對齊
 
@@ -102,4 +102,9 @@ python3 tools/sync_plan_contract.py --check
 python3 tools/plan_summary.py --project "/你的專案/新教材" --check-only
 ```
 
-第二個指令只驗證 A 成果，不改檔、不代填紀錄。第一份交回團隊核對的 JSON 就須含真實釐清紀錄與摘要；網頁不補寫 A 內容。全部表單備份是另一種檔案，請用還原功能，不當成 A 摘要匯入。
+第二個指令只驗證 A 成果，不改檔、不代填紀錄。第一份交回團隊核對的 JSON 就須含真實釐清紀錄與摘要；網頁不補寫 A 內容。本站不再提供全部表單備份／還原；摘要匯入欄不接受其他用途的 JSON。
+
+
+## 角色與自動送審參數
+
+製作團隊使用 #submit-A／#submit-B 打包入口；審核者使用 #review-plan／#form-submission-B 匯入審核 ZIP，再配對成果 ZIP、下載回覆交回團隊。package_submission.py 的 --project-id／--version／--output 為可選內部參數；省略時由工具自動處理。A 沿用已核對 JSON 版本，B／C 依各段歷次交付自動遞增，不要求操作者手填。舊下載包用既有參數，由 Cowork 自動帶值，格式不變；tests/test 名稱帶 TEST_ONLY 的資料不作正式核定。

@@ -75,9 +75,5 @@ body+="""</div><p class="note-status" id="search-status" role="status"></p><div 
 (root/'文件總覽.html').write_text(shell('文件總覽',body,root),encoding='utf-8')
 print(f'Rendered {len(rendered)} Markdown files, portal and diagrams')
 
-# Existing form links now lead to the editable workbench, including file:// use.
-for name,form in {'教學網站規劃與審核書':'book','一致性與功能驗收表':'acceptance','製作者checklist':'checklist','製作者送審摘要':'submission','審核回覆格式':'reply'}.items():
- target='../開始使用.html#form-'+form
- body='<meta http-equiv="refresh" content="0;url='+target+'"><h1>'+name+'：可填寫版本</h1><p><a href="'+target+'">開啟表單，直接填寫並匯出</a></p><p><a href="'+name+'.md">原始 Markdown 範本</a></p>'
- (root/'02_審核與清單'/(name+'.html')).write_text(shell(name,body,root/'02_審核與清單'),encoding='utf-8')
+# Producer documents remain readable templates; their retired editable forms must not be revived.
 subprocess.run([sys.executable,str(root/'tools/render_operator.py')],check=True)

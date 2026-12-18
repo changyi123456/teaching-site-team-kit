@@ -3,19 +3,20 @@
 const utf8=new TextDecoder('utf-8',{fatal:true}),hex=b=>Array.from(new Uint8Array(b)).map(v=>v.toString(16).padStart(2,'0')).join('');
 async function sha(data){return hex(await crypto.subtle.digest('SHA-256',data));}
 const text=b=>utf8.decode(b),safe=n=>typeof n==='string'&&n&&!n.startsWith('/')&&!n.includes('\\')&&!n.split('/').some(x=>x==='..'||x==='.')&&!n.includes(':');
+const limits=JSON.parse(document.getElementById('forms-data').textContent).review_zip_limits;
 async function unzip(file){
- if(file.size>160*1024*1024)throw Error('ZIP 超過 160 MB');
+ if(file.size>limits.zip_bytes)throw Error('ZIP 超過 160 MB');
  const bytes=new Uint8Array(await file.arrayBuffer()),v=new DataView(bytes.buffer);let end=-1;
  for(let p=bytes.length-22;p>=Math.max(0,bytes.length-65557);p--)if(v.getUint32(p,true)===0x06054b50&&p+22+v.getUint16(p+20,true)===bytes.length){end=p;break;}
  if(end<0||v.getUint16(end+4,true)||v.getUint16(end+6,true))throw Error('不是支援的單一 ZIP');
- const count=v.getUint16(end+10,true),limit=256*1024*1024;let p=v.getUint32(end+16,true),total=0;const files=new Map();
- if(!count||count>5000)throw Error('ZIP 檔案數不符合規格');
+ const count=v.getUint16(end+10,true),limit=limits.total_bytes;let p=v.getUint32(end+16,true),total=0;const files=new Map();
+ if(!count||count>limits.file_count)throw Error('ZIP 檔案數不符合規格');
  for(let i=0;i<count;i++){
   if(p+46>bytes.length||v.getUint32(p,true)!==0x02014b50)throw Error('ZIP 目錄損壞');
   const flags=v.getUint16(p+8,true),method=v.getUint16(p+10,true),crc=v.getUint32(p+16,true),size=v.getUint32(p+20,true),plain=v.getUint32(p+24,true),nl=v.getUint16(p+28,true),extra=v.getUint16(p+30,true),comment=v.getUint16(p+32,true),offset=v.getUint32(p+42,true);
   const name=text(bytes.slice(p+46,p+46+nl));p+=46+nl+extra+comment;
   if(name.endsWith('/'))continue;
-  if(!safe(name)||files.has(name)||flags&1||![0,8].includes(method)||plain>64*1024*1024||(total+=plain)>limit)throw Error('ZIP 路徑、壓縮方式或大小不符合規格');
+  if(!safe(name)||files.has(name)||flags&1||![0,8].includes(method)||plain>limits.entry_bytes||(total+=plain)>limit)throw Error('ZIP 路徑、壓縮方式或大小不符合規格');
   if(offset+30>bytes.length||v.getUint32(offset,true)!==0x04034b50)throw Error('ZIP 檔頭損壞');
   const start=offset+30+v.getUint16(offset+26,true)+v.getUint16(offset+28,true);if(start+size>bytes.length)throw Error('ZIP 資料不足');
   let out=bytes.slice(start,start+size);

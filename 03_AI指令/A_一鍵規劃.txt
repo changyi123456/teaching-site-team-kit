@@ -35,7 +35,7 @@ A 階段必須先實際使用 grill-and-plan-zh-tw（grill me）逐題釐清，�
 釐清紀錄須附每題問題、來源定位、使用者回答原文與證據位置，以及確認人、日期、確認原文與證據位置；與本次專案及版本相符後，寫入摘要 JSON 的 clarification。來源或範圍改變須重新釐清受影響事項並確認；既有有效紀錄可接續，不重問相同問題。
 
 三、確認後才依原文整併五項摘要
-先核對第二步的真實確認紀錄；未確認不得執行本步。依 tools/plan-summary-schema.json 的新版 schema_version=2 與工作區內的 A階段整合摘要.json 格式，產生 work/規劃成果/A階段整合摘要.json。project、version、owner 由既有專案資料帶入；version 使用本次實際規劃送審版本。clarification 必須保留真實逐題問答及確認原文，skill=grill-and-plan-zh-tw、status=confirmed，project／version 與本次摘要一致；不得由 AI 代填。確認後才完成來源盤點.md、缺口與決策.md、課程結構.json、素材清單.csv 及同一 R01–R08、R10。summary 逐項摘錄原文並附檔名與頁／表／欄位定位；不得以自己的話摘要。來源沒有的項目寫「待補：缺少項目與影響」，不得為填滿五項而補寫：
+先核對第二步的真實確認紀錄；未確認不得執行本步。依 tools/plan-summary-schema.json 的新版 schema_version=2 與工作區內的 A階段整合摘要.json 格式，產生 work/規劃成果/A階段整合摘要.json。project、version、owner 由既有專案資料帶入，不另要求使用者手填代號或版本；新案沿用初始化的 draft-001。退修或摘要內容變更時由 Cowork 自動遞增內部 version，重新核對受影響的釐清及團隊確認，不把舊確認換版冒用。clarification 必須保留真實逐題問答及確認原文，skill=grill-and-plan-zh-tw、status=confirmed，project／version 與本次摘要一致；不得由 AI 代填。確認後才完成來源盤點.md、缺口與決策.md、課程結構.json、素材清單.csv 及同一 R01–R08、R10。summary 逐項摘錄原文並附檔名與頁／表／欄位定位；不得以自己的話摘要。來源沒有的項目寫「待補：缺少項目與影響」，不得為填滿五項而補寫：
 1. content_structure：教材內容架構。核心概念、章節順序、對象與先備，以及課堂／課後範圍。
 2. teaching_flow：教學活動安排。各階段教師與學生做什麼，保留原有流程名稱、編號與時間，不自行估計或重排教學環節。
 3. learning_tasks：學習單／學習活動。任務、學生作答或成果，以及與學習目標的對應與檢核方式。
@@ -45,9 +45,9 @@ pending_decisions 只列缺件、衝突與需審核者決定事項；沒有則�
 team_review.status 保持 pending，其餘核對欄位留空；不得代填團隊已核對。執行 python3 tools/plan_summary.py --project 專案位置，由同一份 JSON 產生規劃摘要.md。09_示範走讀/A階段整合摘要_示例.json 僅示範「來源定位＋原文摘錄」格式，不提供改寫或另訂教學內容的授權。
 
 四、交團隊核對，再送審
-先交付摘要 JSON 與閱讀用規劃摘要.md，說明團隊在「送審摘要／A 規劃」匯入 JSON、逐項核對、必要時修正，填核對人與日期並勾選確認，下載 A階段整合摘要.json 交回 Cowork。此時 next_action 記「等待團隊核對五項摘要」，保留 planning 與 reviews.plan.pending；尚未收到真實核對 JSON，就停在這裡，不先固定送審指紋或打包，不把團隊核對當正式規劃核定。
+先交付摘要 JSON 與閱讀用規劃摘要.md，說明團隊在「製作團隊：送審 → A 摘要核對」匯入 JSON、逐項核對、必要時修正，填核對人與日期並勾選確認，下載 A階段整合摘要.json 交回 Cowork。此時 next_action 記「等待團隊核對五項摘要」，保留 planning 與 reviews.plan.pending；尚未收到真實核對 JSON，就停在這裡，不先固定送審指紋或打包，不把團隊核對當正式規劃核定。
 收到團隊交回、可核對的 JSON 後，存回 work/規劃成果/A階段整合摘要.json，再執行 plan_summary.py，核對版本、內容指紋及其生成的規劃摘要.md。JSON 與摘要內容修改後須重新由團隊核對，不能沿用舊核對紀錄。若本次已附有效核對後 JSON，直接接續，不重問同一核對。
-更新製作者 checklist、同一審核書與缺口資料。A 的主要送審摘要就是規劃摘要.md，不另要求團隊重填 review/製作者送審摘要.md。以同一版本執行 fingerprint_project.py --stage plan 固定本次規劃，再依 13_送審與分離交付/README.md 和 03_AI指令/13_打包送審與接收回覆.txt 用 package_submission.py 產生成果 ZIP＋審核 ZIP，並用 verify_submission.py 校驗。摘要的版本須與 --version 完全一致。
+更新製作者 checklist、同一審核書與缺口資料。A 的主要送審摘要就是規劃摘要.md，不另要求團隊重填 review/製作者送審摘要.md。以同一版本執行 tools/fingerprint_project.py --project 專案位置 --stage plan --version 摘要內部版本 --output review/submissions/A_摘要內部版本 固定本次規劃，再依 13_送審與分離交付/README.md 和 03_AI指令/13_打包送審與接收回覆.txt 用 package_submission.py 產生成果 ZIP＋審核 ZIP，並用 verify_submission.py 校驗。打包版本由工具讀取已核對 JSON，不另手填 --version；正式審核入口為本網站 #review-plan。
 審核包首先展開五項整合摘要，詳細來源、R01–R10 與 checklist 作附件。工具會先攔截缺少 grill me 逐題問答或使用者確認的摘要，再攔截未經團隊核對、核對後內容被改動或 JSON／Markdown 不一致的 A 成果；不要繞過檢查。
 狀態設 waiting_plan_review，正式審核維持 pending；回報「A 段整合摘要已由團隊核對，請審核規劃版本〔版本〕」，提供兩包與待決事項後停止。規劃核定且負責人另啟動 B 才做 UI；不自動跨段或發布。
 

@@ -14,6 +14,8 @@ COMMON = ['教學網站規劃與審核書.md', '製作者checklist.md', '製作�
 IGNORED = {'.DS_Store', '__MACOSX', '__pycache__', '.git'}
 INTERNAL = {'input', 'private', 'review', 'work', 'node_modules', '.codex', '.claude'}
 PRIVATE_NAMES = set(COMMON + ['一致性與功能驗收表.md', '團隊表單備份.json', '專案狀態.json', '審核回覆.json', 'A階段整合摘要.json', '規劃摘要.md'])
+BROWSER_LIMITS = {'zip_bytes':160*1024*1024, 'file_count':5000, 'entry_bytes':64*1024*1024, 'total_bytes':256*1024*1024}
+REVIEW_BASE = 'https://changyi123456.github.io/teaching-site-team-kit/開始使用.html'
 
 
 def sha(data): return hashlib.sha256(data).hexdigest()
@@ -49,6 +51,44 @@ def read_tree(base, public=False):
             if p.is_file(): result[rel] = p.read_bytes()
     if not result: raise ValueError('Required folder has no files: ' + base.name)
     return result
+
+
+def automatic_identity(project, stage, project_id=None, version=None):
+    """Keep technical identifiers internal; A's checked JSON is never rewritten here."""
+    saved = path_in(project, 'work/送審識別.json')
+    metadata = json.loads(saved.read_text()) if saved.is_file() else {}
+    plan_path = path_in(project, 'work/規劃成果/A階段整合摘要.json')
+    plan = json.loads(plan_path.read_text()) if plan_path.is_file() else {}
+    state_path = path_in(project, 'work/專案狀態.json')
+    state = json.loads(state_path.read_text()) if state_path.is_file() else {}
+    if not project_id:
+        name = str(plan.get('project') or state.get('project_name') or project.name)
+        label = re.sub(r'[^\w.-]+', '-', name).strip('.-')[:48] or 'project'
+        project_id = metadata.get('project_id') or label+'-'+sha(name.encode())[:8]
+    if not version:
+        if stage == 'plan':
+            version = plan.get('version')
+            if not version: raise ValueError('A JSON is missing its internal version; regenerate it using the A prompt, not a guessed package version')
+        else:
+            prefix = 'ui' if stage == 'ui' else 'site'
+            numbers = []
+            for p in (project/'review/transfers').rglob('交付清單.json'):
+                if p.is_symlink(): continue
+                old = json.loads(p.read_text())
+                match = re.fullmatch(prefix+r'-(\d+)', str(old.get('version','')))
+                if old.get('stage') == stage and match: numbers.append(int(match[1]))
+            version = prefix+'-'+str(max(numbers, default=0)+1).zfill(3)
+    return project_id, version
+
+
+def check_online_zip(path):
+    """The producer must not emit A/B ZIPs that the website cannot unpack."""
+    with zipfile.ZipFile(path) as z:
+        files = [i for i in z.infolist() if not i.is_dir()]
+        if (path.stat().st_size>BROWSER_LIMITS['zip_bytes'] or len(files)>BROWSER_LIMITS['file_count'] or
+            sum(i.file_size for i in files)>BROWSER_LIMITS['total_bytes'] or
+            any(i.file_size>BROWSER_LIMITS['entry_bytes'] or i.compress_type not in (0,8) for i in files)):
+            raise ValueError('A/B ZIP exceeds the website upload contract; reduce attachment sizes before submitting')
 
 
 class RefParser(HTMLParser):
@@ -89,20 +129,21 @@ def write_zip(path, content, comment=None):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--project', required=True); ap.add_argument('--project-id', required=True)
-    ap.add_argument('--stage', required=True, choices=STAGES); ap.add_argument('--version', required=True)
-    ap.add_argument('--submitter', required=True); ap.add_argument('--output', required=True)
+    ap.add_argument('--project', required=True); ap.add_argument('--project-id', help='Optional legacy override; normally automatic')
+    ap.add_argument('--stage', required=True, choices=STAGES); ap.add_argument('--version', help='Optional legacy override; normally automatic')
+    ap.add_argument('--submitter', required=True); ap.add_argument('--output', help='Optional new folder; normally project/review/transfers/<stage-version>')
     args = ap.parse_args()
     try:
         project = Path(args.project).expanduser().resolve()
         if not project.is_dir(): raise ValueError('Project folder missing')
+        args.project_id, args.version = automatic_identity(project, args.stage, args.project_id, args.version)
         for value in (args.project_id, args.version):
             if not re.fullmatch(r'[\w\-][\w.\-]{0,79}', value) or value in ('.', '..'):
                 raise ValueError('Project ID and version must be short filename-safe text, without spaces/slashes')
         if not args.submitter.strip(): raise ValueError('Submitter is required')
         letter, kind, source = STAGES[args.stage]
         sid = args.project_id + '_' + letter + '_' + args.version
-        output = Path(args.output).expanduser().absolute()
+        output = Path(args.output).expanduser().absolute() if args.output else path_in(project, 'review/transfers/'+letter+'_'+args.version)
         if output.is_symlink() or output.exists(): raise ValueError('Output must be a new folder; do not overwrite a submitted version')
         base = path_in(project, source)
         if output.resolve().is_relative_to(base.resolve()): raise ValueError('Do not place delivery files inside the artifact folder')
@@ -183,9 +224,22 @@ def main():
             template = (TOOLS/'submission-review.tpl').read_text()
             review_content['開始審查.html'] = template.replace('__DATA__', encoded({'manifest':manifest, 'documents':documents})).encode()
             review_content['verify_submission.py'] = (TOOLS/'verify_submission.py').read_bytes()
+            review_url = REVIEW_BASE + ('#review-plan' if args.stage=='plan' else '#form-submission-B') if args.stage!='site' else None
+            online_steps = f'''A、B 的正式審核在教師網站進行：{review_url}
+
+直接在該入口選取本次「審核資料 ZIP」，再選取配對的「成果 ZIP」，不用解壓縮。
+審核者核對內容與實際成果後填通過或退修，下載審核回覆 JSON 傳回製作團隊。
+包內「開始審查.html」保留為離線備援，不是另一個必經步驟。
+''' if review_url else '''C 直接交付完整網站、素材與驗收紀錄；本網站不另填 C 審核表。
+需要本機伺服器或外部服務時，依部署交接說明啟動；未驗收項目如實保留。
+'''
             review_content['如何審查.md'] = f'''# 檔案傳遞式審查
 
-本次：{sid}。兩包需一起交給審核者，分別解壓縮到同一層的同名資料夾。
+本次：{sid}。兩包需一起交給審核者。
+
+{online_steps}
+
+## 離線備援（非網站審核的必要步驟）
 
 1. 本審核包資料夾為 {sid}_審核資料；成果包資料夾為 {artifact_path.stem}。
 2. 開啟本包的「開始審查.html」，讀文件與證據；可選取成果 ZIP 在本機核對配對。
@@ -209,13 +263,18 @@ python3 verify_submission.py --review ../{sid}_審核資料.zip --artifact ../{a
             review_content['完整性清單.json'] = json_text(integrity).encode()
             review_name = sid+'_審核資料.zip'; review_path = staging/review_name
             write_zip(review_path, review_content)
+            if args.stage != 'site':
+                check_online_zip(artifact_path); check_online_zip(review_path)
             verified = verify(review_path, artifact_path)
             (staging/'交付清單.json').write_text(json_text({'submission_id':sid, 'stage':args.stage, 'version':args.version,
                 'files':[{'name':p.name, 'sha256':sha(p.read_bytes())} for p in [artifact_path,review_path]],
-                'status':'waiting_review', 'published':False}))
+                'review_url':review_url, 'status':'delivered' if args.stage=='site' else 'waiting_review', 'published':False}))
             staging.rename(output)
+        identity_file = path_in(project, 'work/送審識別.json')
+        identity_file.parent.mkdir(parents=True,exist_ok=True)
+        identity_file.write_text(json_text({'project_id':args.project_id}))
         print(json_text({'output':str(output), 'artifact_zip':artifact_name, 'review_zip':review_name,
-                         'verified':verified, 'root_relative_links':roots, 'note':'Transfer both ZIPs. No approval or publication performed.'}))
+                         'verified':verified, 'review_url':review_url, 'root_relative_links':roots, 'note':'Transfer both ZIPs. No approval or publication performed.'}))
     except (OSError, ValueError, KeyError, UnicodeError, zipfile.BadZipFile) as e:
         ap.error(str(e))
 

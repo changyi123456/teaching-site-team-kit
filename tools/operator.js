@@ -15,9 +15,9 @@ function bindPaths(source){
 }
 function promptText(){return bindPaths(data.stages[stage].prompt);}
 function setupText(){return bindPaths(data.setup);}
-function packageText(){return bindPaths(data.package_prompt).replaceAll('〔段落〕',stage);}
+function packageText(){return bindPaths(data.package_prompt).replaceAll('〔段落〕',stage).replaceAll('〔工具階段〕',data.stages[stage].tool_stage).replaceAll('〔審核入口〕',data.stages[stage].review_url);}
 function withContentRule(text){const rule=data.content_use_rule||'';return !rule||text.includes('不得擅自創作、新增、改寫、換詞或補寫')?text:rule+'\n\n'+text;}
-function updateText(){set($('#action-status'),'');set($('#setup-status'),'');$('#setup-preview').value=setupText();$('#package-preview').value=packageText();$('#prompt-preview').value=promptText();}
+function updateText(){set($('#action-status'),'');set($('#setup-status'),'');set($('#review-status'),'');$('#setup-preview').value=setupText();$('#package-preview').value=packageText();$('#prompt-preview').value=promptText();}
 function render(changeHash=false){
  actionSerial++;
  const s=data.stages[stage];
@@ -26,7 +26,15 @@ function render(changeHash=false){
  set($('#stage-boundary'),s.boundary);set($('#stage-title'),stage+' 段｜'+s.title);set($('#stage-description'),s.description);$('#a-required-flow').hidden=stage!=='A';
  set($('#copy-prompt'),'複製 '+stage+' 段完整指令');
  set($('#review-stage'),stage+' '+s.short);
- document.querySelectorAll('[data-submission-link]').forEach(a=>{a.href=stage==='C'?'#delivery':'#form-submission-'+stage;a.textContent=stage==='A'?'核對五項整合摘要':stage==='B'?'B UI 審核':'C 完整網站交付';});
+ set($('#copy-package'),stage==='C'?'複製 C 段整包交付指令':'複製 '+stage+' 段打包送審指令');
+ document.querySelectorAll('[data-package-stage]').forEach(a=>a.setAttribute('aria-current',a.dataset.packageStage===stage?'page':'false'));
+ document.querySelectorAll('[data-package-link]').forEach(a=>{a.href='#submit-'+stage;a.textContent='製作團隊：'+stage+(stage==='C'?' 整包交付 →':' 打包送審 →');});
+ document.querySelectorAll('[data-submission-link]').forEach(a=>{a.hidden=stage!=='A';a.href='#form-submission-A';a.textContent='製作團隊：A 摘要核對';});
+ const prepare=$('#package-prepare'),handoff=$('#package-handoff');prepare.replaceChildren();handoff.replaceChildren();
+ if(stage==='A'){const a=document.createElement('a');a.href='#form-submission-A';set(a,'A 摘要核對');prepare.append('先完成',a,'，下載 JSON 交回 Cowork。');}
+ else set(prepare,stage==='B'?'由 Cowork 完成代表性 UI、自查文件與實測紀錄；網站不重填製作者表單。':'由 Cowork 完成完整網站、素材與全站實測紀錄。');
+ if(stage==='C')set(handoff,'將完整網站、必要素材與驗收紀錄整包交給收件者；本網站不另填 C 審核表。');
+ else{const a=document.createElement('a');a.href=stage==='A'?'#review-plan':'#form-submission-B';set(a,'審核者：'+stage+' 審核入口');handoff.append('將成果 ZIP、審核資料 ZIP 與「',a,'」一起交給審核者。');}
  const reading=$('#stage-reading');reading.replaceChildren();
  for(const item of s.reading){const li=document.createElement('li'),a=document.createElement('a'),span=document.createElement('span');a.href=item.path;set(a,item.title);set(span,item.note);li.append(a,span);reading.append(li);}
  const output=$('#stage-deliverables');output.replaceChildren();
@@ -48,17 +56,22 @@ function showScreen(view){
 }
 function route(){
  const hash=location.hash;
+ const submission=hash.match(/^#submit-([ABC])$/);
+ if(submission){stage=submission[1];render();}
  const selected=hash.match(/^#form-submission-([ABC])$/);
  if(selected){stage=selected[1];render();}
  if(['#delivery','#form-submission-C'].includes(hash)){stage='C';render();}
  else if(['#forms','#form-submission','#review-plan'].includes(hash)){stage='A';render();}
  const isForms=['#forms','#form-submission','#form-submission-A','#form-submission-B','#review-plan'].includes(hash);
- const view=hash==='#form-submission-C'?'delivery':isForms?'forms':hash.startsWith('#form-')?'review':['#setup','#resources','#review','#delivery'].includes(hash)?hash.slice(1):'work';
+ const view=submission?'review':hash==='#form-submission-C'?'delivery':isForms?'forms':hash==='#form-reply'?'reviewer':hash.startsWith('#form-')?'review':['#setup','#resources','#review','#reviewer','#delivery'].includes(hash)?hash.slice(1):'work';
  if(/^#[ABC]$/.test(hash)){stage=hash.slice(1);render();}
  showScreen(view);
  const formal=hash==='#review-plan',reviewStage=formal?'plan':selected&&selected[1]==='B'?'ui':null;
  $('#a-review').hidden=!!reviewStage;$('#package-review').hidden=!reviewStage;
- document.querySelectorAll('[data-review-stage]').forEach(a=>a.setAttribute('aria-current',a.dataset.reviewStage===(reviewStage||'plan')?'page':'false'));
+ set($('#forms-role'),reviewStage?'審核者操作':'製作團隊操作');
+ set($('#forms-title'),reviewStage?(reviewStage==='plan'?'A 規劃審核':'B UI 審核'):'A 摘要核對');
+ if(view==='forms'&&reviewStage){document.querySelectorAll('[data-view]').forEach(a=>{if(a.dataset.view==='reviewer')a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});}
+ else if(view==='forms'){document.querySelector('[data-view="review"]').setAttribute('aria-current','page');}
  if(view==='forms'){if(reviewStage&&globalThis.PackageReview)PackageReview.show(reviewStage);else if(!reviewStage&&globalThis.PlanReview)PlanReview.show();}
 
 }

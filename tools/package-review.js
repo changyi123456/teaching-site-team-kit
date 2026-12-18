@@ -15,7 +15,7 @@ function sync(){const approved=$('#package-decision').value==='approved';$('#pac
 function save(){if(!current)return;sync();const d=reply();current.reply=d;try{localStorage.setItem(key(),JSON.stringify(d));}catch{}}
 function apply(d){$('#package-reviewer').value=d?.reviewer||'';$('#package-date').value=d?.reviewed_at||'';$('#package-decision').value=d?.decision||'pending';$('#package-scope').value=d?.scope||'';$('#package-comments').value=d?.comments||'';$('#package-next').checked=['start_ui','start_site'].includes(d?.next_action);sync();}
 function render(){
- clearUrls();$('#package-stage-title').textContent=labels[stage];$('#package-focus').textContent=stage==='ui'?'審核重點：左欄是否整合教材、活動與素材；模擬是否縮到看不清、無法操作、裁切或需要內部下捲。有問題請退修，不以能開啟作為通過。':'核對原文、流程名詞、編號、缺漏與來源位置。';$('#package-read').hidden=!current;$('#package-confirm').hidden=!current;$('#clear-package').hidden=!current;$('#undo-package').hidden=!undo;$('#package-meta').textContent=current?current.manifest.submission_id+' ｜ '+current.manifest.stage_label+' ｜ '+current.manifest.version+' ｜ '+current.manifest.submitter:'';
+ clearUrls();$('#forms-title').textContent=labels[stage];$('#package-focus').textContent=stage==='ui'?'審核重點：左欄是否整合教材、活動與素材；模擬是否縮到看不清、無法操作、裁切或需要內部下捲。有問題請退修，不以能開啟作為通過。':'核對原文、流程名詞、編號、缺漏與來源位置。';$('#package-read').hidden=!current;$('#package-confirm').hidden=!current;$('#clear-package').hidden=!current;$('#undo-package').hidden=!undo;$('#package-meta').textContent=current?current.manifest.submission_id+' ｜ '+current.manifest.stage_label+' ｜ '+current.manifest.version+' ｜ '+current.manifest.submitter:'';
  const docs=$('#package-documents'),evidence=$('#package-evidence');docs.replaceChildren();evidence.replaceChildren();$('#package-artifact-preview').hidden=true;
  if(!current)return;
  for(const d of current.documents){const detail=make('details'),title=make('summary',d.title),pre=make('pre',d.text);pre.className='plan-source-text';detail.append(title,pre);detail.open=!!d.primary||d.title.includes('送審摘要');docs.append(detail);}
@@ -41,7 +41,7 @@ $('#import-package-review').addEventListener('change',async e=>{const file=e.tar
 $('#package-artifact').addEventListener('change',async e=>{const file=e.target.files[0];e.target.value='';if(!file||!current)return;const token=++sequence,selected=current;$('#package-artifact-status').textContent='核對成果版本中…';try{
  if(file.size!==selected.manifest.artifact.bytes||await Z.sha(await file.arrayBuffer())!==selected.manifest.artifact.sha256)throw Error('成果 ZIP 與本次審核版本不符');
  const files=await Z.unzip(file);if(token!==sequence||current!==selected)return;const records=selected.manifest.artifact.files;if(files.size!==records.length)throw Error('成果檔案清單不符');for(const r of records)if(!files.has(r.path)||files.get(r.path).length!==r.bytes||await Z.sha(files.get(r.path))!==r.sha256)throw Error('成果檔案校驗失敗：'+r.path);
- if(token!==sequence)return;current.paired=true;current.artifactFiles=files;$('#package-artifact-status').textContent='成果 ZIP 版本配對一致。下方為隔離預覽；保存、後台與外部服務須在原成果實測。';const entry=current.manifest.artifact.entry;if(/\.html?$/i.test(entry)&&files.has(entry))preview(files,entry);
+ if(token!==sequence)return;current.paired=true;current.artifactFiles=files;const entry=current.manifest.artifact.entry,html=/\.html?$/i.test(entry);$('#package-artifact-status').textContent=html?'成果 ZIP 版本配對一致。下方為隔離預覽；保存、後台與外部服務須在原成果實測。':'成果 ZIP 版本配對一致，請核對上方規劃文件與來源。';if(html&&files.has(entry))preview(files,entry);
  }catch(error){if(token===sequence){current.paired=false;$('#package-artifact-preview').hidden=true;$('#package-artifact-status').textContent=error.message;}}
 });
 $('#clear-package').addEventListener('click',()=>{sequence++;undo=current;current=null;cache[stage]=null;render();status('已清除本段資料，可復原。');});
@@ -52,7 +52,7 @@ $('#export-package-reply').addEventListener('click',()=>{
  if(!PlanContract.validDate(d.reviewed_at)){status('請填有效的審核日期。');return;}
  if(d.decision==='approved'&&!current.paired){status('通過前請先匯入配對的成果 ZIP，核對實際成果。');return;}
  if(d.decision==='changes_requested'&&!d.comments.trim()){status('退修請填修改意見。');$('#package-comments').focus();return;}
- save();const a=make('a');a.href=blob(JSON.stringify(d,null,2)+'\n','application/json');a.download=current.manifest.submission_id+'_審核回覆.json';document.body.append(a);a.click();a.remove();status('已下載審核回覆 JSON，交回 Cowork 接收。');
+ save();const a=make('a');a.href=blob(JSON.stringify(d,null,2)+'\n','application/json');a.download=current.manifest.submission_id+'_審核回覆.json';document.body.append(a);a.click();a.remove();status('已下載審核回覆 JSON，請傳回製作團隊，由團隊交回 Cowork。');
 });
 globalThis.PackageReview={show:next=>{if(!labels[next])return;sequence++;stage=next;current=cache[stage]||null;undo=null;render();status('');}};
 })();

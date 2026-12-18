@@ -2,6 +2,7 @@
 """Build the offline operator entry from the canonical A/B/C text prompts."""
 from pathlib import Path
 import json,hashlib, html
+from package_submission import BROWSER_LIMITS, STAGES, REVIEW_BASE
 
 root=Path(__file__).resolve().parents[1]
 def link(title,path,note):return {'title':title,'path':path,'note':note}
@@ -49,7 +50,9 @@ stages={
   'state':'waiting_site_review','stopTitle':'C 完成後：整包交付完整網站',
   'stopBody':'完整網頁、素材與驗收紀錄整包交給審核者；本網站不另填 C 審核表。'}
 }
-for s in stages.values():
+for letter,s in stages.items():
+ s['tool_stage']=next(key for key,value in STAGES.items() if value[0]==letter)
+ s['review_url']=REVIEW_BASE+('#review-plan' if letter=='A' else '#form-submission-B') if letter!='C' else 'C 直接交付完整網站、素材與驗收紀錄整包，不另填網站審核表'
  s['prompt']=(root/'03_AI指令'/(s['file']+'.txt')).read_text()
  s['document']='03_AI指令/'+s['file']+'.html'
  s['deliverables'].append(delivery('配對的成果 ZIP＋審核 ZIP','review/transfers/本段版本/'))
@@ -62,7 +65,7 @@ for line in (root/'02_審核與清單/一致性與功能驗收表.md').read_text
   checks.append(dict(id=cells[0],title=cells[1],expected=cells[2]))
 checklist=[line[6:] for line in (root/'02_審核與清單/製作者checklist.md').read_text().splitlines() if line.startswith('- [ ] ')]
 assert len(checks)==16 and len(checklist)>=15
-forms={'plan_contract_sha256':hashlib.sha256((root/'tools/plan-summary-schema.json').read_bytes()).hexdigest(),'plan_summary':json.loads((root/'tools/plan-summary-schema.json').read_text())}
+forms={'review_zip_limits':BROWSER_LIMITS,'plan_contract_sha256':hashlib.sha256((root/'tools/plan-summary-schema.json').read_bytes()).hexdigest(),'plan_summary':json.loads((root/'tools/plan-summary-schema.json').read_text())}
 template=(root/'tools/operator-workbench.tpl').read_text()
 assert template.count('__OPERATOR_DATA__')==template.count('__FORMS_DATA__')==1
 example=json.loads((root/'06_原始公版與範本/範例索引.json').read_text())
