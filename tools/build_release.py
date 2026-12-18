@@ -9,7 +9,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '1.7.3'
+VERSION = '1.7.4'
 PREFIX = '跨科教材網站製作封裝包_v' + VERSION
 HISTORY = '07_範例網頁封包/干涉與繞射_原站快照'
 SKIP = {'.git', '.DS_Store', '__MACOSX', '__pycache__'}
@@ -29,6 +29,7 @@ def main():
     subprocess.run([sys.executable, str(ROOT / 'tools/test_plan_gate.py')], check=True)
     subprocess.run([sys.executable, str(ROOT / 'tools/sync_example.py'), '--check'], check=True)
     subprocess.run([sys.executable, str(ROOT / 'tools/render_reading.py')], check=True)
+    subprocess.run([sys.executable, str(ROOT / 'tools/test_submission_workflow.py')], check=True)
     for d in sorted((ROOT / '04_Skills').iterdir()):
         if not (d / 'SKILL.md').is_file():
             continue
@@ -64,11 +65,20 @@ def main():
             z.extractall(tmp)
         bundle = Path(tmp) / PREFIX
         subprocess.run([sys.executable, str(bundle / 'tools/check_package.py')], check=True)
+        subprocess.run([sys.executable, str(bundle / 'tools/test_plan_gate.py')], check=True)
+        subprocess.run([sys.executable, str(bundle / 'tools/test_submission_workflow.py')], check=True)
         for line in (bundle / 'SHA256SUMS.txt').read_text().splitlines():
             sha, name = line.split('  ', 1)
             if hashlib.sha256((bundle / name).read_bytes()).hexdigest() != sha:
                 raise SystemExit('Packaged checksum differs: ' + name)
-    print(json.dumps({'zip': str(dest), 'bytes': dest.stat().st_size, 'files': len(records), 'verified_extracted_bundle': True}, ensure_ascii=False, indent=2))
+        # Prompts, every Skill (including its install ZIP), and tools must match the website sources byte for byte.
+        matched = 0
+        for name, content in records.items():
+            if name.startswith(('03_AI指令/', '04_Skills/', 'tools/')):
+                if (ROOT / name).read_bytes() != (bundle / name).read_bytes():
+                    raise SystemExit('Website and download differ: ' + name)
+                matched += 1
+    print(json.dumps({'zip': str(dest), 'version':VERSION, 'bytes': dest.stat().st_size, 'sha256':hashlib.sha256(dest.read_bytes()).hexdigest(), 'files': len(records), 'website_instruction_files_matched':matched, 'verified_extracted_bundle': True}, ensure_ascii=False, indent=2))
 
 
 if __name__ == '__main__':

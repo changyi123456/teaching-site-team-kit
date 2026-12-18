@@ -11,7 +11,7 @@
 </head>
 <body>
 <a class="skip" href="#main">跳至操作內容</a>
-<header class="topbar"><a class="brand" href="#workflow">教材網站・團隊工作台</a><span>規格 v1.7.3 · 網頁 2026.12.18</span><a class="library-link" href="文件總覽.html">完整文件</a></header>
+<header class="topbar"><a class="brand" href="#workflow">教材網站・團隊工作台</a><span>工作包 v__KIT_VERSION__ · 網頁 2026.12.18</span><a class="library-link" href="文件總覽.html">完整文件</a></header>
 <div class="workbench">
   <aside class="rail" aria-label="工作台導覽">
     <div class="rail-title">這次要做什麼？</div>
@@ -22,8 +22,8 @@
     <section class="intro" id="start" data-screen="work" aria-labelledby="intro-title">
       <p class="eyebrow">把教材做成網站，從這裡開始</p><h1 id="intro-title">選一段，複製指令。</h1>
       <p class="lead">先下載並解壓縮，讓 Cowork 讀取封裝包與教材。</p>
-      <div class="quick-actions"><a class="download-kit" id="kit-download" href="downloads/teaching-site-kit-v1.7.3.zip" download>下載工作包 v1.7.3</a><a href="#resources">看最新教學範例 ↗</a></div>
-      <p class="small">本次網站指令已更新；整包下載待同步。第一次使用，先完成<a href="#setup">首次設定</a>；已設定可直接選下方段落。</p>
+      <div class="quick-actions"><a class="download-kit" id="kit-download" href="downloads/teaching-site-kit-v__KIT_VERSION__.zip" download>下載工作包 v__KIT_VERSION__</a><a href="#resources">看最新教學範例 ↗</a></div>
+      <p class="small">下載包內的 Prompt、Skills 與工具已和本網站同步。第一次使用，先完成<a href="#setup">首次設定</a>；已設定可直接選下方段落。</p>
       <details class="project-settings"><summary>填入資料夾位置（選填，會帶入指令）</summary><div class="settings-fields">
         <label>封裝包位置<input id="kit-path" type="text" autocomplete="off" placeholder="解壓縮後的資料夾"></label>
         <label>教師教材資料位置<input id="materials-path" type="text" autocomplete="off" placeholder="你的教材資料夾，或按下方使用本包範例"></label><button class="secondary" id="use-example" type="button">使用本包最新範例</button>

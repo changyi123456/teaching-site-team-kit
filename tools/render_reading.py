@@ -3,6 +3,7 @@
 """Render this kit's Markdown subset to portable, offline HTML. No dependencies."""
 from pathlib import Path
 import re,html,os,subprocess,sys
+from build_release import VERSION
 root=Path(__file__).resolve().parents[1]
 folders=['01_講解與流程','02_審核與清單','03_AI指令','09_示範走讀','11_驗證與交付']
 docs=[root/'06_原始公版與範本/最新範例說明.md',root/'06_原始公版與範本/README.md',root/'13_送審與分離交付/README.md',root/'團隊操作者手冊.md',root/'一鍵啟動指令.md',root/'12_教師素材交付包/README.md',root/'README.md',root/'來源與使用說明.md',root/'04_Skills/安裝與使用.md',root/'05_共用網站母版/README.md',root/'05_共用網站母版/資料規格.md',root/'07_範例網頁封包/README.md',root/'07_範例網頁封包/外部網址盤點.md',root/'tools/README.md']
@@ -24,7 +25,7 @@ def inline(s,source):
 copyjs="""<script>document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const t=b.nextElementSibling.innerText;try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t)}else{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();if(!document.execCommand('copy'))throw Error();a.remove()}b.textContent='已複製'}catch{b.textContent='請選取下方文字手動複製'}}));</script>"""
 def shell(title,body,base):
  css=rel(root/'tools/reading.css',base);home=rel(root/'開始使用.html',base)
- return '<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+html.escape(title)+'｜教材網站製作封裝包</title><link rel="icon" href="'+rel(root/'tools/team-icon.svg',base)+'" type="image/svg+xml"><link rel="stylesheet" href="'+css+'"></head><body><nav class="top"><a href="'+home+'">教材網站製作封裝包</a><small>Cowork · 跨科共用 · v1.7.3</small></nav><main class="layout">'+body+'</main>'+copyjs+'</body></html>'
+ return '<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+html.escape(title)+'｜教材網站製作封裝包</title><link rel="icon" href="'+rel(root/'tools/team-icon.svg',base)+'" type="image/svg+xml"><link rel="stylesheet" href="'+css+'"></head><body><nav class="top"><a href="'+home+'">教材網站製作封裝包</a><small>Cowork · 跨科共用 · v'+VERSION+'</small></nav><main class="layout">'+body+'</main>'+copyjs+'</body></html>'
 def markdown(text,source):
  lines=text.splitlines();out=[];i=0
  while i<len(lines):

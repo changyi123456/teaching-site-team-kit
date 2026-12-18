@@ -3,6 +3,7 @@
 from pathlib import Path
 import json,hashlib, html
 from package_submission import BROWSER_LIMITS, STAGES, REVIEW_BASE
+from build_release import VERSION
 
 root=Path(__file__).resolve().parents[1]
 def link(title,path,note):return {'title':title,'path':path,'note':note}
@@ -66,16 +67,20 @@ for line in (root/'02_審核與清單/一致性與功能驗收表.md').read_text
 checklist=[line[6:] for line in (root/'02_審核與清單/製作者checklist.md').read_text().splitlines() if line.startswith('- [ ] ')]
 assert len(checks)==16 and len(checklist)>=15
 forms={'review_zip_limits':BROWSER_LIMITS,'plan_contract_sha256':hashlib.sha256((root/'tools/plan-summary-schema.json').read_bytes()).hexdigest(),'plan_summary':json.loads((root/'tools/plan-summary-schema.json').read_text())}
-template=(root/'tools/operator-workbench.tpl').read_text()
+template=(root/'tools/operator-workbench.tpl').read_text().replace('__KIT_VERSION__',VERSION)
 assert template.count('__OPERATOR_DATA__')==template.count('__FORMS_DATA__')==1
 example=json.loads((root/'06_原始公版與範本/範例索引.json').read_text())
 example_links='<ul>'+''.join('<li><a href="'+html.escape(example['root']+'/'+d['path'],quote=True)+'">'+html.escape(Path(d['path']).name)+'</a><small>'+html.escape(d['role'])+'</small></li>' for d in example['documents'])+'</ul>'
-result=template.replace('__EXAMPLE_LINKS__',example_links).replace('__OPERATOR_DATA__',encode({'version':'1.7.3','content_use_rule':(root/'00_內容使用與網站製作限制.txt').read_text(),'example_root':example['root'],'stages':stages,'setup':(root/'03_AI指令/0_首次設定與Skills就緒.txt').read_text(),'package_prompt':(root/'03_AI指令/13_打包送審與接收回覆.txt').read_text()})).replace('__FORMS_DATA__',encode(forms))
+result=template.replace('__EXAMPLE_LINKS__',example_links).replace('__OPERATOR_DATA__',encode({'version':VERSION,'content_use_rule':(root/'00_內容使用與網站製作限制.txt').read_text(),'example_root':example['root'],'stages':stages,'setup':(root/'03_AI指令/0_首次設定與Skills就緒.txt').read_text(),'package_prompt':(root/'03_AI指令/13_打包送審與接收回覆.txt').read_text()})).replace('__FORMS_DATA__',encode(forms))
 # Immutable asset names prevent an old validator being mixed with a new page.
+current_assets=set()
 for name in ['operator.css','operator.js','plan-clarification.js','plan-contract.js','plan-review.js','review-zip.js','package-review.js']:
  source=root/'tools'/name;digest=hashlib.sha256(source.read_bytes()).hexdigest()[:12]
  target=source.with_name(source.stem+'.'+digest+source.suffix);target.write_bytes(source.read_bytes())
+ current_assets.add(target.name)
  result=__import__('re').sub(r'tools/'+__import__('re').escape(name)+r'\?v=[^\"]+', 'tools/'+target.name,result)
+for old in (root/'tools').iterdir():
+ if __import__('re').fullmatch(r'.+\.[a-f0-9]{12}\.(?:js|css)',old.name) and old.name not in current_assets:old.unlink()
 (root/'開始使用.html').write_text(result,encoding='utf-8')
 (root/'index.html').write_text(result,encoding='utf-8')
 print('Built offline operator entry: 3 canonical prompts, A/B/C online review, no legacy form dropdown')

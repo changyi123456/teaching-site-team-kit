@@ -49,6 +49,9 @@ embedded=re.search(r'<script id="operator-data" type="application/json">(.*?)</s
 if not embedded:errors.append('No operator data')
 else:
  data=json.loads(embedded[1])
+ from build_release import VERSION
+ if data.get('version')!=VERSION or 'teaching-site-kit-v'+VERSION+'.zip' not in portal:errors.append('Download/page release version differs')
+ if '整包下載待同步' in portal:errors.append('Stale pending-download notice')
  for stage in 'ABC':
   prompt=(root/'03_AI指令'/(data['stages'][stage]['file']+'.txt')).read_text()
   if data['stages'][stage]['prompt']!=prompt:errors.append('Stale embedded prompt: '+stage)
@@ -91,6 +94,7 @@ else:
  ids=re.findall(r'\bid="([^"]+)"',portal)
  if len(ids)!=len(set(ids)):errors.append('Duplicate element IDs on workbench')
 scaffold=json.loads((root/'10_新專案工作區/work/規劃成果/A階段整合摘要.json').read_text())
+if json.loads((root/'10_新專案工作區/work/專案狀態.json').read_text()).get('package_version')!=VERSION:errors.append('Scaffold package version differs from release')
 if scaffold.get('kind')!=SCHEMA['kind'] or set(scaffold.get('summary',{}))!={f['id'] for f in FIELDS} or scaffold.get('team_review',{}).get('status')!='pending':errors.append('A summary scaffold differs from current contract')
 if scaffold!=SCHEMA['output_template']:errors.append('A scaffold differs from canonical output template')
 from sync_plan_contract import audit as audit_plan_contract

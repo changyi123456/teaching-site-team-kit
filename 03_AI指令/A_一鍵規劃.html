@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A｜教材整合與五項摘要｜教材網站製作封裝包</title><link rel="icon" href="../tools/team-icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../tools/reading.css"></head><body><nav class="top"><a href="../開始使用.html">教材網站製作封裝包</a><small>Cowork · 跨科共用 · v1.7.3</small></nav><main class="layout"><div class="docmeta">03_AI指令/A_一鍵規劃.md · <a href="A_一鍵規劃.md">原始 Markdown</a></div><article><h1>A｜教材整合與五項摘要</h1><p>先 grill me 逐題釐清並取得使用者確認，才整併五項摘要；團隊核對後送審。</p><button class="copy" type="button">複製這段指令</button><pre><code>請執行 A 段：教材整合與網站規劃。
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A｜教材整合與五項摘要｜教材網站製作封裝包</title><link rel="icon" href="../tools/team-icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../tools/reading.css"></head><body><nav class="top"><a href="../開始使用.html">教材網站製作封裝包</a><small>Cowork · 跨科共用 · v1.7.4</small></nav><main class="layout"><div class="docmeta">03_AI指令/A_一鍵規劃.md · <a href="A_一鍵規劃.md">原始 Markdown</a></div><article><h1>A｜教材整合與五項摘要</h1><p>先 grill me 逐題釐清並取得使用者確認，才整併五項摘要；團隊核對後送審。</p><button class="copy" type="button">複製這段指令</button><pre><code>請執行 A 段：教材整合與網站規劃。
 
 教材呈現與網站製作限制
 更新日期：2026-12-18
@@ -49,7 +49,7 @@ team_review.status 保持 pending，其餘核對欄位留空；不得代填團�
 收到團隊交回、可核對的 JSON 後，存回 work/規劃成果/A階段整合摘要.json，再執行 plan_summary.py，核對版本、內容指紋及其生成的規劃摘要.md。JSON 與摘要內容修改後須重新由團隊核對，不能沿用舊核對紀錄。若本次已附有效核對後 JSON，直接接續，不重問同一核對。
 更新製作者 checklist、同一審核書與缺口資料。A 的主要送審摘要就是規劃摘要.md，不另要求團隊重填 review/製作者送審摘要.md。以同一版本執行 tools/fingerprint_project.py --project 專案位置 --stage plan --version 摘要內部版本 --output review/submissions/A_摘要內部版本 固定本次規劃，再依 13_送審與分離交付/README.md 和 03_AI指令/13_打包送審與接收回覆.txt 用 package_submission.py 產生成果 ZIP＋審核 ZIP，並用 verify_submission.py 校驗。打包版本由工具讀取已核對 JSON，不另手填 --version；正式審核入口為本網站 #review-plan。
 審核包首先展開五項整合摘要，詳細來源、R01–R10 與 checklist 作附件。工具會先攔截缺少 grill me 逐題問答或使用者確認的摘要，再攔截未經團隊核對、核對後內容被改動或 JSON／Markdown 不一致的 A 成果；不要繞過檢查。
-狀態設 waiting_plan_review，正式審核維持 pending；回報「A 段整合摘要已由團隊核對，請審核規劃版本〔版本〕」，提供兩包與待決事項後停止。規劃核定且負責人另啟動 B 才做 UI；不自動跨段或發布。
+狀態設 waiting_plan_review，正式審核維持 pending；回報「A 段整合摘要已由團隊核對，請審核規劃版本〔版本〕」，提供「A 規劃成果 ZIP＋A 審核資料 ZIP」與待決事項後停止；摘要 JSON 是前一步交回 Cowork 打包的資料，不是唯一送審檔。附給審核者使用的 A 審核網址，製作者只轉傳並等待，不自行進去填核定。規劃核定且負責人另啟動 B 才做 UI；不自動跨段或發布。
 
 【A 產出格式｜依既有 A 要求，完整欄位對照】
 本格式只完整列出既有 A 產出要求，不新增 A 階段工作；schema_version 固定為 2。

@@ -74,7 +74,7 @@ python3 tools/init_project.py --destination "/你的專案/光學練習" --name 
 python3 tools/build_release.py
 ```
 
-重建閱讀頁、工作台、Skill ZIP 與 SHA256SUMS，再檢查並產生 v1.7.3 工作包。為避免重複夾帶十月網站，下載包的歷史網站入口指向線上快照；儲存庫中的 77 個原站檔仍保留，最新 87 個來源檔完整入包。
+重建閱讀頁、工作台、Skill ZIP 與 SHA256SUMS，再檢查並產生 v1.7.4 工作包。為避免重複夾帶十月網站，下載包的歷史網站入口指向線上快照；儲存庫中的 77 個原站檔仍保留，最新 87 個來源檔完整入包。
 
 
 ## v1.7：A 先釐清確認，再整併五項摘要
@@ -108,3 +108,8 @@ python3 tools/plan_summary.py --project "/你的專案/新教材" --check-only
 ## 角色與自動送審參數
 
 製作團隊使用 #submit-A／#submit-B 打包入口；審核者使用 #review-plan／#form-submission-B 匯入審核 ZIP，再配對成果 ZIP、下載回覆交回團隊。package_submission.py 的 --project-id／--version／--output 為可選內部參數；省略時由工具自動處理。A 沿用已核對 JSON 版本，B／C 依各段歷次交付自動遞增，不要求操作者手填。舊下載包用既有參數，由 Cowork 自動帶值，格式不變；tests/test 名稱帶 TEST_ONLY 的資料不作正式核定。
+
+
+## v1.7.4 完整下載包同步
+
+版本以 build_release.py 的 VERSION 為準，工作台與閱讀頁使用同一版本。建置會核對每個封裝檔的 SHA-256、解壓後重新檢查及執行 A／B 整合測試，並逐檔比對 03_AI指令、04_Skills 與 tools 是否和網站來源完全一致。下載檔名含版本，避免沿用舊檔快取；壓縮包不含歷史下載包，十月網站仍作線上參考。

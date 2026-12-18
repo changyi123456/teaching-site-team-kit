@@ -34,7 +34,7 @@ function render(changeHash=false){
  if(stage==='A'){const a=document.createElement('a');a.href='#form-submission-A';set(a,'A 摘要核對');prepare.append('先完成',a,'，下載 JSON 交回 Cowork。');}
  else set(prepare,stage==='B'?'由 Cowork 完成代表性 UI、自查文件與實測紀錄；網站不重填製作者表單。':'由 Cowork 完成完整網站、素材與全站實測紀錄。');
  if(stage==='C')set(handoff,'將完整網站、必要素材與驗收紀錄整包交給收件者；本網站不另填 C 審核表。');
- else{const a=document.createElement('a');a.href=stage==='A'?'#review-plan':'#form-submission-B';set(a,'審核者：'+stage+' 審核入口');handoff.append('將成果 ZIP、審核資料 ZIP 與「',a,'」一起交給審核者。');}
+ else{const b=document.createElement('button');b.type='button';b.className='text-button';b.dataset.shareReviewer=stage;set(b,'複製給審核者的 '+stage+' 審核網址');b.addEventListener('click',copyReviewerLink);handoff.append(stage==='A'?'將「A 規劃成果 ZIP＋A 審核資料 ZIP」交給審核者。':'將「B UI 預覽 ZIP＋B 審核資料 ZIP」交給審核者。',b);}
  const reading=$('#stage-reading');reading.replaceChildren();
  for(const item of s.reading){const li=document.createElement('li'),a=document.createElement('a'),span=document.createElement('span');a.href=item.path;set(a,item.title);set(span,item.note);li.append(a,span);reading.append(li);}
  const output=$('#stage-deliverables');output.replaceChildren();
@@ -77,14 +77,22 @@ function route(){
 }
 window.addEventListener('hashchange',route);
 ['#kit-path','#materials-path','#project-path'].forEach(id=>$(id).addEventListener('input',()=>{actionSerial++;updateText();}));
-async function copyText(text,textarea,details,label,statusNode=$('#action-status')){
- text=withContentRule(text);const serial=++actionSerial;
+async function clipboardWrite(text){
  let copied=false;
  try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);copied=true;}}catch{/* Try the local-file fallback. */}
  if(!copied){
   const temp=document.createElement('textarea');temp.value=text;temp.setAttribute('aria-label','暫存複製文字');Object.assign(temp.style,{position:'fixed',left:'-9999px',top:'0'});document.body.append(temp);temp.select();
   try{copied=document.execCommand('copy');}catch{copied=false;}finally{temp.remove();}
  }
+ return copied;
+}
+async function copyReviewerLink(){
+ const selected=stage,serial=++actionSerial,copied=await clipboardWrite(data.stages[selected].review_url);
+ if(serial!==actionSerial)return;
+ set($('#review-status'),copied?'已複製給審核者的 '+selected+' 審核網址，請與兩個 ZIP 一起傳給審核者；製作者在此等待回覆。':'請複製這個網址傳給審核者：'+data.stages[selected].review_url);
+}
+async function copyText(text,textarea,details,label,statusNode=$('#action-status')){
+ text=withContentRule(text);const serial=++actionSerial,copied=await clipboardWrite(text);
  if(serial!==actionSerial)return;
  if(copied){set(statusNode,'已複製'+label+'。'+(label.includes('完整指令')?'請貼到 Cowork 執行；本頁尚未啟動工作。':label.includes('摘要要求')?'請貼到 Cowork；先 grill me 逐題釐清與使用者確認，再整併摘要交團隊核對。':'請填寫真實成果後交給審核者。'));}
  else{details.open=true;textarea.focus();textarea.select();set(statusNode,'無法自動複製，已選取'+label+'，請按 Ctrl/Cmd+C 手動複製。');}
