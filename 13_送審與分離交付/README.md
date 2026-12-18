@@ -48,6 +48,11 @@
 python3 封裝包/tools/package_submission.py --project 專案資料夾 --stage plan --submitter 製作者姓名
 python3 封裝包/tools/package_submission.py --project 專案資料夾 --stage ui --submitter 製作者姓名
 python3 封裝包/tools/verify_submission.py --review 審核資料.zip --artifact 成果.zip --reply 審核回覆.json
+## B 可選擴充備註的包內閱讀
+
+B 送審備註必須在審核包內可讀：有公版之外且原件已提供的可選擴充時，整理為 review/送審補充_可選擴充功能.md，列來源、接入方式、已做／未做與限制，並在製作者送審摘要註明。新版 package_submission.py 會將它收入審核資料 ZIP 的「審查文件」，固定指紋並登錄為可讀文件。製作者須匯入本次審核 ZIP 與配對成果 ZIP，確認現有「查看成果與證據」內的「公版之外的可選擴充（送審備註）」可直接讀到全文；不得只另附在 ZIP 外或放進學生頁。無適用項目可省略，不補造內容、不將選配變必做；原教案與核定規劃的必要要求仍照常核對。
+
+檔案不存在時保持既有打包行為；有檔案時必須含有效文字，工具將其放在審查文件並預設展開。這沿用既有 manifest 與回覆格式，不新增表單、段落或核定門檻。
 ```
 
 早期下載包仍要求 --project-id、--version、--output 時，由 Cowork 依打包 Prompt 自動讀取／產生參數，不請使用者填寫。兩包仍沿用同一既有格式。打包後先核對兩包，接收回覆再核對一次；有瀏覽器時再實測網站匯入，不能把 Python 校驗當成網頁已測。

@@ -86,6 +86,24 @@ class SubmissionWorkflowTests(unittest.TestCase):
     if stage=='plan':self.run_tool(dest,'plan_summary.py','--project',self.project,'--check-only')
     review,artifact,result=self.package(stage,root=dest,legacy=True)
     self.assertEqual(self.browser_contract(review,artifact)['stage'],stage)
+ def test_B_extension_note_is_readable_in_review_zip_without_changing_A(self):
+  text='TEST_ONLY 公版之外的可選擴充：知識卡。尚未實作，不是必備功能。\n'
+  name='送審補充_可選擴充功能.md';target='審查文件/'+name
+  (self.project/'review'/name).write_text(text)
+  review,artifact,_=self.package('ui')
+  with zipfile.ZipFile(review) as z:
+   manifest=json.loads(z.read('送審資訊.json'))
+   self.assertIn(target,manifest['review_documents'])
+   self.assertEqual(z.read(target).decode(),text)
+   data=json.loads(re.search(r'<script id="submission-data" type="application/json">([\s\S]*?)</script>',z.read('開始審查.html').decode())[1])
+   note=next(d for d in data['documents'] if d['path']==target)
+   self.assertTrue(note['primary'])
+   self.assertEqual(note['text'],text)
+  with zipfile.ZipFile(artifact) as z:self.assertNotIn(name,z.namelist())
+  self.assertEqual(self.browser_contract(review,artifact)['stage'],'ui')
+  plan,plan_artifact,_=self.package('plan')
+  with zipfile.ZipFile(plan) as z:self.assertNotIn(target,json.loads(z.read('送審資訊.json'))['review_documents'])
+  self.assertEqual(self.browser_contract(plan,plan_artifact)['stage'],'plan')
  def test_tampered_review_documents_are_rejected_by_JS_and_Python(self):
   review,artifact,_=self.package('ui');bad=Path(self.temp.name)/'bad.zip'
   with zipfile.ZipFile(review) as src,zipfile.ZipFile(bad,'w',zipfile.ZIP_DEFLATED) as dst:

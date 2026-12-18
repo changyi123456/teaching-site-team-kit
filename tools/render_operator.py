@@ -36,7 +36,7 @@ stages={
    delivery('UI 差異、裝置畫面與實測','work/UI對照與差異.md、work/UI驗證/'),
    delivery('審核書、預覽驗收表與送審摘要','review/教學網站規劃與審核書.md、review/一致性與功能驗收表.md、review/製作者送審摘要.md')],
   'state':'waiting_ui_review','stopTitle':'B 完成後：停下，送 UI 審核',
-  'stopBody':'交可操作預覽與實測紀錄；核定後，再啟動 C。'},
+  'stopBody':'交預覽與實測紀錄；有可選擴充備註須隨審核 ZIP 直接可讀。核定後，再啟動 C。'},
  'C':{
   'short':'完整網站','title':'完整網站製作與驗收','file':'C_一鍵完整網站','boundary':'開始條件｜規劃與 UI 均核定，且負責人明確啟動 C',
   'description':'依核定 UI 完成所有章節與功能，實測後交付網站。',

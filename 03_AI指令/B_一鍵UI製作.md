@@ -50,4 +50,5 @@ B 整合製作必做（2026-12-18 修訂）
 依打包指令由工具自動產生本段交付版本，再讀交付清單的 version，以同版執行 tools/fingerprint_project.py --project 專案位置 --stage ui --version 自動產生的版本 --output review/submissions/本段自動版本 固定附件；不要求使用者手填代號或版本。狀態設 waiting_ui_review，reviews.ui 保留 pending；回覆「B 段完成，請審核 UI 版本〔版本〕」，列畫面、差異及限制，然後停止。通過後由使用者另貼 C 段。
 
 本段送審採檔案傳遞：依 13_送審與分離交付/README.md 及 03_AI指令/13_打包送審與接收回覆.txt，使用 package_submission.py 產生成果 ZIP＋審核 ZIP。C 的完整網站包只收 site，部署交接說明放 review/部署交接說明.md。確認本段由 Cowork 產生的製作者文件與實測紀錄已存到 review；不要求網站匯出舊表單；缺件先列出，不宣稱送審完成。兩包校驗後一起交付並停止，收到回覆以 verify_submission.py --reply 核對。
+B 送審備註必須在審核包內可讀：有公版之外且原件已提供的可選擴充時，整理為 review/送審補充_可選擴充功能.md，列來源、接入方式、已做／未做與限制，並在製作者送審摘要註明。新版 package_submission.py 會將它收入審核資料 ZIP 的「審查文件」，固定指紋並登錄為可讀文件。製作者須匯入本次審核 ZIP 與配對成果 ZIP，確認現有「查看成果與證據」內的「公版之外的可選擴充（送審備註）」可直接讀到全文；不得只另附在 ZIP 外或放進學生頁。無適用項目可省略，不補造內容、不將選配變必做；原教案與核定規劃的必要要求仍照常核對。
 ```
