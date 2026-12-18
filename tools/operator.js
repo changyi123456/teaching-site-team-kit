@@ -17,23 +17,16 @@ function promptText(){return bindPaths(data.stages[stage].prompt);}
 function setupText(){return bindPaths(data.setup);}
 function packageText(){return bindPaths(data.package_prompt).replaceAll('〔段落〕',stage);}
 function withContentRule(text){const rule=data.content_use_rule||'';return !rule||text.includes('不得擅自創作、新增、改寫、換詞或補寫')?text:rule+'\n\n'+text;}
-function submissionText(){
- const s=data.stages[stage];
- if(stage==='A')return promptText();
-
- return `請審核本次 ${stage} 段（${s.short}）成果。\n\n專案位置：${value('#project-path')||'〔填寫〕'}\n製作者／日期：〔填寫〕\n提交版本：〔填寫〕\n成果入口與固定附件 manifest：〔填寫相對路徑〕\n同一份審核書：review/教學網站規劃與審核書.md\n${stage==='A'?'規劃自查與缺口':'本段驗收表與實測證據'}：〔填寫；未測及不適用須說明〕\n本次已完成：〔填寫〕\n待補／限制與影響：〔填寫；無則寫無〕\n需要教師或審核者決定：〔填寫〕\n\n目前狀態：${s.state}（待審，不是核定）\n請審核者對上述版本回覆通過或退修。${stage==='C'?'成品通過後仍須另外授權發布。':'下一段另行明確啟動，不自動跨段。'}\n`;
-}
-function updateText(){set($('#action-status'),'');set($('#setup-status'),'');$('#setup-preview').value=setupText();$('#package-preview').value=packageText();$('#prompt-preview').value=promptText();$('#submission-preview').value=withContentRule(submissionText());}
+function updateText(){set($('#action-status'),'');set($('#setup-status'),'');$('#setup-preview').value=setupText();$('#package-preview').value=packageText();$('#prompt-preview').value=promptText();}
 function render(changeHash=false){
  actionSerial++;
  const s=data.stages[stage];
  for(const tab of tabs){const selected=tab.dataset.stage===stage;tab.setAttribute('aria-selected',String(selected));tab.tabIndex=selected?0:-1;}
  $('#stage-panel').setAttribute('aria-labelledby','tab-'+stage);
  set($('#stage-boundary'),s.boundary);set($('#stage-title'),stage+' 段｜'+s.title);set($('#stage-description'),s.description);$('#a-required-flow').hidden=stage!=='A';
- set($('#copy-prompt'),'複製 '+stage+' 段完整指令');set($('#copy-submission'),'複製 '+stage+' 段送審摘要格式');
+ set($('#copy-prompt'),'複製 '+stage+' 段完整指令');
  set($('#review-stage'),stage+' '+s.short);
- document.querySelectorAll('[data-submission-link]').forEach(a=>{a.href='#form-submission-'+stage;a.textContent=stage==='A'?'核對五項整合摘要':'填寫'+stage+' 段送審摘要';});
- if(stage==='A')set($('#copy-submission'),'複製釐清確認後的摘要要求');
+ document.querySelectorAll('[data-submission-link]').forEach(a=>{a.href=stage==='C'?'#delivery':'#form-submission-'+stage;a.textContent=stage==='A'?'核對五項整合摘要':stage==='B'?'B UI 審核':'C 完整網站交付';});
  const reading=$('#stage-reading');reading.replaceChildren();
  for(const item of s.reading){const li=document.createElement('li'),a=document.createElement('a'),span=document.createElement('span');a.href=item.path;set(a,item.title);set(span,item.note);li.append(a,span);reading.append(li);}
  const output=$('#stage-deliverables');output.replaceChildren();
@@ -55,12 +48,21 @@ function showScreen(view){
 }
 function route(){
  const hash=location.hash;
- const view=hash.startsWith('#form-')||hash==='#forms'?'forms':['#setup','#resources','#review'].includes(hash)?hash.slice(1):'work';
+ const selected=hash.match(/^#form-submission-([ABC])$/);
+ if(selected){stage=selected[1];render();}
+ if(['#delivery','#form-submission-C'].includes(hash)){stage='C';render();}
+ else if(['#forms','#form-submission','#review-plan'].includes(hash)){stage='A';render();}
+ const isForms=['#forms','#form-submission','#form-submission-A','#form-submission-B','#review-plan'].includes(hash);
+ const view=hash==='#form-submission-C'?'delivery':isForms?'forms':hash.startsWith('#form-')?'review':['#setup','#resources','#review','#delivery'].includes(hash)?hash.slice(1):'work';
  if(/^#[ABC]$/.test(hash)){stage=hash.slice(1);render();}
  showScreen(view);
+ const formal=hash==='#review-plan',reviewStage=formal?'plan':selected&&selected[1]==='B'?'ui':null;
+ $('#a-review').hidden=!!reviewStage;$('#package-review').hidden=!reviewStage;
+ document.querySelectorAll('[data-review-stage]').forEach(a=>a.setAttribute('aria-current',a.dataset.reviewStage===(reviewStage||'plan')?'page':'false'));
+ if(view==='forms'){if(reviewStage&&globalThis.PackageReview)PackageReview.show(reviewStage);else if(!reviewStage&&globalThis.PlanReview)PlanReview.show();}
+
 }
 window.addEventListener('hashchange',route);
-document.addEventListener('submission-stage',e=>{if(['A','B','C'].includes(e.detail)){stage=e.detail;render();}});
 ['#kit-path','#materials-path','#project-path'].forEach(id=>$(id).addEventListener('input',()=>{actionSerial++;updateText();}));
 async function copyText(text,textarea,details,label,statusNode=$('#action-status')){
  text=withContentRule(text);const serial=++actionSerial;
@@ -75,7 +77,6 @@ async function copyText(text,textarea,details,label,statusNode=$('#action-status
  else{details.open=true;textarea.focus();textarea.select();set(statusNode,'無法自動複製，已選取'+label+'，請按 Ctrl/Cmd+C 手動複製。');}
 }
 $('#copy-prompt').addEventListener('click',()=>copyText(promptText(),$('#prompt-preview'),$('#prompt-details'),stage+' 段完整指令'));
-$('#copy-submission').addEventListener('click',()=>copyText(submissionText(),$('#submission-preview'),$('#submission-details'),stage==='A'?'釐清確認後的摘要要求':stage+' 段送審摘要',$('#review-status')));
 $('#download-prompt').addEventListener('click',()=>{
  const blob=new Blob([promptText()],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=stage+'_'+data.stages[stage].title+'_指令.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);set($('#action-status'),'已準備 '+stage+' 段指令 TXT 下載；請依瀏覽器提示儲存。');
 });
@@ -84,5 +85,6 @@ $('#use-example').addEventListener('click',()=>{$('#materials-path').value='封�
 $('#copy-setup').addEventListener('click',()=>copyText(setupText(),$('#setup-preview'),$('#setup-details'),'首次設定完整指令',$('#setup-status')));
 $('#download-setup').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([setupText()],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='0_首次設定與Skills就緒.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);set($('#setup-status'),'已準備首次設定 TXT 下載；請貼到 Cowork 執行。');});
 if(location.protocol==='file:'){$('#kit-download').href='https://changyi123456.github.io/teaching-site-team-kit/';$('#kit-download').removeAttribute('download');set($('#kit-download'),'線上版本與下載');}
+window.addEventListener('DOMContentLoaded',route);
 render();route();
 })();

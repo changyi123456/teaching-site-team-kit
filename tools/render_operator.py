@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the offline operator entry from the canonical A/B/C text prompts."""
 from pathlib import Path
-import json, html
+import json,hashlib, html
 
 root=Path(__file__).resolve().parents[1]
 def link(title,path,note):return {'title':title,'path':path,'note':note}
@@ -46,8 +46,8 @@ stages={
    delivery('完整、可部署的教材網站','site/'),
    delivery('驗收結果與真實操作證據','review/一致性與功能驗收表.md、work/成品驗證/'),
    delivery('同份審核書、送審摘要及成品指紋','review/教學網站規劃與審核書.md、review/製作者送審摘要.md、review/submissions/')],
-  'state':'waiting_site_review','stopTitle':'C 完成後：停下，送成品驗收',
-  'stopBody':'交網站、驗收結果與限制；發布另行授權。'}
+  'state':'waiting_site_review','stopTitle':'C 完成後：整包交付完整網站',
+  'stopBody':'完整網頁、素材與驗收紀錄整包交給審核者；本網站不另填 C 審核表。'}
 }
 for s in stages.values():
  s['prompt']=(root/'03_AI指令'/(s['file']+'.txt')).read_text()
@@ -62,12 +62,17 @@ for line in (root/'02_審核與清單/一致性與功能驗收表.md').read_text
   checks.append(dict(id=cells[0],title=cells[1],expected=cells[2]))
 checklist=[line[6:] for line in (root/'02_審核與清單/製作者checklist.md').read_text().splitlines() if line.startswith('- [ ] ')]
 assert len(checks)==16 and len(checklist)>=15
-forms={'definitions':json.loads((root/'tools/form-definitions.json').read_text()),'acceptance':checks,'checklist':checklist,'plan_summary':json.loads((root/'tools/plan-summary-schema.json').read_text())}
+forms={'plan_contract_sha256':hashlib.sha256((root/'tools/plan-summary-schema.json').read_bytes()).hexdigest(),'plan_summary':json.loads((root/'tools/plan-summary-schema.json').read_text())}
 template=(root/'tools/operator-workbench.tpl').read_text()
 assert template.count('__OPERATOR_DATA__')==template.count('__FORMS_DATA__')==1
 example=json.loads((root/'06_原始公版與範本/範例索引.json').read_text())
 example_links='<ul>'+''.join('<li><a href="'+html.escape(example['root']+'/'+d['path'],quote=True)+'">'+html.escape(Path(d['path']).name)+'</a><small>'+html.escape(d['role'])+'</small></li>' for d in example['documents'])+'</ul>'
 result=template.replace('__EXAMPLE_LINKS__',example_links).replace('__OPERATOR_DATA__',encode({'version':'1.7.3','content_use_rule':(root/'00_內容使用與網站製作限制.txt').read_text(),'example_root':example['root'],'stages':stages,'setup':(root/'03_AI指令/0_首次設定與Skills就緒.txt').read_text(),'package_prompt':(root/'03_AI指令/13_打包送審與接收回覆.txt').read_text()})).replace('__FORMS_DATA__',encode(forms))
+# Immutable asset names prevent an old validator being mixed with a new page.
+for name in ['operator.css','operator.js','plan-clarification.js','plan-contract.js','plan-review.js','review-zip.js','package-review.js']:
+ source=root/'tools'/name;digest=hashlib.sha256(source.read_bytes()).hexdigest()[:12]
+ target=source.with_name(source.stem+'.'+digest+source.suffix);target.write_bytes(source.read_bytes())
+ result=__import__('re').sub(r'tools/'+__import__('re').escape(name)+r'\?v=[^\"]+', 'tools/'+target.name,result)
 (root/'開始使用.html').write_text(result,encoding='utf-8')
 (root/'index.html').write_text(result,encoding='utf-8')
-print('Built offline operator entry: 3 canonical prompts, 5 editable forms, 16 acceptance items')
+print('Built offline operator entry: 3 canonical prompts, A/B/C online review, no legacy form dropdown')
