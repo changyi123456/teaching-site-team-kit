@@ -52,6 +52,15 @@ else:
  for stage in 'ABC':
   prompt=(root/'03_AI指令'/(data['stages'][stage]['file']+'.txt')).read_text()
   if data['stages'][stage]['prompt']!=prompt:errors.append('Stale embedded prompt: '+stage)
+
+rule=(root/'00_內容使用與網站製作限制.txt').read_text()
+if data.get('content_use_rule')!=rule:errors.append('Stale content-use rule on workbench')
+for stage in 'ABC':
+ if rule.strip() not in data['stages'][stage]['prompt']:errors.append('Missing content-use rule: '+stage)
+for skill in (root/'04_Skills').glob('*/SKILL.md'):
+ if '不得擅自創作、新增、改寫、換詞或補寫' not in skill.read_text():errors.append('Missing content-use rule in skill: '+skill.parent.name)
+if not (root/'10_新專案工作區/00_內容使用與網站製作限制.txt').is_file():errors.append('Missing content-use rule in project scaffold')
+
 for name in ['A_一鍵規劃','B_一鍵UI製作','C_一鍵完整網站','0_首次設定與Skills就緒','13_打包送審與接收回覆']:
  txt=(root/'03_AI指令'/(name+'.txt')).read_text().strip()
  md=(root/'03_AI指令'/(name+'.md')).read_text()

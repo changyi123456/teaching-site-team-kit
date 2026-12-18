@@ -15,3 +15,5 @@ select:focus-visible{outline:3px solid #ad610d;outline-offset:4px}#setup{scroll-
 .plan-intake{padding:18px 20px;background:var(--soft);border-left:3px solid var(--green);border-radius:6px;margin:20px 0}.plan-intake strong{font-size:14px}.plan-intake .fill-field{font-size:14px}.plan-intake p{margin-bottom:0}.confirmation{display:flex;align-items:flex-start;gap:12px;padding:16px;background:var(--soft);border-radius:6px;cursor:pointer}.confirmation input[type=checkbox]{width:22px;height:22px;flex:0 0 22px;margin:3px 0;accent-color:var(--green)}
 
 #export-plan-confirmed{margin-top:16px}
+
+.content-use-rule{margin:0 0 20px;padding:14px 18px;background:#fff3d9;border-left:4px solid #a77b31;font-size:15px;line-height:1.7}.content-use-rule p{margin:5px 0}.content-use-rule a{font-size:13px}

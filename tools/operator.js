@@ -16,6 +16,7 @@ function bindPaths(source){
 function promptText(){return bindPaths(data.stages[stage].prompt);}
 function setupText(){return bindPaths(data.setup);}
 function packageText(){return bindPaths(data.package_prompt).replaceAll('〔段落〕',stage);}
+function withContentRule(text){const rule=data.content_use_rule||'';return !rule||text.includes('不得擅自創作、新增、改寫、換詞或補寫')?text:rule+'\n\n'+text;}
 function submissionText(){
  const s=data.stages[stage];
  if(stage==='A'){
@@ -24,7 +25,7 @@ function submissionText(){
  }
  return `請審核本次 ${stage} 段（${s.short}）成果。\n\n專案位置：${value('#project-path')||'〔填寫〕'}\n製作者／日期：〔填寫〕\n提交版本：〔填寫〕\n成果入口與固定附件 manifest：〔填寫相對路徑〕\n同一份審核書：review/教學網站規劃與審核書.md\n${stage==='A'?'規劃自查與缺口':'本段驗收表與實測證據'}：〔填寫；未測及不適用須說明〕\n本次已完成：〔填寫〕\n待補／限制與影響：〔填寫；無則寫無〕\n需要教師或審核者決定：〔填寫〕\n\n目前狀態：${s.state}（待審，不是核定）\n請審核者對上述版本回覆通過或退修。${stage==='C'?'成品通過後仍須另外授權發布。':'下一段另行明確啟動，不自動跨段。'}\n`;
 }
-function updateText(){set($('#action-status'),'');set($('#setup-status'),'');$('#setup-preview').value=setupText();$('#package-preview').value=packageText();$('#prompt-preview').value=promptText();$('#submission-preview').value=submissionText();}
+function updateText(){set($('#action-status'),'');set($('#setup-status'),'');$('#setup-preview').value=setupText();$('#package-preview').value=packageText();$('#prompt-preview').value=promptText();$('#submission-preview').value=withContentRule(submissionText());}
 function render(changeHash=false){
  actionSerial++;
  const s=data.stages[stage];
@@ -64,7 +65,7 @@ window.addEventListener('hashchange',route);
 document.addEventListener('submission-stage',e=>{if(['A','B','C'].includes(e.detail)){stage=e.detail;render();}});
 ['#kit-path','#materials-path','#project-path'].forEach(id=>$(id).addEventListener('input',()=>{actionSerial++;updateText();}));
 async function copyText(text,textarea,details,label,statusNode=$('#action-status')){
- const serial=++actionSerial;
+ text=withContentRule(text);const serial=++actionSerial;
  let copied=false;
  try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);copied=true;}}catch{/* Try the local-file fallback. */}
  if(!copied){

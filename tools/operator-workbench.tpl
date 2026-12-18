@@ -4,25 +4,25 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="團隊教材網站製作：準備教材、選擇 A 規劃／B UI／C 完整網站，再複製指令。"><title>團隊工作台｜教材網站製作</title>
   <link rel="icon" href="tools/team-icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="tools/operator.css?v=1.6.0">
+  <link rel="stylesheet" href="tools/operator.css?v=1.6.1">
   <script id="operator-data" type="application/json">__OPERATOR_DATA__</script>
   <script id="forms-data" type="application/json">__FORMS_DATA__</script>
-  <script src="tools/operator.js?v=1.6.0" defer></script><script src="tools/forms.js?v=1.6.0" defer></script>
+  <script src="tools/operator.js?v=1.6.1" defer></script><script src="tools/forms.js?v=1.6.1" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">跳至操作內容</a>
-<header class="topbar"><a class="brand" href="#workflow">教材網站・團隊工作台</a><span>v1.6.0 · 範例更新 2026.12.11</span><a class="library-link" href="文件總覽.html">完整文件</a></header>
+<header class="topbar"><a class="brand" href="#workflow">教材網站・團隊工作台</a><span>v1.6.1 · 範例更新 2026.12.11</span><a class="library-link" href="文件總覽.html">完整文件</a></header>
 <div class="workbench">
   <aside class="rail" aria-label="工作台導覽">
     <div class="rail-title">這次要做什麼？</div>
     <nav><a href="#workflow" data-view="work">開始製作</a><a href="#setup" data-view="setup">首次設定</a><a href="#resources" data-view="resources">最新範例與素材</a><a href="#forms" data-view="forms">填寫與匯出表單</a><a href="#review" data-view="review">送審與交接</a></nav>
     <div class="rail-note"><strong>A → 審核 → B → 審核 → C</strong><p>每次只做一段。完成送審，核定後再啟動下一段；發布另行授權。</p><a href="團隊操作者手冊.html">操作說明</a></div>
   </aside>
-  <main id="main" tabindex="-1">
+  <main id="main" tabindex="-1"><aside id="content-use-rule" class="content-use-rule"><strong>教材呈現與網站製作限制</strong><p>後續教材呈現與網站製作，僅得依現有內容整併、編排與呈現；所有用字、用詞、語句與內容，不得擅自創作、新增、改寫、換詞或補寫。</p><a href="00_內容使用與網站製作限制.txt">適用範圍與缺漏處理</a></aside>
     <section class="intro" id="start" data-screen="work" aria-labelledby="intro-title">
       <p class="eyebrow">把教材做成網站，從這裡開始</p><h1 id="intro-title">選一段，複製指令。</h1>
       <p class="lead">先下載並解壓縮，讓 Cowork 讀取封裝包與教材。</p>
-      <div class="quick-actions"><a class="download-kit" id="kit-download" href="downloads/teaching-site-kit-v1.6.0.zip" download>下載最新工作包</a><a href="#resources">看最新教學範例 ↗</a></div>
+      <div class="quick-actions"><a class="download-kit" id="kit-download" href="downloads/teaching-site-kit-v1.6.1.zip" download>下載最新工作包</a><a href="#resources">看最新教學範例 ↗</a></div>
       <p class="small">第一次使用，先完成<a href="#setup">首次設定</a>；已設定可直接選下方段落。</p>
       <details class="project-settings"><summary>填入資料夾位置（選填，會帶入指令）</summary><div class="settings-fields">
         <label>封裝包位置<input id="kit-path" type="text" autocomplete="off" placeholder="解壓縮後的資料夾"></label>
