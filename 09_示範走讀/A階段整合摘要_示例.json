@@ -1,21 +1,32 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "kind": "teaching-plan-summary",
   "project": "光的干涉與繞射（格式示例）",
   "version": "plan-demo-001",
   "owner": "示例團隊；非實際核對紀錄",
   "summary": {
-    "content_structure": "【01_核心教材文本開發表.docx｜表1／列3／欄2】\n高一上學期物理。\n\n【01_核心教材文本開發表.docx｜表1／列4／欄2】\nPKa-Ⅴc-5：光除了反射和折射現象外，也有干涉及繞射現象。\nPKa-Ⅴc-6：惠更斯原理可以解釋光波如何前進、干涉和繞射。\nPKa-Ⅴc-3：光的微粒說無法解釋，因此支持光的波動說。",
-    "teaching_flow": "【02_單元教案與教學指引.docx｜表6／列3／欄1】\n0–5分\n【02_單元教案與教學指引.docx｜表6／列3／欄2】\n☑ 觀察現象與察覺問題\n◻ 形成問題與假說\n◻ 規劃與執行探究\n◻ 分析資料與形成解釋\n◻ 依據證據提出結論\n◻ 評價與省思\n【02_單元教案與教學指引.docx｜表6／列3／欄3】\n呈現雙狹縫裝置情境，並請學生預測現象，再揭示實拍。\n由觀察提出核心問題或假設形成原因\n承接水波經驗建立兩個次波源的初步假設。\nQ1畫預測並寫理由\nQ2紀錄干涉現象實拍特徵",
-    "learning_tasks": "【02_單元教案與教學指引.docx｜表3／列2／欄2】\n描述照片中的干涉條紋，形成預測與現象觀察以及原理假設。\n評量證據：Q1預測光的干涉現象、Q2光的干涉現象特徵、Q3初步原理假設；課末第1題。",
-    "media_scripts": "【09多模態輔助教材/腳本圖片/09B_多模態輔助教材需求腳本.docx｜表1／列3／欄2】\nQ4左側一維波位移疊加，右側直接指出實拍亮紋或暗紋；Q5標出兩狹縫至同一觀察點的兩光源波程及Δr／λ；Q6標中央與對稱位置。自學以實拍先觀察，再用模型追蹤次波源或薄膜兩路。",
-    "web_interactions": "【09多模態輔助教材/腳本圖片/09B_多模態輔助教材需求腳本.docx｜表8／列3／欄2】\n回想一維波同相與等振幅反相，移動時間游標比較完整週期。\n\n【09多模態輔助教材/腳本圖片/09B_多模態輔助教材需求腳本.docx｜表8／列3／欄3】\n左側位移疊加；右側實拍直接框出對應亮、暗。若以瞬間零值判暗，回看完整週期。",
-    "pending_decisions": "待補：本檔僅示範部分原文摘錄與定位格式，未完成全單元來源、缺件及互動需求核對，不作正式送審資料。"
+    "content_structure": "",
+    "teaching_flow": "",
+    "learning_tasks": "",
+    "media_scripts": "",
+    "web_interactions": "",
+    "pending_decisions": ""
   },
   "team_review": {
     "status": "pending",
     "reviewer": "",
     "reviewed_at": "",
     "content_sha256": ""
+  },
+  "clarification": {
+    "skill": "grill-and-plan-zh-tw",
+    "status": "pending",
+    "project": "光的干涉與繞射（格式示例）",
+    "version": "plan-demo-001",
+    "questions": [],
+    "confirmed_by": "",
+    "confirmed_at": "",
+    "confirmation_quote": "",
+    "confirmation_evidence": ""
   }
 }

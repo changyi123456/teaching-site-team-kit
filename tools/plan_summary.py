@@ -17,14 +17,59 @@ def clean(value):
     return value.replace('\r\n', '\n').replace('\r', '\n').strip()
 
 
+def clarification(raw, project, version):
+    """Require recorded questions, replies and an explicit human confirmation.
+
+    Presence/version checks do not authenticate the person or the quoted reply.
+    Producers and reviewers must check the referenced original conversation.
+    """
+    if not isinstance(raw, dict) or raw.get('skill') != 'grill-and-plan-zh-tw' or raw.get('status') != 'confirmed':
+        raise ValueError('先用 grill me 逐題釐清並取得使用者確認，才能整併五項摘要；不得代填確認。')
+    result={'skill':'grill-and-plan-zh-tw','status':'confirmed'}
+    for key, expected in [('project',project),('version',version)]:
+        result[key]=clean(raw.get(key,''))
+        if result[key]!=expected:raise ValueError('grill me 釐清紀錄與本次專案／版本不符，請重新核對確認。')
+    questions=raw.get('questions')
+    if not isinstance(questions,list) or not 1<=len(questions)<=100:
+        raise ValueError('grill me 必須附至少一題逐題問答，不能只列 Skill 名稱或已完成。')
+    result['questions']=[];seen=set()
+    for item in questions:
+        if not isinstance(item,dict):raise ValueError('grill me 問答格式不正確。')
+        record={key:clean(item.get(key,'')) for key in ['id','question','source_refs','answer_quote','answer_evidence']}
+        if any(not v or v in ['〔填寫〕','待填','TODO'] for v in record.values()):
+            raise ValueError('grill me 每題須附問題、來源、使用者回答原文與回答證據位置；未回答先停下。')
+        if record['id'] in seen:raise ValueError('grill me 問答編號重複。')
+        seen.add(record['id']);result['questions'].append(record)
+    for key in ['confirmed_by','confirmed_at','confirmation_quote','confirmation_evidence']:
+        result[key]=clean(raw.get(key,''))
+        if not result[key] or result[key] in ['〔填寫〕','待填','TODO']:
+            raise ValueError('grill me 缺少使用者確認人、日期、確認原文或證據位置；不得把貼 A 指令當確認。')
+    try:
+        if date.fromisoformat(result['confirmed_at']).isoformat()!=result['confirmed_at']:raise ValueError()
+    except ValueError:raise ValueError('grill me 確認日期須為 YYYY-MM-DD。')
+    return result
+
+
+def clarification_lines(record):
+    lines=['## grill me 逐題釐清與使用者確認','',
+           '確認人／日期：'+record['confirmed_by']+'／'+record['confirmed_at'],
+           '確認原文：'+record['confirmation_quote'],'確認證據：'+record['confirmation_evidence'],'']
+    for q in record['questions']:
+        lines += ['### '+q['id'],'','問題：'+q['question'],'來源：'+q['source_refs'],
+                  '回答原文：'+q['answer_quote'],'回答證據：'+q['answer_evidence'],'']
+    lines += ['此紀錄是摘要整併的前置確認，不代替團隊核對或正式規劃審核。','']
+    return lines
+
+
 def payload(raw):
-    if not isinstance(raw, dict) or raw.get('schema_version') != 1 or raw.get('kind') != SCHEMA['kind']:
-        raise ValueError('不是本工作包的 A 階段整合摘要 JSON。')
-    result = {'schema_version': 1, 'kind': SCHEMA['kind']}
+    if not isinstance(raw, dict) or raw.get('schema_version') != SCHEMA['schema_version'] or raw.get('kind') != SCHEMA['kind']:
+        raise ValueError('請提供新版 A 摘要 JSON；舊摘要須先完成 grill me 逐題釐清與使用者確認，不會自動補成已確認。')
+    result = {'schema_version': SCHEMA['schema_version'], 'kind': SCHEMA['kind']}
     for key in ['project', 'version', 'owner']:
         result[key] = clean(raw.get(key, ''))
         if not result[key] or result[key] in ['〔填寫〕', '待填', 'TODO']:
             raise ValueError('請提供真實專案基本資料，不得猜填：' + key)
+    result['clarification']=clarification(raw.get('clarification'),result['project'],result['version'])
     source = raw.get('summary')
     if not isinstance(source, dict):
         raise ValueError('缺少五項 summary 內容。')
@@ -74,6 +119,7 @@ def markdown(raw):
     lines = ['# ' + SCHEMA['title'], '',
              '教材／專案：' + data['project'], '提交版本：' + data['version'], '整合製作者：' + data['owner'], '',
              '本摘要說明整合後的教學與網站規劃；A 階段功能為預計需求。', '']
+    lines += clarification_lines(data['clarification'])
     for i, field in enumerate(FIELDS, 1):
         lines += ['## ' + str(i) + '. ' + field['title'], '', data['summary'][field['id']], '']
     lines += ['## 團隊核對', '', '核對狀態：' + ('已核對，可送審' if review['status'] == 'checked' else '待團隊核對'),

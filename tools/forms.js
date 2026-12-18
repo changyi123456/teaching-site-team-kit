@@ -2,11 +2,11 @@
 (()=>{'use strict';
 const D=JSON.parse(document.getElementById('forms-data').textContent),$=s=>document.querySelector(s),KEY='teaching-kit:operator-forms:v1';
 const checks=D.acceptance,checklist=D.checklist,defs=D.definitions,planSchema=D.plan_summary;
-const planFields=[...planSchema.fields,planSchema.pending_field],planContent=new Set(['project','version','owner',...planFields.map(f=>f.id)]);
+const planFields=[...planSchema.fields,planSchema.pending_field],planContent=new Set(['project','version','owner','clarification_record',...planFields.map(f=>f.id)]);
 let active='acceptance',draft,saveTimer,serial=0,planAction=0;
 const isPlan=()=>active==='submission'&&draft.forms.submission.stage==='A 規劃';
 function initial(){
- const result={schema_version:1,kit_version:'1.6.2',updated_at:null,forms:{}};
+ const result={schema_version:1,kit_version:'1.7.0',updated_at:null,forms:{}};
  for(const [id,def] of Object.entries(defs)){
   result.forms[id]={};
   for(const section of def.sections)for(const field of section.fields){
@@ -28,7 +28,7 @@ function normalize(input){
   const source=input.forms[id];if(!source||typeof source!=='object')continue;
   for(const section of def.sections)for(const f of section.fields){
    const v=source[f.id];if(v===undefined)continue;
-   const text=x=>typeof x==='string'?x.slice(0,100000):'';
+   const text=(x,max=100000)=>typeof x==='string'?x.slice(0,max):'';
    if(f.type==='checkbox')clean.forms[id][f.id]=v===true;
    else if(f.type==='table'){
     if(!Array.isArray(v)||v.length>250)throw Error('表格資料格式不正確');
@@ -36,9 +36,10 @@ function normalize(input){
    }else if(f.type==='select'){if(f.options.includes(v))clean.forms[id][f.id]=v;}
    else if(f.type==='acceptance')for(const c of checks){const x=v?.[c.id];if(x&&['未測','通過','失敗','不適用'].includes(x.result))clean.forms[id][f.id][c.id]={result:x.result,evidence:text(x.evidence)};}
    else if(f.type==='checklist')checklist.forEach((_,i)=>{clean.forms[id][f.id]['item'+i]=v?.['item'+i]===true;});
-   else clean.forms[id][f.id]=text(v);
+   else clean.forms[id][f.id]=text(v,f.id==='clarification_record'?2*1024*1024:100000);
   }
  }
+ if(!clean.forms.submission.clarification_record){clean.forms.submission.team_confirmed=false;clean.forms.submission.team_content_hash='';}
  if(clean.forms.submission.team_confirmed&&!/^[a-f0-9]{64}$/.test(clean.forms.submission.team_content_hash||''))clean.forms.submission.team_confirmed=false;
  clean.updated_at=typeof input.updated_at==='string'?input.updated_at:null;
  return clean;
@@ -70,7 +71,7 @@ function fieldControl(f,value){
    if(f.id==='team_confirmed')draft.forms.submission.team_content_hash='';
    if(f.id==='stage'){render();document.dispatchEvent(new CustomEvent('submission-stage',{detail:el.value.slice(0,1)}));}
   }
-  changed();if(target==='submission')fitSummary();});
+  changed();if(target==='submission'){fitSummary();renderClarification();}});
  return el;
 }
 function table(f){
@@ -96,8 +97,8 @@ function acceptance(){
 function checklistControl(){const wrap=node('div',undefined,'editable-checklist');checklist.forEach((text,i)=>{const label=node('label'),input=node('input');input.type='checkbox';input.checked=draft.forms.checklist.items['item'+i];input.addEventListener('input',()=>{draft.forms.checklist.items['item'+i]=input.checked;changed();});label.append(input,node('span',text));wrap.append(label);});return wrap;}
 function render(){
  const def=defs[active],plan=isPlan();$('#form-picker').value=active;$('#form-role').textContent=def.role;$('#form-document-title').textContent=plan?planSchema.title:def.title;
- $('#plan-summary-tools').hidden=!plan;$('#plan-export-md').hidden=!plan;
- $('#form-instructions').textContent=plan?'匯入 Cowork 產生的 A階段整合摘要.json，核對五項內容後，下載送審 JSON 交回 Cowork。版本與附件由工具整理。':'選表單填寫，匯出 Markdown 放入專案 review/。';
+ $('#plan-summary-tools').hidden=!plan;$('#plan-export-md').hidden=!plan;$('#plan-clarification').hidden=!plan;renderClarification();
+ $('#form-instructions').textContent=plan?'先在 Cowork 完成 grill me 逐題釐清與使用者確認；匯入附真實問答紀錄的新版 A階段整合摘要.json，核對五項內容後，下載送審 JSON 交回 Cowork。版本與附件由工具整理。':'選表單填寫，匯出 Markdown 放入專案 review/。';
  if(plan&&!draft.forms.submission.team_date)draft.forms.submission.team_date=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
  const container=$('#form-fields');container.replaceChildren();
  def.sections.filter(s=>!s.stages||s.stages.includes(draft.forms.submission.stage)).forEach((section,i)=>{const detail=node('details',undefined,'form-section');detail.open=active==='submission'||i===0||active==='acceptance'&&i===1;detail.append(node('summary',section.id+'　'+section.title));const fields=node('div',undefined,'form-fields');
@@ -119,6 +120,18 @@ function render(){
  $('#export-form').textContent=plan?'核對完成，下載送審 JSON':'匯出這份表單 Markdown';
  requestAnimationFrame(fitSummary);
 }
+function renderClarification(){
+ if(!isPlan())return;
+ const v=draft.forms.submission;
+ try{
+  const r=PlanClarification.validate(JSON.parse(v.clarification_record||'null'),v.project,v.version);
+  $('#plan-clarification-title').textContent='已附 grill me 使用者確認：'+r.confirmed_by+'／'+r.confirmed_at+'（請核對原文）';
+  $('#plan-clarification-record').textContent=PlanClarification.lines(r).join('\n');
+ }catch(e){
+  $('#plan-clarification-title').textContent='尚無有效 grill me 釐清確認紀錄';
+  $('#plan-clarification-record').textContent='先回 Cowork，每次一題完成釐清，取得使用者明確確認。舊草稿保留供參考；缺少真實問答及確認原文，不能匯出摘要或送審。';
+ }
+}
 function fitSummary(){if(!isPlan())return;for(const f of planFields){const el=$('#fill-submission-'+f.id);if(el){el.style.height='auto';el.style.height=Math.min(600,Math.max(130,el.scrollHeight+2))+'px';}}}
 window.addEventListener('resize',fitSummary);
 const safeCell=value=>String(value||'〔未填〕').replace(/\|/g,'\\|').replace(/\r?\n/g,'<br>');
@@ -137,9 +150,10 @@ function choose(id,scroll=true){if(!defs[id])return;active=id;render();if(id==='
 function route(){const m=location.hash.match(/^#form-(book|acceptance|checklist|submission|reply)(?:-([ABC]))?$/);if(m){if(m[1]==='submission'&&m[2])draft.forms.submission.stage={A:'A 規劃',B:'B UI',C:'C 完整網站'}[m[2]];choose(m[1]);}}
 const planClean=v=>{if(typeof v!=='string')throw Error('摘要欄位必須是文字。');return v.replace(/\r\n?/g,'\n').trim();};
 function planPayload(raw){
- if(!raw||raw.schema_version!==1||raw.kind!==planSchema.kind)throw Error('請選擇 Cowork 產生的 A階段整合摘要.json；全部表單備份請使用「還原備份」。');
- const data={schema_version:1,kind:planSchema.kind};
+ if(!raw||raw.schema_version!==planSchema.schema_version||raw.kind!==planSchema.kind)throw Error('請提供新版 A 摘要 JSON；舊摘要須先完成 grill me 逐題釐清與使用者確認，不會自動補成已確認。全部表單備份請用「還原備份」。');
+ const data={schema_version:planSchema.schema_version,kind:planSchema.kind};
  for(const k of ['project','version','owner']){data[k]=planClean(raw[k]??'');if(!data[k]||['〔填寫〕','待填','TODO'].includes(data[k]))throw Error('請提供真實教材名稱、提交版本與整合製作者，不得猜填。');}
+ data.clarification=PlanClarification.validate(raw.clarification,data.project,data.version);
  if(!raw.summary||typeof raw.summary!=='object')throw Error('缺少五項整合摘要。');
  data.summary={};for(const f of planFields){let value=planClean(raw.summary[f.id]??'');if(!value||['〔填寫〕','待填','TODO'].includes(value))throw Error('請摘錄原文並附定位；缺少寫待補，不自行補寫：「'+f.title+'」。');data.summary[f.id]=value;}
  return data;
@@ -151,7 +165,7 @@ async function planHash(data){
 function planDate(value){if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;const d=new Date(value+'T00:00:00Z');return !Number.isNaN(d.getTime())&&d.toISOString().slice(0,10)===value;}
 async function planData(requireTeam){
  const v=draft.forms.submission,token=planAction;
- const data=planPayload({schema_version:1,kind:planSchema.kind,project:v.project,version:v.version,owner:v.owner,summary:Object.fromEntries(planFields.map(f=>[f.id,v[f.id]]))});
+ const data=planPayload({schema_version:planSchema.schema_version,kind:planSchema.kind,project:v.project,version:v.version,owner:v.owner,clarification:JSON.parse(v.clarification_record||'null'),summary:Object.fromEntries(planFields.map(f=>[f.id,v[f.id]]))});
  data.team_review={status:'pending',reviewer:'',reviewed_at:'',content_sha256:''};
  if(requireTeam&&!v.team_confirmed)throw Error('請先核對五項內容，填核對人與日期，並勾選團隊核對確認。');
  if(v.team_confirmed){
@@ -165,6 +179,7 @@ async function planData(requireTeam){
 }
 function planMarkdown(data){
  const r=data.team_review,lines=['# '+planSchema.title,'','教材／專案：'+data.project,'提交版本：'+data.version,'整合製作者：'+data.owner,'','本摘要說明整合後的教學與網站規劃；A 階段功能為預計需求。',''];
+ lines.push(...PlanClarification.lines(data.clarification));
  planFields.forEach((f,i)=>lines.push('## '+(i+1)+'. '+f.title,'',data.summary[f.id],''));
  lines.push('## 團隊核對','','核對狀態：'+(r.status==='checked'?'已核對，可送審':'待團隊核對'),'核對人／日期：'+(r.status==='checked'?r.reviewer+'／'+r.reviewed_at:'尚未核對'),'','團隊核對僅確認整合摘要，正式規劃核定仍由審核者回覆；不自動啟動 B。','');return lines.join('\n');
 }
@@ -181,7 +196,7 @@ $('#import-plan-summary').addEventListener('change',async e=>{
   if(token!==planAction)return;
   if(planFields.some(f=>draft.forms.submission[f.id]&&draft.forms.submission[f.id]!=='無')&&!confirm('要以此份 Cowork 摘要取代目前的 A 摘要草稿嗎？其他表單會保留。'))return;
   const target=draft.forms.submission;Object.assign(target,{project:data.project,version:data.version,owner:data.owner,stage:'A 規劃'},data.summary,
-   {team_confirmed:review.status==='checked',team_reviewer:review.status==='checked'?review.reviewer:'',team_date:review.status==='checked'?review.reviewed_at:'',team_content_hash:review.status==='checked'?review.content_sha256:''});
+   {clarification_record:JSON.stringify(data.clarification),team_confirmed:review.status==='checked',team_reviewer:review.status==='checked'?review.reviewer:'',team_date:review.status==='checked'?review.reviewed_at:'',team_content_hash:review.status==='checked'?review.content_sha256:''});
   choose('submission',false);persist();status(review.status==='checked'?'已匯入核對後摘要；如有修正，需重新勾選核對並下載 JSON。':'已匯入 Cowork 的五項摘要；請逐項核對，填核對人與日期，確認後下載送審 JSON。');
  }catch(error){status('摘要匯入失敗：'+error.message+' 原草稿保留。');}
 });

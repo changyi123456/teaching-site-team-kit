@@ -9,7 +9,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '1.6.2'
+VERSION = '1.7.0'
 PREFIX = '跨科教材網站製作封裝包_v' + VERSION
 HISTORY = '07_範例網頁封包/干涉與繞射_原站快照'
 SKIP = {'.git', '.DS_Store', '__MACOSX', '__pycache__'}
@@ -25,6 +25,7 @@ def checksums(records):
 
 
 def main():
+    subprocess.run([sys.executable, str(ROOT / 'tools/test_plan_gate.py')], check=True)
     subprocess.run([sys.executable, str(ROOT / 'tools/sync_example.py'), '--check'], check=True)
     subprocess.run([sys.executable, str(ROOT / 'tools/render_reading.py')], check=True)
     for d in sorted((ROOT / '04_Skills').iterdir()):

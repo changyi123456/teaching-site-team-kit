@@ -17,3 +17,5 @@ select:focus-visible{outline:3px solid #ad610d;outline-offset:4px}#setup{scroll-
 #export-plan-confirmed{margin-top:16px}
 
 .content-use-rule{margin:0 0 20px;padding:14px 18px;background:#fff3d9;border-left:4px solid #a77b31;font-size:15px;line-height:1.7}.content-use-rule p{margin:5px 0}.content-use-rule a{font-size:13px}
+
+.required-flow{margin:18px 0;padding:16px 20px;border:1px solid #aac5b6;background:#edf5ee;border-radius:8px}.required-flow ol{display:flex;flex-wrap:wrap;gap:10px 30px;padding-left:22px}.required-flow p{font-size:14px;margin-bottom:0}#plan-clarification-record{white-space:pre-wrap;overflow-wrap:anywhere;max-height:430px;overflow:auto;font:inherit;font-size:14px;line-height:1.8}

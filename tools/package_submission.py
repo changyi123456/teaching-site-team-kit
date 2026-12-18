@@ -6,7 +6,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit, unquote
 from verify_submission import verify
-from plan_summary import validate_snapshot, FIELDS
+from plan_summary import clarification_lines, validate_snapshot, FIELDS
 
 TOOLS = Path(__file__).resolve().parent
 STAGES = {'plan': ('A', '規劃成果', 'work/規劃成果'), 'ui': ('B', 'UI預覽', 'work/UI預覽'), 'site': ('C', '完整網站', 'site')}
@@ -122,6 +122,7 @@ def main():
             review_content[target] = content['規劃摘要.md']
             documents.append({'title': 'A 階段：五項整合摘要（先讀）', 'path': target,
                               'text': content['規劃摘要.md'].decode('utf-8'), 'primary': True,
+                              'clarification_text':'\n'.join(clarification_lines(plan_summary['clarification'])),
                               'summary_sections': [{'title': f['title'], 'text': plan_summary['summary'][f['id']]} for f in FIELDS],
                               'summary_meta': '教材：' + plan_summary['project'] + '　版本：' + plan_summary['version'] +
                                   '　團隊核對：' + plan_summary['team_review']['reviewer'] + '／' + plan_summary['team_review']['reviewed_at']})

@@ -38,6 +38,7 @@ def main():
     summary_file = target / 'work/規劃成果/A階段整合摘要.json'
     summary = json.loads(summary_file.read_text())
     summary.update(project=args.name, version=state['project_version'])
+    summary['clarification'].update(project=args.name,version=state['project_version'])
     summary_file.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     if args.example:
         example = json.loads((KIT / '06_原始公版與範本/範例索引.json').read_text())

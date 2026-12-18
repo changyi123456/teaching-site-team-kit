@@ -39,6 +39,10 @@ def audit(root):
     for skill in (root/'04_Skills').glob('*/SKILL.md'):
         if not any(s in skill.read_text() for s in ['逐字摘錄','逐項摘錄','先逐字套入','顯示文字逐字','逐字查核']):
             errors.append('Skill lost operative source-only action: '+skill.parent.name)
+    a=(root/'03_AI指令/A_一鍵規劃.txt').read_text()
+    required=['先盤點原件','必須先用 grill me 逐題釐清並取得使用者確認','確認後才依原文整併五項摘要']
+    if any(s not in a for s in required) or [a.find(s) for s in required]!=sorted(a.find(s) for s in required):errors.append('A must clarify and confirm before summaries')
+    if schema.get('schema_version')!=2 or not schema.get('clarification_required'):errors.append('Missing mandatory clarification contract')
     return {'instruction_files_checked':len(set(paths)),'errors':errors}
 
 

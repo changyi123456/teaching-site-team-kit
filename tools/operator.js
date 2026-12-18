@@ -21,7 +21,7 @@ function submissionText(){
  const s=data.stages[stage];
  if(stage==='A'){
   const schema=JSON.parse(document.getElementById('forms-data').textContent).plan_summary;
-  return '請逐字摘錄既有原文並附來源定位，整併為「A 階段：教材整合與網站規劃摘要」；不改寫、不新增，來源不足寫待補，由團隊核對後送審。\n\n'+schema.fields.map((f,i)=>(i+1)+'. '+f.title+'\n'+f.help).join('\n\n')+'\n\n待補與需決定事項：逐項檢查後確實沒有才寫無，未明寫待補；不補寫教材。\n請依 tools/plan-summary-schema.json 產生 A階段整合摘要.json，team_review.status 保持 pending；團隊匯入表單核對並交回 JSON 後，再執行 plan_summary.py、固定附件與打包。不得代填團隊核對或正式通過。\n';
+  return '先實際使用 grill me，每次一題並等待回答，取得使用者明確確認後才能整併摘要；未確認先停下，不因貼這段指令就跳過。確認後逐字摘錄既有原文並附來源定位，整併為「A 階段：教材整合與網站規劃摘要」；不改寫、不新增，來源不足寫待補，由團隊核對後送審。\n\n'+schema.fields.map((f,i)=>(i+1)+'. '+f.title+'\n'+f.help).join('\n\n')+'\n\n待補與需決定事項：逐項檢查後確實沒有才寫無，未明寫待補；不補寫教材。\n請依 tools/plan-summary-schema.json 的 schema_version=2 產生 A階段整合摘要.json，clarification 須附真實逐題問答、來源、回答原文與證據，以及確認人、日期、確認原文與證據，project／version 與本次相符，不得代填。team_review.status 保持 pending；團隊匯入表單核對並交回 JSON 後，再執行 plan_summary.py、固定附件與打包。不得代填團隊核對或正式通過。\n';
  }
  return `請審核本次 ${stage} 段（${s.short}）成果。\n\n專案位置：${value('#project-path')||'〔填寫〕'}\n製作者／日期：〔填寫〕\n提交版本：〔填寫〕\n成果入口與固定附件 manifest：〔填寫相對路徑〕\n同一份審核書：review/教學網站規劃與審核書.md\n${stage==='A'?'規劃自查與缺口':'本段驗收表與實測證據'}：〔填寫；未測及不適用須說明〕\n本次已完成：〔填寫〕\n待補／限制與影響：〔填寫；無則寫無〕\n需要教師或審核者決定：〔填寫〕\n\n目前狀態：${s.state}（待審，不是核定）\n請審核者對上述版本回覆通過或退修。${stage==='C'?'成品通過後仍須另外授權發布。':'下一段另行明確啟動，不自動跨段。'}\n`;
 }
@@ -31,11 +31,11 @@ function render(changeHash=false){
  const s=data.stages[stage];
  for(const tab of tabs){const selected=tab.dataset.stage===stage;tab.setAttribute('aria-selected',String(selected));tab.tabIndex=selected?0:-1;}
  $('#stage-panel').setAttribute('aria-labelledby','tab-'+stage);
- set($('#stage-boundary'),s.boundary);set($('#stage-title'),stage+' 段｜'+s.title);set($('#stage-description'),s.description);
+ set($('#stage-boundary'),s.boundary);set($('#stage-title'),stage+' 段｜'+s.title);set($('#stage-description'),s.description);$('#a-required-flow').hidden=stage!=='A';
  set($('#copy-prompt'),'複製 '+stage+' 段完整指令');set($('#copy-submission'),'複製 '+stage+' 段送審摘要格式');
  set($('#review-stage'),stage+' '+s.short);
  document.querySelectorAll('[data-submission-link]').forEach(a=>{a.href='#form-submission-'+stage;a.textContent=stage==='A'?'核對五項整合摘要':'填寫'+stage+' 段送審摘要';});
- if(stage==='A')set($('#copy-submission'),'複製五項摘要要求');
+ if(stage==='A')set($('#copy-submission'),'複製釐清確認後的摘要要求');
  const reading=$('#stage-reading');reading.replaceChildren();
  for(const item of s.reading){const li=document.createElement('li'),a=document.createElement('a'),span=document.createElement('span');a.href=item.path;set(a,item.title);set(span,item.note);li.append(a,span);reading.append(li);}
  const output=$('#stage-deliverables');output.replaceChildren();
@@ -73,11 +73,11 @@ async function copyText(text,textarea,details,label,statusNode=$('#action-status
   try{copied=document.execCommand('copy');}catch{copied=false;}finally{temp.remove();}
  }
  if(serial!==actionSerial)return;
- if(copied){set(statusNode,'已複製'+label+'。'+(label.includes('完整指令')?'請貼到 Cowork 執行；本頁尚未啟動工作。':label.includes('摘要要求')?'請貼到 Cowork 產生摘要，再交團隊核對。':'請填寫真實成果後交給審核者。'));}
+ if(copied){set(statusNode,'已複製'+label+'。'+(label.includes('完整指令')?'請貼到 Cowork 執行；本頁尚未啟動工作。':label.includes('摘要要求')?'請貼到 Cowork；先 grill me 逐題釐清與使用者確認，再整併摘要交團隊核對。':'請填寫真實成果後交給審核者。'));}
  else{details.open=true;textarea.focus();textarea.select();set(statusNode,'無法自動複製，已選取'+label+'，請按 Ctrl/Cmd+C 手動複製。');}
 }
 $('#copy-prompt').addEventListener('click',()=>copyText(promptText(),$('#prompt-preview'),$('#prompt-details'),stage+' 段完整指令'));
-$('#copy-submission').addEventListener('click',()=>copyText(submissionText(),$('#submission-preview'),$('#submission-details'),stage==='A'?'五項摘要要求':stage+' 段送審摘要',$('#review-status')));
+$('#copy-submission').addEventListener('click',()=>copyText(submissionText(),$('#submission-preview'),$('#submission-details'),stage==='A'?'釐清確認後的摘要要求':stage+' 段送審摘要',$('#review-status')));
 $('#download-prompt').addEventListener('click',()=>{
  const blob=new Blob([promptText()],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=stage+'_'+data.stages[stage].title+'_指令.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);set($('#action-status'),'已準備 '+stage+' 段指令 TXT 下載；請依瀏覽器提示儲存。');
 });

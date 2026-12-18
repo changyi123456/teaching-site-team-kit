@@ -18,7 +18,7 @@ python3 tools/fingerprint_project.py --project "/你的專案/新教材" --stage
 python3 tools/fingerprint_project.py --project "/你的專案/新教材" --stage site --version "site-001" --output "review/submissions/site-001"
 ```
 
-一次只執行本段那一行。plan 需要 work/規劃成果 的來源盤點.md、缺口與決策.md、課程結構.json、素材清單.csv、規劃摘要.md 五個非空檔，另須團隊核對後的 A階段整合摘要.json，版本及 JSON／Markdown 內容一致。ui 需要 work/UI預覽 的 HTML，另收錄存在的 work/UI對照與差異.md、work/UI驗證。site 需要 site 的 HTML，另收錄存在的 work/成品驗證。工具只檢查檔案存在與完整性，不評判內容是否足以核定。
+一次只執行本段那一行。plan 必須先有 grill me 逐題問答與使用者明確確認原文；舊摘要不會自動升成已確認。另需要 work/規劃成果 的來源盤點.md、缺口與決策.md、課程結構.json、素材清單.csv、規劃摘要.md 五個非空檔，另須團隊核對後的 A階段整合摘要.json，版本及 JSON／Markdown 內容一致。ui 需要 work/UI預覽 的 HTML，另收錄存在的 work/UI對照與差異.md、work/UI驗證。site 需要 site 的 HTML，另收錄存在的 work/成品驗證。工具只檢查檔案存在與完整性，不評判內容是否足以核定。
 
 每次使用新的 review/submissions 目錄，工具複製內容與當時審核書作固定快照並計算 SHA-256。
 
@@ -74,15 +74,15 @@ python3 tools/init_project.py --destination "/你的專案/光學練習" --name 
 python3 tools/build_release.py
 ```
 
-重建閱讀頁、工作台、Skill ZIP 與 SHA256SUMS，再檢查並產生 v1.5 最新工作包。為避免重複夾帶十月網站，下載包的歷史網站入口指向線上快照；儲存庫中的 77 個原站檔仍保留，最新 87 個來源檔完整入包。
+重建閱讀頁、工作台、Skill ZIP 與 SHA256SUMS，再檢查並產生 v1.7.0 工作包。為避免重複夾帶十月網站，下載包的歷史網站入口指向線上快照；儲存庫中的 77 個原站檔仍保留，最新 87 個來源檔完整入包。
 
 
-## v1.6：Cowork 先產生 A 五項摘要
+## v1.7：A 先釐清確認，再整併五項摘要
 
 `plan-summary-schema.json` 是五項摘要的欄位與說明來源，表單、指令與打包依此對齊。
 
-1. Cowork 整合既有教材，填 work/規劃成果/A階段整合摘要.json；範本由初始化帶入。五項須有實際內容，team_review 保持 pending。
-2. 執行下列工具產生閱讀版，交團隊匯入工作台核對。JSON 範例見 09_示範走讀。
+1. Cowork 必須先用 grill me 每次一題、等待回答，最後取得使用者對釐清結果的明確確認；之後才依原文整併五項摘要，不補寫。
+2. A階段整合摘要.json 使用 schema_version=2，clarification 附真實逐題問答、來源、回答與確認原文及證據位置。team_review 維持 pending；執行下列工具產生閱讀版，交團隊核對。格式示例保持未確認，不能直接送審。
 3. 團隊核對後下載同名 JSON 交回，Cowork 再執行工具。規劃摘要.md 為唯一主要摘要，不重填 A 的通用送審表。
 
 ```sh
@@ -91,4 +91,4 @@ python3 tools/plan_summary.py --project "/你的專案/新教材"
 
 團隊核對內容涵蓋教材名稱、版本、製作者、五項摘要與待決事項。指紋在工作台由瀏覽器產生，避免修改後沿用舊核對；這不能驗證人員身分或取代正式規劃核定。工具不會代填已核對。
 
-A 的 fingerprint_project.py／package_submission.py 會檢查核對後 JSON、同版本與對應 Markdown，未完成就停止。審核包以五項摘要為第一份且預設展開，其他規劃明細與審核書收合於後。B／C 仍採原送審摘要與驗收表；舊版表單備份可還原。
+A 的 fingerprint_project.py／package_submission.py 先檢查 grill me 問答及使用者確認紀錄，再檢查團隊核對後 JSON、同版本與對應 Markdown，未完成就停止。審核包以五項摘要為第一份且預設展開，其他規劃明細與審核書收合於後。B／C 仍採原送審摘要與驗收表；舊版表單備份可還原。

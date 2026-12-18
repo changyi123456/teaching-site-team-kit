@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "kind": "teaching-plan-summary",
   "project": "",
   "version": "",
@@ -17,5 +17,16 @@
     "reviewer": "",
     "reviewed_at": "",
     "content_sha256": ""
+  },
+  "clarification": {
+    "skill": "grill-and-plan-zh-tw",
+    "status": "pending",
+    "project": "",
+    "version": "",
+    "questions": [],
+    "confirmed_by": "",
+    "confirmed_at": "",
+    "confirmation_quote": "",
+    "confirmation_evidence": ""
   }
 }

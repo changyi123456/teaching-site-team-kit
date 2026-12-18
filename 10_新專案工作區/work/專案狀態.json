@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "package_version": "1.6.0",
+  "package_version": "1.7.0",
   "project_name": "待填",
   "project_version": "draft-001",
   "template_id": "official-template-20261007",
@@ -18,7 +18,7 @@
   },
   "outputs": [],
   "open_questions": [],
-  "next_action": "執行 A：整理 work/規劃成果，完成後停在規劃審核",
+  "next_action": "執行 A：盤點原件，再用 grill me 逐題釐清；使用者確認後才能整併五項摘要",
   "publish_target": null,
   "publication_authorization": null,
   "active_segment": "plan",

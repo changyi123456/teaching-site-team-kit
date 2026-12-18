@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "kind": "teaching-plan-summary",
   "title": "A 階段：教材整合與網站規劃摘要",
   "filename": "A階段整合摘要.json",
@@ -34,5 +34,7 @@
     "id": "pending_decisions",
     "title": "待補內容與需要審核者決定的事項",
     "help": "只列實際缺件、來源衝突與需提供者確認事項，不填解決用的新教材；逐項檢查後確實沒有才寫「無」，未明寫「待補」。"
-  }
+  },
+  "clarification_required": true,
+  "clarification_help": "A 階段必須先實際使用 grill-and-plan-zh-tw（grill me）逐題釐清，每次只問一題並等待回答；取得使用者明確確認後，才能整併五項摘要。未確認先停下，不能只列 Skill 名稱、先填摘要或代填確認。 釐清紀錄須附每題問題、來源定位、使用者回答原文與證據位置，以及確認人、日期、確認原文與證據位置；與本次專案及版本相符後，寫入摘要 JSON 的 clarification。來源或範圍改變須重新釐清受影響事項並確認；既有有效紀錄可接續，不重問相同問題。"
 }
