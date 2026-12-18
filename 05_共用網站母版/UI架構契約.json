@@ -1,0 +1,45 @@
+{
+  "ui_contract_id": "three-zone-20261218",
+  "updated_on": "2026-12-18",
+  "required_layout": "左側導覽＋中央翻頁教材＋右側助教",
+  "source_template_id": "official-template-20261007",
+  "reference_url": "https://sci.myagent.tw/physics-g10/app#/physics-g10/course/index.html",
+  "reference_scope": "只採三區架構與操作方向，不要求外觀或完整功能相同",
+  "zones": [
+    {
+      "name": "左側導覽",
+      "selector": "#sidebar",
+      "required_behavior": "可選章節／小節並更新中央教材；窄螢幕可開關選單"
+    },
+    {
+      "name": "中央翻頁教材",
+      "selector": ".reading-pane",
+      "required_behavior": "依可用寬高左右翻頁；右欄開關及尺寸改變後重新分頁，原文與素材完整"
+    },
+    {
+      "name": "右側助教",
+      "selector": "#ai-panel",
+      "required_behavior": "可開關並顯示目前小節；未串接清楚標示預留，不產生假回覆"
+    }
+  ],
+  "optional_visuals": [
+    "配色",
+    "工具列樣式",
+    "導覽分組",
+    "翻頁列樣式",
+    "四主題切換",
+    "素材說明模式"
+  ],
+  "content_rule": "只依現有內容整併、編排與呈現；不得擅自創作、新增、改寫、換詞或補寫",
+  "acceptance_ids": [
+    "UI01",
+    "UI02",
+    "UI03",
+    "UI04",
+    "UI05",
+    "UI06",
+    "UI07",
+    "UI08",
+    "F03"
+  ]
+}

@@ -26,7 +26,7 @@ stages={
   'short':'UI','title':'正式公版 UI 預覽','file':'B_一鍵UI製作','boundary':'開始條件｜規劃已核定，且負責人明確啟動 B',
   'description':'套用 UI 公版，做一個代表性小節，確認版面與操作。',
   'reading':[
-   link('操作正式 UI 公版','05_共用網站母版/site/preview.html','三區版面、自適應左右翻頁及四套主題。'),
+   link('操作正式 UI 公版','05_共用網站母版/site/preview.html','左側導覽＋中央翻頁教材＋右側助教；外觀選項依核定 UI。'),
    link('版面與系統一致性','01_講解與流程/05_版面與系統一致性.html','知道哪些固定、哪些可調整。'),
    link('UI／功能驗收表空白範本','02_審核與清單/一致性與功能驗收表.html','本段只記代表性預覽的實測範圍。')],
   'deliverables':[
@@ -67,7 +67,7 @@ template=(root/'tools/operator-workbench.tpl').read_text()
 assert template.count('__OPERATOR_DATA__')==template.count('__FORMS_DATA__')==1
 example=json.loads((root/'06_原始公版與範本/範例索引.json').read_text())
 example_links='<ul>'+''.join('<li><a href="'+html.escape(example['root']+'/'+d['path'],quote=True)+'">'+html.escape(Path(d['path']).name)+'</a><small>'+html.escape(d['role'])+'</small></li>' for d in example['documents'])+'</ul>'
-result=template.replace('__EXAMPLE_LINKS__',example_links).replace('__OPERATOR_DATA__',encode({'version':'1.7.1','content_use_rule':(root/'00_內容使用與網站製作限制.txt').read_text(),'example_root':example['root'],'stages':stages,'setup':(root/'03_AI指令/0_首次設定與Skills就緒.txt').read_text(),'package_prompt':(root/'03_AI指令/13_打包送審與接收回覆.txt').read_text()})).replace('__FORMS_DATA__',encode(forms))
+result=template.replace('__EXAMPLE_LINKS__',example_links).replace('__OPERATOR_DATA__',encode({'version':'1.7.2','content_use_rule':(root/'00_內容使用與網站製作限制.txt').read_text(),'example_root':example['root'],'stages':stages,'setup':(root/'03_AI指令/0_首次設定與Skills就緒.txt').read_text(),'package_prompt':(root/'03_AI指令/13_打包送審與接收回覆.txt').read_text()})).replace('__FORMS_DATA__',encode(forms))
 (root/'開始使用.html').write_text(result,encoding='utf-8')
 (root/'index.html').write_text(result,encoding='utf-8')
 print('Built offline operator entry: 3 canonical prompts, 5 editable forms, 16 acceptance items')

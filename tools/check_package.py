@@ -88,12 +88,28 @@ if len(SCHEMA['fields'])!=5:errors.append('A summary must contain exactly five c
 template=root/'05_共用網站母版'
 official=json.loads((template/'公版來源版本.json').read_text())
 for r in official['files']:
- raw=template/'正式公版_原始快照'/r['path'];work=template/'site'/r['path']
+ raw=template/'正式公版_原始快照'/r['path']
  if not raw.is_file() or hashlib.sha256(raw.read_bytes()).hexdigest()!=r['sha256']:errors.append('Official template hash mismatch: '+r['path'])
- expected=raw.read_bytes()
- if r['path'] in ['index.html','preview.html']:
-  expected=re.sub(r'<script\b[^>]*src="https://static\.cloudflareinsights\.com/[^>]*>\s*</script>','',expected.decode()).encode()
- if not work.is_file() or work.read_bytes()!=expected:errors.append('Unexpected working template change: '+r['path'])
+# Pin the reviewed working copy separately from its immutable source snapshot.
+working=official.get('working_files',[])
+actual={p.relative_to(template/'site').as_posix() for p in (template/'site').rglob('*') if p.is_file() and p.name!='.DS_Store'}
+if not working or actual!={r['path'] for r in working}:errors.append('Working template inventory mismatch')
+for r in working:
+ p=template/'site'/r['path']
+ if not p.is_file() or hashlib.sha256(p.read_bytes()).hexdigest()!=r['sha256']:errors.append('Working template hash mismatch: '+r['path'])
+contract=json.loads((template/official['ui_contract_file']).read_text())
+if contract['ui_contract_id']!=official.get('ui_contract_id') or contract['source_template_id']!=official['template_id']:errors.append('UI contract/source version mismatch')
+preview=(template/'site/preview.html').read_text()
+if 'data-ui-contract="'+contract['ui_contract_id']+'"' not in preview:errors.append('Missing UI contract on template')
+for zone in ['navigation','textbook','assistant']:
+ if preview.count('data-layout-zone="'+zone+'"')!=1:errors.append('Missing/duplicate layout zone: '+zone)
+if state_contract:=json.loads((root/'10_新專案工作區/work/專案狀態.json').read_text()).get('ui_contract_id'):
+ if state_contract!=contract['ui_contract_id']:errors.append('Scaffold UI contract mismatch')
+else:errors.append('Missing scaffold UI contract')
+for stage in 'BC':
+ if contract['ui_contract_id'] not in data['stages'][stage]['prompt']:errors.append('Missing UI contract in prompt: '+stage)
+stats['ui_contract']=contract['ui_contract_id']
+stats['working_template_files']=len(working)
 stats['official_template_files']=len(official['files'])
 with zipfile.ZipFile(template/'正式公版_原始快照/downloads/交付資料夾範本.zip') as z:
  for n in z.namelist():

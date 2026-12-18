@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "package_version": "1.7.1",
+  "package_version": "1.7.2",
   "project_name": "待填",
   "project_version": "draft-001",
   "template_id": "official-template-20261007",
@@ -56,5 +56,6 @@
       "review_snapshot_sha256": null,
       "reply_file": null
     }
-  }
+  },
+  "ui_contract_id": "three-zone-20261218"
 }

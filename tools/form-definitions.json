@@ -30,6 +30,11 @@
             "default": "official-template-20261007"
           },
           {
+            "id": "ui_contract",
+            "label": "UI 架構契約",
+            "default": "three-zone-20261218"
+          },
+          {
             "id": "phase",
             "label": "本次填寫段落",
             "type": "select",

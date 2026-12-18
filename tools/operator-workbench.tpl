@@ -4,14 +4,14 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="團隊教材網站製作：準備教材、選擇 A 規劃／B UI／C 完整網站，再複製指令。"><title>團隊工作台｜教材網站製作</title>
   <link rel="icon" href="tools/team-icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="tools/operator.css?v=1.7.1">
+  <link rel="stylesheet" href="tools/operator.css?v=1.7.2">
   <script id="operator-data" type="application/json">__OPERATOR_DATA__</script>
   <script id="forms-data" type="application/json">__FORMS_DATA__</script>
-  <script src="tools/operator.js?v=1.7.1" defer></script><script src="tools/plan-clarification.js?v=1.7.1" defer></script><script src="tools/forms.js?v=1.7.1" defer></script>
+  <script src="tools/operator.js?v=1.7.2" defer></script><script src="tools/plan-clarification.js?v=1.7.2" defer></script><script src="tools/forms.js?v=1.7.2" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">跳至操作內容</a>
-<header class="topbar"><a class="brand" href="#workflow">教材網站・團隊工作台</a><span>v1.7.1 · 範例更新 2026.12.11</span><a class="library-link" href="文件總覽.html">完整文件</a></header>
+<header class="topbar"><a class="brand" href="#workflow">教材網站・團隊工作台</a><span>v1.7.2 · 範例更新 2026.12.11</span><a class="library-link" href="文件總覽.html">完整文件</a></header>
 <div class="workbench">
   <aside class="rail" aria-label="工作台導覽">
     <div class="rail-title">這次要做什麼？</div>
@@ -22,7 +22,7 @@
     <section class="intro" id="start" data-screen="work" aria-labelledby="intro-title">
       <p class="eyebrow">把教材做成網站，從這裡開始</p><h1 id="intro-title">選一段，複製指令。</h1>
       <p class="lead">先下載並解壓縮，讓 Cowork 讀取封裝包與教材。</p>
-      <div class="quick-actions"><a class="download-kit" id="kit-download" href="downloads/teaching-site-kit-v1.7.1.zip" download>下載最新工作包</a><a href="#resources">看最新教學範例 ↗</a></div>
+      <div class="quick-actions"><a class="download-kit" id="kit-download" href="downloads/teaching-site-kit-v1.7.2.zip" download>下載最新工作包</a><a href="#resources">看最新教學範例 ↗</a></div>
       <p class="small">第一次使用，先完成<a href="#setup">首次設定</a>；已設定可直接選下方段落。</p>
       <details class="project-settings"><summary>填入資料夾位置（選填，會帶入指令）</summary><div class="settings-fields">
         <label>封裝包位置<input id="kit-path" type="text" autocomplete="off" placeholder="解壓縮後的資料夾"></label>
@@ -65,7 +65,7 @@
       <div class="quick-actions"><a class="download-kit" href="07_範例網頁封包/最新範例.html">開啟最新範例</a><a href="05_共用網站母版/site/preview.html">操作 UI 公版 ↗</a></div>
       <div class="example-files"><h2>範例實際檔名</h2>__EXAMPLE_LINKS__</div>
       <details><summary>流水線對照與原件缺件</summary><p><a href="06_原始公版與範本/最新範例說明.html">核對結果</a> · <a href="06_原始公版與範本/流水線文件對照.csv">文件對照 CSV</a> · <a href="06_原始公版與範本/來源素材對照.csv">素材對照 CSV</a></p><p class="small">原件提及的逐項圖像腳本尚未收錄；可操作素材與缺件分開列示。AI Ready Data 是欄位草案。</p></details>
-      <details><summary>共用範本與 Skills</summary><p><a href="05_共用網站母版/site/index.html#downloads">共用素材表與交付範本</a> · <a href="12_教師素材交付包/README.html">教師補件說明</a> · <a href="04_Skills/安裝與使用.html">Skills 使用方式</a></p><ul class="skill-list"><li><span>釐清決策</span><a href="04_Skills/安裝用ZIP/grill-and-plan-zh-tw.zip?v=1.7.1" download>ZIP</a></li><li><span>教材整合</span><a href="04_Skills/安裝用ZIP/teaching-material-intake.zip?v=1.7.1" download>ZIP</a></li><li><span>UI 設計</span><a href="04_Skills/安裝用ZIP/teaching-template-ui-designer.zip?v=1.7.1" download>ZIP</a></li><li><span>網站製作</span><a href="04_Skills/安裝用ZIP/teaching-site-build.zip?v=1.7.1" download>ZIP</a></li><li><span>實測驗收</span><a href="04_Skills/安裝用ZIP/teaching-site-review.zip?v=1.7.1" download>ZIP</a></li></ul></details>
+      <details><summary>共用範本與 Skills</summary><p><a href="05_共用網站母版/site/index.html#downloads">共用素材表與交付範本</a> · <a href="12_教師素材交付包/README.html">教師補件說明</a> · <a href="04_Skills/安裝與使用.html">Skills 使用方式</a></p><ul class="skill-list"><li><span>釐清決策</span><a href="04_Skills/安裝用ZIP/grill-and-plan-zh-tw.zip?v=1.7.2" download>ZIP</a></li><li><span>教材整合</span><a href="04_Skills/安裝用ZIP/teaching-material-intake.zip?v=1.7.2" download>ZIP</a></li><li><span>UI 設計</span><a href="04_Skills/安裝用ZIP/teaching-template-ui-designer.zip?v=1.7.2" download>ZIP</a></li><li><span>網站製作</span><a href="04_Skills/安裝用ZIP/teaching-site-build.zip?v=1.7.2" download>ZIP</a></li><li><span>實測驗收</span><a href="04_Skills/安裝用ZIP/teaching-site-review.zip?v=1.7.2" download>ZIP</a></li></ul></details>
       <details><summary>舊版參考</summary><p><a href="07_範例網頁封包/干涉與繞射_原站快照/index.html">十月網站快照</a>只用來觀察整合方式，內容與檔名以本次最新範例為準。</p></details>
     </section>
 
