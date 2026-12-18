@@ -3,10 +3,11 @@
 const D=JSON.parse(document.getElementById('forms-data').textContent),$=s=>document.querySelector(s),KEY='teaching-kit:operator-forms:v1';
 const checks=D.acceptance,checklist=D.checklist,defs=D.definitions,planSchema=D.plan_summary;
 const planFields=[...planSchema.fields,planSchema.pending_field],planContent=new Set(['project','version','owner','clarification_record',...planFields.map(f=>f.id)]);
-let active='acceptance',draft,saveTimer,serial=0,planAction=0;
+let active='submission',draft,saveTimer,serial=0,planAction=0,planUndo=null;
+const planKeys=['project','version','owner','clarification_record','import_source_json','import_filename',...planFields.map(f=>f.id),'team_confirmed','team_reviewer','team_date','team_content_hash'];
 const isPlan=()=>active==='submission'&&draft.forms.submission.stage==='A 規劃';
 function initial(){
- const result={schema_version:1,kit_version:'1.7.1',updated_at:null,forms:{}};
+ const result={schema_version:1,kit_version:'1.7.3',updated_at:null,forms:{}};
  for(const [id,def] of Object.entries(defs)){
   result.forms[id]={};
   for(const section of def.sections)for(const field of section.fields){
@@ -36,7 +37,7 @@ function normalize(input){
    }else if(f.type==='select'){if(f.options.includes(v))clean.forms[id][f.id]=v;}
    else if(f.type==='acceptance')for(const c of checks){const x=v?.[c.id];if(x&&['未測','通過','失敗','不適用'].includes(x.result))clean.forms[id][f.id][c.id]={result:x.result,evidence:text(x.evidence)};}
    else if(f.type==='checklist')checklist.forEach((_,i)=>{clean.forms[id][f.id]['item'+i]=v?.['item'+i]===true;});
-   else clean.forms[id][f.id]=text(v,f.id==='clarification_record'?2*1024*1024:100000);
+   else clean.forms[id][f.id]=text(v,(['clarification_record','import_source_json'].includes(f.id)||planFields.some(x=>x.id===f.id))?2*1024*1024:100000);
   }
  }
  if(!clean.forms.submission.clarification_record){clean.forms.submission.team_confirmed=false;clean.forms.submission.team_content_hash='';}
@@ -44,7 +45,7 @@ function normalize(input){
  clean.updated_at=typeof input.updated_at==='string'?input.updated_at:null;
  return clean;
 }
-const status=message=>{$('#form-status').textContent=message;const bottom=$('#plan-review-status');if(bottom)bottom.textContent=message;};
+const status=message=>{for(const selector of ['#form-status','#plan-import-status','#plan-review-status']){const el=$(selector);if(el)el.textContent=message;}};
 function persist(){
  clearTimeout(saveTimer);draft.updated_at=new Date().toISOString();
  try{localStorage.setItem(KEY,JSON.stringify(draft));status('已暫存在此瀏覽器 · '+new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'})+'。交接前請下載 JSON 備份。');}
@@ -63,6 +64,7 @@ function fieldControl(f,value){
  if(f.type==='checkbox')el.checked=value===true;else el.value=value||'';const target=active;
  el.addEventListener('input',()=>{draft.forms[target][f.id]=f.type==='checkbox'?el.checked:el.value;
   if(target==='submission'){
+   planUndo=null;$('#undo-plan-clear').hidden=true;
    planAction++;
    if(planContent.has(f.id)){
     draft.forms.submission.team_confirmed=false;draft.forms.submission.team_content_hash='';
@@ -97,18 +99,18 @@ function acceptance(){
 function checklistControl(){const wrap=node('div',undefined,'editable-checklist');checklist.forEach((text,i)=>{const label=node('label'),input=node('input');input.type='checkbox';input.checked=draft.forms.checklist.items['item'+i];input.addEventListener('input',()=>{draft.forms.checklist.items['item'+i]=input.checked;changed();});label.append(input,node('span',text));wrap.append(label);});return wrap;}
 function render(){
  const def=defs[active],plan=isPlan();$('#form-picker').value=active;$('#form-role').textContent=def.role;$('#form-document-title').textContent=plan?planSchema.title:def.title;
- $('#plan-summary-tools').hidden=!plan;$('#a-output-contract-link').hidden=!plan;$('#plan-export-md').hidden=!plan;$('#plan-clarification').hidden=!plan;renderClarification();
- $('#form-instructions').textContent=plan?'先在 Cowork 完成 grill me 逐題釐清與使用者確認；匯入附真實問答紀錄的新版 A階段整合摘要.json，核對五項內容後，下載送審 JSON 交回 Cowork。版本與附件由工具整理。':'選表單填寫，匯出 Markdown 放入專案 review/。';
- if(plan&&!draft.forms.submission.team_date)draft.forms.submission.team_date=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+ $('#plan-summary-tools').hidden=!plan;$('#form-choice').hidden=plan;$('#general-form-actions').hidden=plan;$('#general-backup-options').hidden=plan;$('#form-status').hidden=plan;$('#form-role').hidden=plan;$('#plan-clarification').hidden=!plan;renderClarification();
+ $('#form-instructions').textContent=plan?'匯入 Cowork 摘要 → 核對內容 → 填核對人與日期 → 下載送審 JSON 交回 Cowork。缺資料可先保留草稿。':'選表單填寫，匯出 Markdown 放入專案 review/。';
+ $('#undo-plan-clear').hidden=!planUndo;
  const container=$('#form-fields');container.replaceChildren();
  def.sections.filter(s=>!s.stages||s.stages.includes(draft.forms.submission.stage)).forEach((section,i)=>{const detail=node('details',undefined,'form-section');detail.open=active==='submission'||i===0||active==='acceptance'&&i===1;detail.append(node('summary',section.id+'　'+section.title));const fields=node('div',undefined,'form-fields');
   for(const f of section.fields){
-   if(f.type==='hidden')continue;
+   if(f.type==='hidden'||plan&&f.id==='stage')continue;
    if(f.type==='checkbox'){const label=node('label',undefined,'confirmation');label.append(fieldControl(f,draft.forms[active][f.id]),node('span',f.label));fields.append(label);}
    else if(f.type==='table')fields.append(table(f));
    else if(f.type==='acceptance')fields.append(acceptance());
    else if(f.type==='checklist')fields.append(checklistControl());
-   else{const label=makeLabel(f.label,fieldControl(f,draft.forms[active][f.id]));if(f.help)label.append(node('small',f.help));fields.append(label);}
+   else{const label=makeLabel(f.label,fieldControl(f,draft.forms[active][f.id]));if(f.help&&!plan)label.append(node('small',f.help));fields.append(label);}
   }
   if(plan&&section.id==='團隊核對'){const button=node('button','核對完成，下載送審 JSON','primary');button.id='export-plan-confirmed';button.type='button';button.addEventListener('click',exportPlanSummary);const note=node('p',undefined,'action-status');note.id='plan-review-status';fields.append(button,note);}
   detail.append(fields);container.append(detail);
@@ -120,17 +122,26 @@ function render(){
  $('#export-form').textContent=plan?'核對完成，下載送審 JSON':'匯出這份表單 Markdown';
  requestAnimationFrame(fitSummary);
 }
+function currentPlanDraft(){
+ const v=draft.forms.submission;let record=null;
+ try{record=JSON.parse(v.clarification_record||'null');}catch{}
+ const result={schema_version:planSchema.schema_version,kind:planSchema.kind,project:v.project,version:v.version,owner:v.owner,clarification:PlanClarification.adapt(record),summary:Object.fromEntries(planFields.map(f=>[f.id,v[f.id]||'']))};
+ const issues=PlanClarification.inspect(result.clarification,result.project,result.version).issues;
+ for(const [key,label] of [['project','專案名稱'],['version','提交版本'],['owner','整合製作者']])if(!result[key]?.trim()||/^(?:〔填寫〕|待填|TODO|待補(?:[：:]|$))/.test(result[key].trim()))issues.push(label+'待補');
+ for(const f of planFields)if(!result.summary[f.id].trim())issues.push(f.title+'待補');
+ result.team_review={status:'pending',reviewer:'',reviewed_at:'',content_sha256:''};
+ return {data:result,issues};
+}
 function renderClarification(){
  if(!isPlan())return;
- const v=draft.forms.submission;
- try{
-  const r=PlanClarification.validate(JSON.parse(v.clarification_record||'null'),v.project,v.version);
-  $('#plan-clarification-title').textContent='已附 grill me 使用者確認：'+r.confirmed_by+'／'+r.confirmed_at+'（請核對原文）';
-  $('#plan-clarification-record').textContent=PlanClarification.lines(r).join('\n');
- }catch(e){
-  $('#plan-clarification-title').textContent='尚無有效 grill me 釐清確認紀錄';
-  $('#plan-clarification-record').textContent='先回 Cowork，每次一題完成釐清，取得使用者明確確認。舊草稿保留供參考；缺少真實問答及確認原文，不能匯出摘要或送審。';
- }
+ const v=draft.forms.submission,{data,issues}=currentPlanDraft(),r=data.clarification;
+ const hasDraft=!!(v.project||v.version||v.owner||v.clarification_record||planFields.some(f=>v[f.id]&&v[f.id]!=='無'));
+ $('#clear-plan-summary').disabled=!hasDraft;$('#plan-export-draft').disabled=!hasDraft;$('#plan-clarification').hidden=!hasDraft;
+ if(!hasDraft){$('#plan-import-meta').textContent='';$('#plan-draft-issues').textContent='';$('#plan-clarification-record').textContent='';return;}
+ $('#plan-import-meta').textContent=v.import_filename?'目前檔案：'+v.import_filename+' ｜ '+(v.project||'專案待補')+' ｜ '+(v.version||'版本待補'):'';
+ $('#plan-draft-issues').textContent=issues.length?'草稿／待補：'+issues.join('；')+'。可先核對及下載草稿；資料補齊後再正式送審。':'釐清與摘要欄位齊備；請核對原文及團隊核對資料。';
+ $('#plan-clarification-title').textContent=issues.length?'已保留匯入的釐清紀錄（草稿／待補）':'已附 grill me 使用者確認：'+r.confirmed_by+'／'+r.confirmed_at+'（請核對原文）';
+ $('#plan-clarification-record').textContent=PlanClarification.draftLines(r).join('\n');
 }
 function fitSummary(){if(!isPlan())return;for(const f of planFields){const el=$('#fill-submission-'+f.id);if(el){el.style.height='auto';el.style.height=Math.min(600,Math.max(130,el.scrollHeight+2))+'px';}}}
 window.addEventListener('resize',fitSummary);
@@ -147,13 +158,13 @@ function markdown(){
 }
 function download(name,text,type){const url=URL.createObjectURL(new Blob([text],{type})),a=node('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 function choose(id,scroll=true){if(!defs[id])return;active=id;render();if(id==='submission')document.dispatchEvent(new CustomEvent('submission-stage',{detail:draft.forms.submission.stage.slice(0,1)}));try{history.replaceState(null,'','#form-'+id);}catch{}if(scroll)$('#forms').scrollIntoView({behavior:'auto',block:'start'});}
-function route(){const m=location.hash.match(/^#form-(book|acceptance|checklist|submission|reply)(?:-([ABC]))?$/);if(m){if(m[1]==='submission'&&m[2])draft.forms.submission.stage={A:'A 規劃',B:'B UI',C:'C 完整網站'}[m[2]];choose(m[1]);}}
+function route(){if(location.hash==='#forms'){draft.forms.submission.stage='A 規劃';choose('submission');return;}const m=location.hash.match(/^#form-(book|acceptance|checklist|submission|reply)(?:-([ABC]))?$/);if(m){if(m[1]==='submission'&&m[2])draft.forms.submission.stage={A:'A 規劃',B:'B UI',C:'C 完整網站'}[m[2]];choose(m[1]);}}
 const planClean=v=>{if(typeof v!=='string')throw Error('摘要欄位必須是文字。');return v.replace(/\r\n?/g,'\n').trim();};
 function planPayload(raw){
  if(raw&&raw.forms)throw Error('這是全部表單備份，不是 A階段整合摘要.json；請使用「還原全部表單備份」。');
  if(!raw||raw.schema_version!==planSchema.schema_version||raw.kind!==planSchema.kind)throw Error('請提供新版 A 摘要 JSON；舊摘要須先完成 grill me 逐題釐清與使用者確認，不會自動補成已確認。全部表單備份請用「還原備份」。');
  const data={schema_version:planSchema.schema_version,kind:planSchema.kind};
- for(const k of ['project','version','owner']){data[k]=planClean(raw[k]??'');if(!data[k]||['〔填寫〕','待填','TODO'].includes(data[k]))throw Error('請提供真實教材名稱、提交版本與整合製作者，不得猜填。');}
+ for(const k of ['project','version','owner']){data[k]=planClean(raw[k]??'');if(!data[k]||['〔填寫〕','待填','TODO'].includes(data[k])||k==='owner'&&/^待補(?:[：:]|$)/.test(data[k]))throw Error('請提供真實教材名稱、提交版本與整合製作者，不得猜填。');}
  data.clarification=PlanClarification.validate(raw.clarification,data.project,data.version);
  if(!raw.summary||typeof raw.summary!=='object')throw Error('缺少五項整合摘要。');
  data.summary={};for(const f of planFields){let value=planClean(raw.summary[f.id]??'');if(!value||['〔填寫〕','待填','TODO'].includes(value))throw Error('請摘錄原文並附定位；缺少寫待補，不自行補寫：「'+f.title+'」。');data.summary[f.id]=value;}
@@ -184,24 +195,52 @@ function planMarkdown(data){
  planFields.forEach((f,i)=>lines.push('## '+(i+1)+'. '+f.title,'',data.summary[f.id],''));
  lines.push('## 團隊核對','','核對狀態：'+(r.status==='checked'?'已核對，可送審':'待團隊核對'),'核對人／日期：'+(r.status==='checked'?r.reviewer+'／'+r.reviewed_at:'尚未核對'),'','團隊核對僅確認整合摘要，正式規劃核定仍由審核者回覆；不自動啟動 B。','');return lines.join('\n');
 }
+function draftImport(raw){
+ if(raw&&raw.forms)throw Error('這是全部表單備份，請使用「還原全部表單備份」。');
+ if(!raw||raw.kind!==planSchema.kind||raw.schema_version!==planSchema.schema_version)throw Error('這不是新版 A 摘要；請由 Cowork 按 A 產出格式交付 schema_version 2 的成果。');
+ if(!raw.summary||typeof raw.summary!=='object'||Array.isArray(raw.summary))throw Error('缺少 summary 摘要欄位。');
+ const data={schema_version:planSchema.schema_version,kind:planSchema.kind};
+ for(const k of ['project','version','owner'])data[k]=planClean(raw[k]??'');
+ data.summary={};for(const f of planFields){const value=raw.summary[f.id]??'';if(typeof value!=='string')throw Error('摘要欄位必須是文字：'+f.title);data.summary[f.id]=value;}
+ if(/^(?:〔填寫〕|待填|TODO|待補(?:[：:]|$))/.test(data.owner))data.owner='';
+ if(!planFields.some(f=>data.summary[f.id])&&!raw.clarification?.questions?.some(q=>q.question||q.answer||q.answer_quote))throw Error('這份是空白格式，尚無實際摘要或問答；請先交 Cowork 填妥。');
+ data.clarification=PlanClarification.adapt(raw.clarification||null);
+ return data;
+}
 $('#import-plan-summary').addEventListener('change',async e=>{
  const file=e.target.files[0];e.target.value='';if(!file)return;const token=++planAction;
+ status('正在讀取：'+file.name+'…');
  try{
   if(file.size>2*1024*1024)throw Error('摘要 JSON 需小於 2 MB。');
-  const raw=JSON.parse((await file.text()).replace(/^\uFEFF/,'')),data=planPayload(raw),review=raw.team_review||{};
-  if(!['pending','checked'].includes(review.status||'pending'))throw Error('團隊核對狀態不正確。');
+  const source=(await file.text()).replace(/^\uFEFF/,''),raw=JSON.parse(source),data=draftImport(raw),review=raw.team_review||{};
+  let checked=false,reviewIssue='';
   if(review.status==='checked'){
-   if(!planClean(review.reviewer||'')||!planDate(review.reviewed_at||''))throw Error('已核對摘要缺少核對人或日期。');
-   if(review.content_sha256!==await planHash(data))throw Error('這份已核對摘要的內容已變更，請取得正確版本。');
+   try{checked=!!planClean(review.reviewer||'')&&planDate(review.reviewed_at||'')&&review.content_sha256===await planHash(planPayload(data));}catch{}
+   if(!checked)reviewIssue='原核對紀錄不完整或指紋不符，已改為待團隊核對。';
   }
   if(token!==planAction)return;
-  if(planFields.some(f=>draft.forms.submission[f.id]&&draft.forms.submission[f.id]!=='無')&&!confirm('要以此份 Cowork 摘要取代目前的 A 摘要草稿嗎？其他表單會保留。'))return;
-  const target=draft.forms.submission;Object.assign(target,{project:data.project,version:data.version,owner:data.owner,stage:'A 規劃'},data.summary,
-   {clarification_record:JSON.stringify(data.clarification),team_confirmed:review.status==='checked',team_reviewer:review.status==='checked'?review.reviewer:'',team_date:review.status==='checked'?review.reviewed_at:'',team_content_hash:review.status==='checked'?review.content_sha256:''});
-  choose('submission',false);persist();status(review.status==='checked'?'已匯入核對後摘要；如有修正，需重新勾選核對並下載 JSON。':'已匯入 Cowork 的五項摘要；請逐項核對，填核對人與日期，確認後下載送審 JSON。');
- }catch(error){status('摘要匯入失敗：'+error.message+' 原草稿保留。');}
+  const target=draft.forms.submission;
+  if(planFields.some(f=>target[f.id]&&target[f.id]!=='無')&&!confirm('要以「'+file.name+'」（'+(data.project||'專案待補')+'／'+(data.version||'版本待補')+'）取代目前 A 摘要嗎？其他表單保留。')){status('已取消匯入，原 A 摘要保留。');return;}
+  Object.assign(target,{project:data.project,version:data.version,owner:data.owner,stage:'A 規劃'},data.summary,
+   {clarification_record:JSON.stringify(data.clarification),import_source_json:raw.draft===true&&raw.import_source?JSON.stringify(raw.import_source):source,import_filename:file.name,team_confirmed:checked,team_reviewer:checked?review.reviewer:'',team_date:checked?review.reviewed_at:'',team_content_hash:checked?review.content_sha256:''});
+  planUndo=null;choose('submission',false);persist();
+  const {issues}=currentPlanDraft();status('已匯入「'+file.name+'」。'+(issues.length?'目前為草稿；缺漏已列在下方，可先核對及下載草稿。':'請核對內容，填團隊核對人與日期，再下載送審 JSON。')+reviewIssue);
+ }catch(error){status('摘要匯入失敗：'+error.message+' 原 A 摘要保留。');}
 });
-$('#plan-export-md').addEventListener('click',async()=>{try{const data=await planData(false);download('規劃摘要.md',planMarkdown(data),'text/markdown;charset=utf-8');status('已準備規劃摘要.md（閱讀用）。正式送審請下載核對後 JSON 交回 Cowork。');}catch(e){status(e.message);}});
+$('#clear-plan-summary').addEventListener('click',()=>{
+ const target=draft.forms.submission;planUndo=Object.fromEntries(planKeys.map(k=>[k,target[k]]));planAction++;
+ for(const k of planKeys)target[k]=k==='team_confirmed'?false:'';
+ target.stage='A 規劃';render();persist();status('已清除目前 A 摘要與核對紀錄；其他表單保留。可按「復原剛才清除」恢復。');
+});
+$('#undo-plan-clear').addEventListener('click',()=>{
+ if(!planUndo)return;planAction++;Object.assign(draft.forms.submission,planUndo);planUndo=null;render();persist();status('已復原剛才清除的 A 摘要；其他表單保留。');
+});
+$('#plan-export-draft').addEventListener('click',()=>{
+ const {data,issues}=currentPlanDraft();data.draft=true;data.validation_issues=issues;
+ // Keep the exact imported record alongside editable canonical fields in a draft.
+ if(draft.forms.submission.import_source_json){try{data.import_source=JSON.parse(draft.forms.submission.import_source_json);}catch{data.import_source_text=draft.forms.submission.import_source_json;}}
+ download('A階段整合摘要_草稿.json',JSON.stringify(data,null,2)+'\n','application/json');status('已下載 A 摘要草稿；姓名及缺漏保留，團隊核對狀態為待核對。');
+});
 try{const stored=localStorage.getItem(KEY);draft=stored?normalize(JSON.parse(stored)):initial();if(stored)status('已還原此瀏覽器中的草稿。請核對專案與版本，再繼續填寫。');else status('尚未填寫；輸入後會嘗試自動暫存。');}
 catch{draft=initial();status('無法讀取本機草稿；目前為空白表單。若有 JSON 備份可匯入還原。');}
 for(const [id,def] of Object.entries(defs)){const option=node('option',def.title);option.value=id;$('#form-picker').append(option);}

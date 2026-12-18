@@ -48,6 +48,38 @@ class PlanGateTests(unittest.TestCase):
         data['clarification']['questions'][0]['answer_quote']+=' CHANGED'
         with self.assertRaisesRegex(ValueError,'內容已變更'):normalize(data,require_review=True)
 
+    def test_placeholder_owner_cannot_be_formally_submitted(self):
+        data=fixture();data['owner']='待補：製作者未提供'
+        with self.assertRaisesRegex(ValueError,'owner'):normalize(data)
+
+    def test_browser_import_aliases_preserve_text_and_do_not_infer_confirmation(self):
+        script=r"""
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const schema=JSON.parse(fs.readFileSync(process.argv[1],'utf8'));
+const data=JSON.parse(fs.readFileSync(0,'utf8'));
+const ctx={document:{getElementById:()=>({textContent:JSON.stringify({plan_summary:schema})})}};
+vm.createContext(ctx);vm.runInContext(fs.readFileSync(process.argv[2],'utf8'),ctx);
+const P=ctx.PlanClarification;
+assert.deepStrictEqual(JSON.parse(JSON.stringify(P.validate(data.clarification,data.project,data.version))),data.clarification);
+const raw=JSON.parse(JSON.stringify(data.clarification));
+const q=raw.questions[0];q.source_location=q.source_refs;delete q.source_refs;q.answer=q.answer_quote;delete q.answer_quote;
+raw.confirmation_text=raw.confirmation_quote;delete raw.confirmation_quote;
+delete raw.confirmed_by;delete raw.confirmed_at;
+const before=JSON.stringify(raw),result=P.inspect(raw,data.project,data.version);
+assert.strictEqual(JSON.stringify(raw),before);
+assert.strictEqual(result.record.questions[0].source_refs,q.source_location);
+assert.strictEqual(result.record.questions[0].answer_quote,q.answer);
+assert.strictEqual(result.record.confirmation_quote,raw.confirmation_text);
+assert.ok(!result.record.confirmed_by&&!result.record.confirmed_at);
+assert.ok(result.issues.some(x=>x.includes('確認人'))&&result.issues.some(x=>x.includes('確認日期')));
+assert.throws(()=>P.validate(raw,data.project,data.version));
+const conflict=JSON.parse(JSON.stringify(data.clarification));conflict.questions[0].answer='TEST_ONLY DIFFERENT';
+assert.throws(()=>P.validate(conflict,data.project,data.version));
+console.log('alias draft preserved; missing confirmation and conflicts rejected for formal submission');
+"""
+        result=subprocess.run(['node','-e',script,str(ROOT/'tools/plan-summary-schema.json'),str(ROOT/'tools/plan-clarification.js')],input=json.dumps(fixture(),ensure_ascii=False),text=True,capture_output=True)
+        self.assertEqual(result.returncode,0,result.stderr)
+
     def test_package_templates_and_prompt_use_the_A_output_shape(self):
         from sync_plan_contract import audit,START,END
         self.assertEqual(audit(ROOT),[])

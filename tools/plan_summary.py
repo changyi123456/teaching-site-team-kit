@@ -73,7 +73,7 @@ def payload(raw):
     result = {'schema_version': SCHEMA['schema_version'], 'kind': SCHEMA['kind']}
     for key in ['project', 'version', 'owner']:
         result[key] = clean(raw.get(key, ''))
-        if not result[key] or result[key] in ['〔填寫〕', '待填', 'TODO']:
+        if not result[key] or result[key] in ['〔填寫〕', '待填', 'TODO'] or key == 'owner' and result[key].startswith(('待補：','待補:')):
             raise ValueError('請提供真實專案基本資料，不得猜填：' + key)
     result['clarification']=clarification(raw.get('clarification'),result['project'],result['version'])
     source = raw.get('summary')
