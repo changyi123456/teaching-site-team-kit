@@ -4,7 +4,7 @@
   "required_layout": "左側導覽＋中央翻頁教材＋右側助教",
   "source_template_id": "official-template-20261007",
   "reference_url": "https://sci.myagent.tw/physics-g10/app#/physics-g10/course/index.html",
-  "reference_scope": "只採三區架構與操作方向，不要求外觀或完整功能相同",
+  "reference_scope": "採課程分組導覽、中央整合翻頁教材與單一右側助教的架構；配色與工具列可調整",
   "zones": [
     {
       "name": "左側導覽",
@@ -41,5 +41,14 @@
     "UI07",
     "UI08",
     "F03"
-  ]
+  ],
+  "integration_revision": "20261218-native-course",
+  "integration_required": [
+    "左側按課程與原流程名稱分組，來源清單供查核",
+    "中央整合原文、圖片、原題號、作答與原互動元件",
+    "原互動不帶入另一套導覽、翻頁及AI",
+    "教師勾選狀態與盤點欄位不作教材文字",
+    "B實測代表性路徑；C沿核定B擴展"
+  ],
+  "starter": "site/preview.html + assets/integrated-data.js + integrated-course.js + integrated-course.css"
 }

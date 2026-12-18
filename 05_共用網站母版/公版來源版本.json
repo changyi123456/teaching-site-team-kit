@@ -2,7 +2,7 @@
   "template_id": "official-template-20261007",
   "retrieved_on": "2026-10-07",
   "source_url": "https://physics-g10.myagent.tw/template/index.html#downloads",
-  "role": "原始程式與素材範本來源；現行 UI 只要求左側導覽＋中央翻頁教材＋右側助教，依 UI架構契約.json 驗收",
+  "role": "原始快照保留；現行工作母版採課程分組、中央整合教材與單一助教",
   "files": [
     {
       "path": "assets/guide.js",
@@ -80,7 +80,8 @@
   "working_copy_changes": [
     "index.html 與 preview.html 移除 Cloudflare 外站流量統計 script；不改版面與分頁程式",
     "新增 .nojekyll，便於 GitHub Pages 靜態發布",
-    "2026-12-18：preview.html 標記三區架構契約與區域；共用 CSS、JS 及教材佔位原文保留。"
+    "2026-12-18：preview.html 標記三區架構契約與區域；共用 CSS、JS 及教材佔位原文保留。",
+    "2026-12-18：重做 preview.html 與 integrated-course CSS/JS/data，原互動以獨立元件接入；原始快照不改。"
   ],
   "ui_contract_id": "three-zone-20261218",
   "ui_contract_file": "UI架構契約.json",
@@ -92,6 +93,18 @@
     {
       "path": "assets/guide.js",
       "sha256": "60d1a1f781f626379fdec52883c2d1d5cb1f1d61d7aee6d4d0786ad5bf2d0970"
+    },
+    {
+      "path": "assets/integrated-course.css",
+      "sha256": "53231b242ce601d22f6f6752593b758d5b6e0f29f1eab751e72088c17f13eb31"
+    },
+    {
+      "path": "assets/integrated-course.js",
+      "sha256": "6a0c3822c5bfd53a29e201e10aa413b22042ef6109d6d72e4b777d37aea69b3a"
+    },
+    {
+      "path": "assets/integrated-data.js",
+      "sha256": "99c35ae76a54b44241b652e8058e3fcd7e01a785c1ef1d2f0fb604413a937c79"
     },
     {
       "path": "assets/lucide.min.js",
@@ -135,7 +148,7 @@
     },
     {
       "path": "preview.html",
-      "sha256": "f0f240abdfc0f503570141a4346ae37d73617bfca356ee7007dd7090d9d87a2f"
+      "sha256": "d9a2d578cd42c81f32ef18faa1480587d4d3d28376504d9dc9977568435a6b7a"
     }
   ]
 }
