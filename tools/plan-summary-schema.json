@@ -36,5 +36,55 @@
     "help": "只列實際缺件、來源衝突與需提供者確認事項，不填解決用的新教材；逐項檢查後確實沒有才寫「無」，未明寫「待補」。"
   },
   "clarification_required": true,
-  "clarification_help": "A 階段必須先實際使用 grill-and-plan-zh-tw（grill me）逐題釐清，每次只問一題並等待回答；取得使用者明確確認後，才能整併五項摘要。未確認先停下，不能只列 Skill 名稱、先填摘要或代填確認。 釐清紀錄須附每題問題、來源定位、使用者回答原文與證據位置，以及確認人、日期、確認原文與證據位置；與本次專案及版本相符後，寫入摘要 JSON 的 clarification。來源或範圍改變須重新釐清受影響事項並確認；既有有效紀錄可接續，不重問相同問題。"
+  "clarification_help": "A 階段必須先實際使用 grill-and-plan-zh-tw（grill me）逐題釐清，每次只問一題並等待回答；取得使用者明確確認後，才能整併五項摘要。未確認先停下，不能只列 Skill 名稱、先填摘要或代填確認。 釐清紀錄須附每題問題、來源定位、使用者回答原文與證據位置，以及確認人、日期、確認原文與證據位置；與本次專案及版本相符後，寫入摘要 JSON 的 clarification。來源或範圍改變須重新釐清受影響事項並確認；既有有效紀錄可接續，不重問相同問題。",
+  "output_template": {
+    "schema_version": 2,
+    "kind": "teaching-plan-summary",
+    "project": "",
+    "version": "",
+    "owner": "",
+    "clarification": {
+      "skill": "grill-and-plan-zh-tw",
+      "status": "pending",
+      "project": "",
+      "version": "",
+      "questions": [
+        {
+          "id": "",
+          "question": "",
+          "source_refs": "",
+          "answer_quote": "",
+          "answer_evidence": ""
+        }
+      ],
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "confirmation_quote": "",
+      "confirmation_evidence": ""
+    },
+    "summary": {
+      "content_structure": "",
+      "teaching_flow": "",
+      "learning_tasks": "",
+      "media_scripts": "",
+      "web_interactions": "",
+      "pending_decisions": ""
+    },
+    "team_review": {
+      "status": "pending",
+      "reviewer": "",
+      "reviewed_at": "",
+      "content_sha256": ""
+    }
+  },
+  "output_notes": [
+    "本格式只完整列出既有 A 產出要求，不新增 A 階段工作；schema_version 固定為 2。",
+    "實際交付 JSON 使用 output_template 的結構；不要把規格檔的 fields、help 等說明欄位當成 A 產出。",
+    "空白格式的 clarification.status=pending；實際釐清並取得使用者確認後，才能填 confirmed 及真實問答、確認原文與證據位置。",
+    "每題使用 questions 內示範的五個固定鍵；不得自訂替代欄位名稱，或補造回答及確認。",
+    "clarification.project／version 與最外層 project／version 相同；version 為本次專案送審版本，不是封裝包版本。",
+    "五項摘要與待補事項依原文整併；沒有資料留待補，不自行新增教材。",
+    "Cowork 交付給團隊核對的第一份 JSON 就須包含 clarification、summary 及 team_review；team_review.status=pending，其餘核對欄位留空。",
+    "網頁只顯示既有釐清紀錄，並於團隊實際核對後更新 team_review；不補寫釐清內容，也不自動改專案版本。"
+  ]
 }

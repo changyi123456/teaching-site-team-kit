@@ -9,6 +9,9 @@ from pathlib import Path
 SCHEMA = json.loads((Path(__file__).with_name('plan-summary-schema.json')).read_text(encoding='utf-8'))
 SUMMARY_FILE = SCHEMA['filename']
 FIELDS = SCHEMA['fields'] + [SCHEMA['pending_field']]
+CLARIFICATION_TEMPLATE = SCHEMA['output_template']['clarification']
+QUESTION_FIELDS = tuple(CLARIFICATION_TEMPLATE['questions'][0])
+CONFIRMATION_FIELDS = tuple(k for k in CLARIFICATION_TEMPLATE if k not in ['skill','status','project','version','questions'])
 
 
 def clean(value):
@@ -35,15 +38,16 @@ def clarification(raw, project, version):
     result['questions']=[];seen=set()
     for item in questions:
         if not isinstance(item,dict):raise ValueError('grill me 問答格式不正確。')
-        record={key:clean(item.get(key,'')) for key in ['id','question','source_refs','answer_quote','answer_evidence']}
+        record={key:clean(item.get(key,'')) for key in QUESTION_FIELDS}
         if any(not v or v in ['〔填寫〕','待填','TODO'] for v in record.values()):
-            raise ValueError('grill me 每題須附問題、來源、使用者回答原文與回答證據位置；未回答先停下。')
+            missing=[k for k,v in record.items() if not v or v in ['〔填寫〕','待填','TODO']]
+            raise ValueError('A 產出欄位缺少 clarification.questions[].'+', '.join(missing)+'；請依 A 產出空白格式整理真實紀錄，不補造回答。')
         if record['id'] in seen:raise ValueError('grill me 問答編號重複。')
         seen.add(record['id']);result['questions'].append(record)
-    for key in ['confirmed_by','confirmed_at','confirmation_quote','confirmation_evidence']:
+    for key in CONFIRMATION_FIELDS:
         result[key]=clean(raw.get(key,''))
         if not result[key] or result[key] in ['〔填寫〕','待填','TODO']:
-            raise ValueError('grill me 缺少使用者確認人、日期、確認原文或證據位置；不得把貼 A 指令當確認。')
+            raise ValueError('A 產出欄位缺少 clarification.'+key+'；請依真實確認紀錄整理，不得代填。')
     try:
         if date.fromisoformat(result['confirmed_at']).isoformat()!=result['confirmed_at']:raise ValueError()
     except ValueError:raise ValueError('grill me 確認日期須為 YYYY-MM-DD。')
@@ -62,6 +66,8 @@ def clarification_lines(record):
 
 
 def payload(raw):
+    if isinstance(raw,dict) and 'forms' in raw:
+        raise ValueError('這是全部表單備份，不是 A階段整合摘要.json；網頁請用「還原全部表單備份」。')
     if not isinstance(raw, dict) or raw.get('schema_version') != SCHEMA['schema_version'] or raw.get('kind') != SCHEMA['kind']:
         raise ValueError('請提供新版 A 摘要 JSON；舊摘要須先完成 grill me 逐題釐清與使用者確認，不會自動補成已確認。')
     result = {'schema_version': SCHEMA['schema_version'], 'kind': SCHEMA['kind']}
@@ -142,10 +148,15 @@ def validate_snapshot(base, version=None, require_review=True):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--project', required=True)
+    ap.add_argument('--check-only', action='store_true', help='Check the A output contract without rewriting files')
     args = ap.parse_args()
     try:
         base = Path(args.project).expanduser().resolve() / 'work/規劃成果'
         data = normalize(json.loads((base / SUMMARY_FILE).read_text(encoding='utf-8')))
+        if args.check_only:
+            print(json.dumps({'valid':True,'schema_version':SCHEMA['schema_version'],'wrote_files':False,
+                              'team_status':data['team_review']['status'],'note':'格式符合 A 產出要求；不代表團隊核對或正式規劃核定。'},ensure_ascii=False,indent=2))
+            return
         (base / SUMMARY_FILE).write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
         (base / '規劃摘要.md').write_text(markdown(data), encoding='utf-8')
         print(json.dumps({'summary': str(base / '規劃摘要.md'), 'team_status': data['team_review']['status'],

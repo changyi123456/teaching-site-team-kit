@@ -55,4 +55,56 @@ team_review.status 保持 pending，其餘核對欄位留空；不得代填團�
 更新製作者 checklist、同一審核書與缺口資料。A 的主要送審摘要就是規劃摘要.md，不另要求團隊重填 review/製作者送審摘要.md。以同一版本執行 fingerprint_project.py --stage plan 固定本次規劃，再依 13_送審與分離交付/README.md 和 03_AI指令/13_打包送審與接收回覆.txt 用 package_submission.py 產生成果 ZIP＋審核 ZIP，並用 verify_submission.py 校驗。摘要的版本須與 --version 完全一致。
 審核包首先展開五項整合摘要，詳細來源、R01–R10 與 checklist 作附件。工具會先攔截缺少 grill me 逐題問答或使用者確認的摘要，再攔截未經團隊核對、核對後內容被改動或 JSON／Markdown 不一致的 A 成果；不要繞過檢查。
 狀態設 waiting_plan_review，正式審核維持 pending；回報「A 段整合摘要已由團隊核對，請審核規劃版本〔版本〕」，提供兩包與待決事項後停止。規劃核定且負責人另啟動 B 才做 UI；不自動跨段或發布。
+
+【A 產出格式｜依既有 A 要求，完整欄位對照】
+本格式只完整列出既有 A 產出要求，不新增 A 階段工作；schema_version 固定為 2。
+實際交付 JSON 使用 output_template 的結構；不要把規格檔的 fields、help 等說明欄位當成 A 產出。
+空白格式的 clarification.status=pending；實際釐清並取得使用者確認後，才能填 confirmed 及真實問答、確認原文與證據位置。
+每題使用 questions 內示範的五個固定鍵；不得自訂替代欄位名稱，或補造回答及確認。
+clarification.project／version 與最外層 project／version 相同；version 為本次專案送審版本，不是封裝包版本。
+五項摘要與待補事項依原文整併；沒有資料留待補，不自行新增教材。
+Cowork 交付給團隊核對的第一份 JSON 就須包含 clarification、summary 及 team_review；team_review.status=pending，其餘核對欄位留空。
+網頁只顯示既有釐清紀錄，並於團隊實際核對後更新 team_review；不補寫釐清內容，也不自動改專案版本。
+
+{
+  "schema_version": 2,
+  "kind": "teaching-plan-summary",
+  "project": "",
+  "version": "",
+  "owner": "",
+  "clarification": {
+    "skill": "grill-and-plan-zh-tw",
+    "status": "pending",
+    "project": "",
+    "version": "",
+    "questions": [
+      {
+        "id": "",
+        "question": "",
+        "source_refs": "",
+        "answer_quote": "",
+        "answer_evidence": ""
+      }
+    ],
+    "confirmed_by": "",
+    "confirmed_at": "",
+    "confirmation_quote": "",
+    "confirmation_evidence": ""
+  },
+  "summary": {
+    "content_structure": "",
+    "teaching_flow": "",
+    "learning_tasks": "",
+    "media_scripts": "",
+    "web_interactions": "",
+    "pending_decisions": ""
+  },
+  "team_review": {
+    "status": "pending",
+    "reviewer": "",
+    "reviewed_at": "",
+    "content_sha256": ""
+  }
+}
+【A 產出格式結束】
 ```

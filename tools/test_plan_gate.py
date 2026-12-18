@@ -48,6 +48,34 @@ class PlanGateTests(unittest.TestCase):
         data['clarification']['questions'][0]['answer_quote']+=' CHANGED'
         with self.assertRaisesRegex(ValueError,'內容已變更'):normalize(data,require_review=True)
 
+    def test_package_templates_and_prompt_use_the_A_output_shape(self):
+        from sync_plan_contract import audit,START,END
+        self.assertEqual(audit(ROOT),[])
+        template=SCHEMA['output_template']
+        for rel in ['tools/plan-summary-template.json',
+                    '10_新專案工作區/work/規劃成果/A階段整合摘要.json',
+                    '09_示範走讀/A階段整合摘要_示例.json']:
+            self.assertEqual(json.loads((ROOT/rel).read_text()),template)
+        text=(ROOT/'03_AI指令/A_一鍵規劃.txt').read_text().split(START)[1].split(END)[0]
+        self.assertEqual(json.loads(text[text.index('{'):]),template)
+        sample=fixture()
+        self.assertEqual(set(sample),set(template))
+        self.assertEqual(set(sample['clarification']),set(template['clarification']))
+        self.assertEqual(set(sample['clarification']['questions'][0]),set(template['clarification']['questions'][0]))
+        self.assertEqual(normalize(sample)['summary'],sample['summary'])
+
+    def test_producer_can_check_v2_without_rewriting_or_web_completion(self):
+        with tempfile.TemporaryDirectory(prefix='plan-contract-test-') as tmp:
+            project=Path(tmp)/'project'
+            self.run_tool('init_project.py','--destination',str(project),'--name','TEST_ONLY')
+            base=project/'work/規劃成果';path=base/SCHEMA['filename']
+            raw=(json.dumps(fixture(),ensure_ascii=False,indent=4)+'\n').encode()
+            path.write_bytes(raw)
+            result=self.run_tool('plan_summary.py','--project',str(project),'--check-only')
+            self.assertFalse(json.loads(result.stdout)['wrote_files'])
+            self.assertEqual(path.read_bytes(),raw)
+            self.assertFalse((base/'規劃摘要.md').exists())
+
     def test_cli_writer_fingerprint_and_packager_cannot_skip_clarification(self):
         with tempfile.TemporaryDirectory(prefix='plan-gate-test-') as tmp:
             project=Path(tmp)/'project'

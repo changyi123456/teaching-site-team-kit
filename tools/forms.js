@@ -6,7 +6,7 @@ const planFields=[...planSchema.fields,planSchema.pending_field],planContent=new
 let active='acceptance',draft,saveTimer,serial=0,planAction=0;
 const isPlan=()=>active==='submission'&&draft.forms.submission.stage==='A 規劃';
 function initial(){
- const result={schema_version:1,kit_version:'1.7.0',updated_at:null,forms:{}};
+ const result={schema_version:1,kit_version:'1.7.1',updated_at:null,forms:{}};
  for(const [id,def] of Object.entries(defs)){
   result.forms[id]={};
   for(const section of def.sections)for(const field of section.fields){
@@ -97,7 +97,7 @@ function acceptance(){
 function checklistControl(){const wrap=node('div',undefined,'editable-checklist');checklist.forEach((text,i)=>{const label=node('label'),input=node('input');input.type='checkbox';input.checked=draft.forms.checklist.items['item'+i];input.addEventListener('input',()=>{draft.forms.checklist.items['item'+i]=input.checked;changed();});label.append(input,node('span',text));wrap.append(label);});return wrap;}
 function render(){
  const def=defs[active],plan=isPlan();$('#form-picker').value=active;$('#form-role').textContent=def.role;$('#form-document-title').textContent=plan?planSchema.title:def.title;
- $('#plan-summary-tools').hidden=!plan;$('#plan-export-md').hidden=!plan;$('#plan-clarification').hidden=!plan;renderClarification();
+ $('#plan-summary-tools').hidden=!plan;$('#a-output-contract-link').hidden=!plan;$('#plan-export-md').hidden=!plan;$('#plan-clarification').hidden=!plan;renderClarification();
  $('#form-instructions').textContent=plan?'先在 Cowork 完成 grill me 逐題釐清與使用者確認；匯入附真實問答紀錄的新版 A階段整合摘要.json，核對五項內容後，下載送審 JSON 交回 Cowork。版本與附件由工具整理。':'選表單填寫，匯出 Markdown 放入專案 review/。';
  if(plan&&!draft.forms.submission.team_date)draft.forms.submission.team_date=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
  const container=$('#form-fields');container.replaceChildren();
@@ -150,6 +150,7 @@ function choose(id,scroll=true){if(!defs[id])return;active=id;render();if(id==='
 function route(){const m=location.hash.match(/^#form-(book|acceptance|checklist|submission|reply)(?:-([ABC]))?$/);if(m){if(m[1]==='submission'&&m[2])draft.forms.submission.stage={A:'A 規劃',B:'B UI',C:'C 完整網站'}[m[2]];choose(m[1]);}}
 const planClean=v=>{if(typeof v!=='string')throw Error('摘要欄位必須是文字。');return v.replace(/\r\n?/g,'\n').trim();};
 function planPayload(raw){
+ if(raw&&raw.forms)throw Error('這是全部表單備份，不是 A階段整合摘要.json；請使用「還原全部表單備份」。');
  if(!raw||raw.schema_version!==planSchema.schema_version||raw.kind!==planSchema.kind)throw Error('請提供新版 A 摘要 JSON；舊摘要須先完成 grill me 逐題釐清與使用者確認，不會自動補成已確認。全部表單備份請用「還原備份」。');
  const data={schema_version:planSchema.schema_version,kind:planSchema.kind};
  for(const k of ['project','version','owner']){data[k]=planClean(raw[k]??'');if(!data[k]||['〔填寫〕','待填','TODO'].includes(data[k]))throw Error('請提供真實教材名稱、提交版本與整合製作者，不得猜填。');}

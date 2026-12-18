@@ -4,6 +4,25 @@
   "project": "",
   "version": "",
   "owner": "",
+  "clarification": {
+    "skill": "grill-and-plan-zh-tw",
+    "status": "pending",
+    "project": "",
+    "version": "",
+    "questions": [
+      {
+        "id": "",
+        "question": "",
+        "source_refs": "",
+        "answer_quote": "",
+        "answer_evidence": ""
+      }
+    ],
+    "confirmed_by": "",
+    "confirmed_at": "",
+    "confirmation_quote": "",
+    "confirmation_evidence": ""
+  },
   "summary": {
     "content_structure": "",
     "teaching_flow": "",
@@ -17,16 +36,5 @@
     "reviewer": "",
     "reviewed_at": "",
     "content_sha256": ""
-  },
-  "clarification": {
-    "skill": "grill-and-plan-zh-tw",
-    "status": "pending",
-    "project": "",
-    "version": "",
-    "questions": [],
-    "confirmed_by": "",
-    "confirmed_at": "",
-    "confirmation_quote": "",
-    "confirmation_evidence": ""
   }
 }

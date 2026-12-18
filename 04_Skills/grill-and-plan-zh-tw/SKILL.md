@@ -134,3 +134,7 @@ A 階段必須先實際使用 grill-and-plan-zh-tw（grill me）逐題釐清，�
 - 若使用者只要求分析或規劃，交付摘要並停止。
 - 若使用者先前已要求實作，依確認內容開始執行，或交給適合的實作流程。
 - 若使用者修改任何上游決策，重新開啟受影響的分支，不假裝原方案仍然成立。
+
+## 封裝包欄位銜接
+
+A 產出要求維持不變：實際交付是 A階段整合摘要.json；釐清紀錄 clarification 與五項 summary 在 Cowork 端先完成，team_review 保持 pending。完整欄位、空白範本與匯入檢查依 tools/plan-summary-schema.json 的 output_template；不得另造欄位格式。問題欄位固定為 id、question、source_refs、answer_quote、answer_evidence，確認資料照真實原文填入。tools/plan-summary-template.json 是由同一規格產生的空表，不是可直接匯入的完成成果。

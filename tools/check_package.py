@@ -80,7 +80,9 @@ else:
  if form_data['definitions']!=form_definitions or form_data.get('plan_summary')!=SCHEMA:errors.append('Stale A summary schema or embedded form definitions')
 scaffold=json.loads((root/'10_新專案工作區/work/規劃成果/A階段整合摘要.json').read_text())
 if scaffold.get('kind')!=SCHEMA['kind'] or set(scaffold.get('summary',{}))!={f['id'] for f in FIELDS} or scaffold.get('team_review',{}).get('status')!='pending':errors.append('A summary scaffold differs from current contract')
-if scaffold.get('schema_version')!=2 or scaffold.get('clarification',{}).get('status')!='pending' or scaffold.get('clarification',{}).get('questions')!=[]:errors.append('Clarification scaffold must remain pending and blank')
+if scaffold!=SCHEMA['output_template']:errors.append('A scaffold differs from canonical output template')
+from sync_plan_contract import audit as audit_plan_contract
+errors.extend(audit_plan_contract(root))
 stats['a_summary_fields']=len(SCHEMA['fields'])
 if len(SCHEMA['fields'])!=5:errors.append('A summary must contain exactly five core fields')
 template=root/'05_共用網站母版'

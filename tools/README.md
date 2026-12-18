@@ -92,3 +92,14 @@ python3 tools/plan_summary.py --project "/你的專案/新教材"
 團隊核對內容涵蓋教材名稱、版本、製作者、五項摘要與待決事項。指紋在工作台由瀏覽器產生，避免修改後沿用舊核對；這不能驗證人員身分或取代正式規劃核定。工具不會代填已核對。
 
 A 的 fingerprint_project.py／package_submission.py 先檢查 grill me 問答及使用者確認紀錄，再檢查團隊核對後 JSON、同版本與對應 Markdown，未完成就停止。審核包以五項摘要為第一份且預設展開，其他規劃明細與審核書收合於後。B／C 仍採原送審摘要與驗收表；舊版表單備份可還原。
+
+## A 產出格式對齊
+
+A 原本的流程與產出要求不變，摘要格式仍為 schema_version=2。完整欄位只維護在 plan-summary-schema.json 的 output_template，sync_plan_contract.py 同步產出空白格式、專案範本、格式示例及 A prompt 的欄位對照；Python 與網頁依同一欄位清單檢查。
+
+```sh
+python3 tools/sync_plan_contract.py --check
+python3 tools/plan_summary.py --project "/你的專案/新教材" --check-only
+```
+
+第二個指令只驗證 A 成果，不改檔、不代填紀錄。第一份交回團隊核對的 JSON 就須含真實釐清紀錄與摘要；網頁不補寫 A 內容。全部表單備份是另一種檔案，請用還原功能，不當成 A 摘要匯入。

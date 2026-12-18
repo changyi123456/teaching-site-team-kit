@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A｜教材整合與五項摘要｜教材網站製作封裝包</title><link rel="icon" href="../tools/team-icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../tools/reading.css"></head><body><nav class="top"><a href="../開始使用.html">教材網站製作封裝包</a><small>Cowork · 跨科共用 · v1.7.0</small></nav><main class="layout"><div class="docmeta">03_AI指令/A_一鍵規劃.md · <a href="A_一鍵規劃.md">原始 Markdown</a></div><article><h1>A｜教材整合與五項摘要</h1><p>先 grill me 逐題釐清並取得使用者確認，才整併五項摘要；團隊核對後送審。</p><button class="copy" type="button">複製這段指令</button><pre><code>請執行 A 段：教材整合與網站規劃。
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A｜教材整合與五項摘要｜教材網站製作封裝包</title><link rel="icon" href="../tools/team-icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../tools/reading.css"></head><body><nav class="top"><a href="../開始使用.html">教材網站製作封裝包</a><small>Cowork · 跨科共用 · v1.7.1</small></nav><main class="layout"><div class="docmeta">03_AI指令/A_一鍵規劃.md · <a href="A_一鍵規劃.md">原始 Markdown</a></div><article><h1>A｜教材整合與五項摘要</h1><p>先 grill me 逐題釐清並取得使用者確認，才整併五項摘要；團隊核對後送審。</p><button class="copy" type="button">複製這段指令</button><pre><code>請執行 A 段：教材整合與網站規劃。
 
 教材呈現與網站製作限制
 更新日期：2026-12-18
@@ -49,4 +49,56 @@ team_review.status 保持 pending，其餘核對欄位留空；不得代填團�
 收到團隊交回、可核對的 JSON 後，存回 work/規劃成果/A階段整合摘要.json，再執行 plan_summary.py，核對版本、內容指紋及其生成的規劃摘要.md。JSON 與摘要內容修改後須重新由團隊核對，不能沿用舊核對紀錄。若本次已附有效核對後 JSON，直接接續，不重問同一核對。
 更新製作者 checklist、同一審核書與缺口資料。A 的主要送審摘要就是規劃摘要.md，不另要求團隊重填 review/製作者送審摘要.md。以同一版本執行 fingerprint_project.py --stage plan 固定本次規劃，再依 13_送審與分離交付/README.md 和 03_AI指令/13_打包送審與接收回覆.txt 用 package_submission.py 產生成果 ZIP＋審核 ZIP，並用 verify_submission.py 校驗。摘要的版本須與 --version 完全一致。
 審核包首先展開五項整合摘要，詳細來源、R01–R10 與 checklist 作附件。工具會先攔截缺少 grill me 逐題問答或使用者確認的摘要，再攔截未經團隊核對、核對後內容被改動或 JSON／Markdown 不一致的 A 成果；不要繞過檢查。
-狀態設 waiting_plan_review，正式審核維持 pending；回報「A 段整合摘要已由團隊核對，請審核規劃版本〔版本〕」，提供兩包與待決事項後停止。規劃核定且負責人另啟動 B 才做 UI；不自動跨段或發布。</code></pre></article></main><script>document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const t=b.nextElementSibling.innerText;try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t)}else{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();if(!document.execCommand('copy'))throw Error();a.remove()}b.textContent='已複製'}catch{b.textContent='請選取下方文字手動複製'}}));</script></body></html>
+狀態設 waiting_plan_review，正式審核維持 pending；回報「A 段整合摘要已由團隊核對，請審核規劃版本〔版本〕」，提供兩包與待決事項後停止。規劃核定且負責人另啟動 B 才做 UI；不自動跨段或發布。
+
+【A 產出格式｜依既有 A 要求，完整欄位對照】
+本格式只完整列出既有 A 產出要求，不新增 A 階段工作；schema_version 固定為 2。
+實際交付 JSON 使用 output_template 的結構；不要把規格檔的 fields、help 等說明欄位當成 A 產出。
+空白格式的 clarification.status=pending；實際釐清並取得使用者確認後，才能填 confirmed 及真實問答、確認原文與證據位置。
+每題使用 questions 內示範的五個固定鍵；不得自訂替代欄位名稱，或補造回答及確認。
+clarification.project／version 與最外層 project／version 相同；version 為本次專案送審版本，不是封裝包版本。
+五項摘要與待補事項依原文整併；沒有資料留待補，不自行新增教材。
+Cowork 交付給團隊核對的第一份 JSON 就須包含 clarification、summary 及 team_review；team_review.status=pending，其餘核對欄位留空。
+網頁只顯示既有釐清紀錄，並於團隊實際核對後更新 team_review；不補寫釐清內容，也不自動改專案版本。
+
+{
+  &quot;schema_version&quot;: 2,
+  &quot;kind&quot;: &quot;teaching-plan-summary&quot;,
+  &quot;project&quot;: &quot;&quot;,
+  &quot;version&quot;: &quot;&quot;,
+  &quot;owner&quot;: &quot;&quot;,
+  &quot;clarification&quot;: {
+    &quot;skill&quot;: &quot;grill-and-plan-zh-tw&quot;,
+    &quot;status&quot;: &quot;pending&quot;,
+    &quot;project&quot;: &quot;&quot;,
+    &quot;version&quot;: &quot;&quot;,
+    &quot;questions&quot;: [
+      {
+        &quot;id&quot;: &quot;&quot;,
+        &quot;question&quot;: &quot;&quot;,
+        &quot;source_refs&quot;: &quot;&quot;,
+        &quot;answer_quote&quot;: &quot;&quot;,
+        &quot;answer_evidence&quot;: &quot;&quot;
+      }
+    ],
+    &quot;confirmed_by&quot;: &quot;&quot;,
+    &quot;confirmed_at&quot;: &quot;&quot;,
+    &quot;confirmation_quote&quot;: &quot;&quot;,
+    &quot;confirmation_evidence&quot;: &quot;&quot;
+  },
+  &quot;summary&quot;: {
+    &quot;content_structure&quot;: &quot;&quot;,
+    &quot;teaching_flow&quot;: &quot;&quot;,
+    &quot;learning_tasks&quot;: &quot;&quot;,
+    &quot;media_scripts&quot;: &quot;&quot;,
+    &quot;web_interactions&quot;: &quot;&quot;,
+    &quot;pending_decisions&quot;: &quot;&quot;
+  },
+  &quot;team_review&quot;: {
+    &quot;status&quot;: &quot;pending&quot;,
+    &quot;reviewer&quot;: &quot;&quot;,
+    &quot;reviewed_at&quot;: &quot;&quot;,
+    &quot;content_sha256&quot;: &quot;&quot;
+  }
+}
+【A 產出格式結束】</code></pre></article></main><script>document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const t=b.nextElementSibling.innerText;try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t)}else{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();if(!document.execCommand('copy'))throw Error();a.remove()}b.textContent='已複製'}catch{b.textContent='請選取下方文字手動複製'}}));</script></body></html>
