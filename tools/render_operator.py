@@ -66,7 +66,7 @@ template=(root/'tools/operator-workbench.tpl').read_text()
 assert template.count('__OPERATOR_DATA__')==template.count('__FORMS_DATA__')==1
 example=json.loads((root/'06_原始公版與範本/範例索引.json').read_text())
 example_links='<ul>'+''.join('<li><a href="'+html.escape(example['root']+'/'+d['path'],quote=True)+'">'+html.escape(Path(d['path']).name)+'</a><small>'+html.escape(d['role'])+'</small></li>' for d in example['documents'])+'</ul>'
-result=template.replace('__EXAMPLE_LINKS__',example_links).replace('__OPERATOR_DATA__',encode({'version':'1.6.1','content_use_rule':(root/'00_內容使用與網站製作限制.txt').read_text(),'example_root':example['root'],'stages':stages,'setup':(root/'03_AI指令/0_首次設定與Skills就緒.txt').read_text(),'package_prompt':(root/'03_AI指令/13_打包送審與接收回覆.txt').read_text()})).replace('__FORMS_DATA__',encode(forms))
+result=template.replace('__EXAMPLE_LINKS__',example_links).replace('__OPERATOR_DATA__',encode({'version':'1.6.2','content_use_rule':(root/'00_內容使用與網站製作限制.txt').read_text(),'example_root':example['root'],'stages':stages,'setup':(root/'03_AI指令/0_首次設定與Skills就緒.txt').read_text(),'package_prompt':(root/'03_AI指令/13_打包送審與接收回覆.txt').read_text()})).replace('__FORMS_DATA__',encode(forms))
 (root/'開始使用.html').write_text(result,encoding='utf-8')
 (root/'index.html').write_text(result,encoding='utf-8')
 print('Built offline operator entry: 3 canonical prompts, 5 editable forms, 16 acceptance items')

@@ -132,5 +132,7 @@ for d in (root/'04_Skills').iterdir():
    p=root/'04_Skills'/n
    if not p.exists() or p.read_bytes()!=z.read(n):errors.append('Skill ZIP content mismatch: '+n)
  skills.append(d.name)
+from check_content_policy import audit
+policy=audit(root);stats['content_policy_instruction_files']=policy['instruction_files_checked'];errors.extend(policy['errors'])
 stats['skills']=skills;stats['errors']=errors
 print(json.dumps(stats,ensure_ascii=False,indent=2));sys.exit(bool(errors))

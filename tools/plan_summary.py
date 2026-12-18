@@ -24,17 +24,15 @@ def payload(raw):
     for key in ['project', 'version', 'owner']:
         result[key] = clean(raw.get(key, ''))
         if not result[key] or result[key] in ['〔填寫〕', '待填', 'TODO']:
-            raise ValueError('請由 Cowork 補齊摘要基本資料：' + key)
+            raise ValueError('請提供真實專案基本資料，不得猜填：' + key)
     source = raw.get('summary')
     if not isinstance(source, dict):
         raise ValueError('缺少五項 summary 內容。')
     result['summary'] = {}
     for field in FIELDS:
         value = clean(source.get(field['id'], ''))
-        if field['id'] == 'pending_decisions' and not value:
-            value = '無'
         if not value or value in ['〔填寫〕', '待填', 'TODO']:
-            raise ValueError('請補齊：' + field['title'])
+            raise ValueError('請摘錄原文並附定位；缺少寫待補，不自行補寫：' + field['title'])
         result['summary'][field['id']] = value
     return result
 

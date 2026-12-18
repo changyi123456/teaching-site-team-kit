@@ -21,4 +21,4 @@ description: 把教師既有公版、正文與素材整合為跨科教材網站�
 
 以 SRC／G／U／S／素材 ID 對照來源、版本、定位、公開分類、授權與插入位置；清單不等於實檔。八類媒體按需選用。填 R01–R08 規劃層內容，UI 畫面與成品驗證留後段。A 完成停在 waiting_plan_review，不自行啟動 UI。
 
-由你先寫五項整合摘要 JSON，並以 plan_summary.py 生成規劃摘要.md。資料先供團隊核對，收到核對後 JSON 才進正式規劃送審；不要要求團隊從空表重填教材。摘要欄位及檔案以 tools/plan-summary-schema.json 為準。
+逐項摘錄既有原文，附檔名與頁／表／欄位定位，整併為五項摘要 JSON，再以 plan_summary.py 輸出同內容規劃摘要.md；缺少目標、時間、任務、腳本或需求時寫待補，不自行推定或補寫。資料先供團隊核對，收到核對後 JSON 才進正式規劃送審；不要要求團隊從空表重填教材。摘要欄位及檔案以 tools/plan-summary-schema.json 為準。

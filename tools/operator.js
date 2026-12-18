@@ -21,7 +21,7 @@ function submissionText(){
  const s=data.stages[stage];
  if(stage==='A'){
   const schema=JSON.parse(document.getElementById('forms-data').textContent).plan_summary;
-  return '請根據整合後的教材，先產生「A 階段：教材整合與網站規劃摘要」，由團隊核對後送審。\n\n'+schema.fields.map((f,i)=>(i+1)+'. '+f.title+'\n'+f.help).join('\n\n')+'\n\n待補與需決定事項：沒有則寫無。\n請依 tools/plan-summary-schema.json 產生 A階段整合摘要.json，team_review.status 保持 pending；團隊匯入表單核對並交回 JSON 後，再執行 plan_summary.py、固定附件與打包。不得代填團隊核對或正式通過。\n';
+  return '請逐字摘錄既有原文並附來源定位，整併為「A 階段：教材整合與網站規劃摘要」；不改寫、不新增，來源不足寫待補，由團隊核對後送審。\n\n'+schema.fields.map((f,i)=>(i+1)+'. '+f.title+'\n'+f.help).join('\n\n')+'\n\n待補與需決定事項：逐項檢查後確實沒有才寫無，未明寫待補；不補寫教材。\n請依 tools/plan-summary-schema.json 產生 A階段整合摘要.json，team_review.status 保持 pending；團隊匯入表單核對並交回 JSON 後，再執行 plan_summary.py、固定附件與打包。不得代填團隊核對或正式通過。\n';
  }
  return `請審核本次 ${stage} 段（${s.short}）成果。\n\n專案位置：${value('#project-path')||'〔填寫〕'}\n製作者／日期：〔填寫〕\n提交版本：〔填寫〕\n成果入口與固定附件 manifest：〔填寫相對路徑〕\n同一份審核書：review/教學網站規劃與審核書.md\n${stage==='A'?'規劃自查與缺口':'本段驗收表與實測證據'}：〔填寫；未測及不適用須說明〕\n本次已完成：〔填寫〕\n待補／限制與影響：〔填寫；無則寫無〕\n需要教師或審核者決定：〔填寫〕\n\n目前狀態：${s.state}（待審，不是核定）\n請審核者對上述版本回覆通過或退修。${stage==='C'?'成品通過後仍須另外授權發布。':'下一段另行明確啟動，不自動跨段。'}\n`;
 }

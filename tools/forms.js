@@ -6,7 +6,7 @@ const planFields=[...planSchema.fields,planSchema.pending_field],planContent=new
 let active='acceptance',draft,saveTimer,serial=0,planAction=0;
 const isPlan=()=>active==='submission'&&draft.forms.submission.stage==='A 規劃';
 function initial(){
- const result={schema_version:1,kit_version:'1.6.0',updated_at:null,forms:{}};
+ const result={schema_version:1,kit_version:'1.6.2',updated_at:null,forms:{}};
  for(const [id,def] of Object.entries(defs)){
   result.forms[id]={};
   for(const section of def.sections)for(const field of section.fields){
@@ -139,9 +139,9 @@ const planClean=v=>{if(typeof v!=='string')throw Error('摘要欄位必須是文
 function planPayload(raw){
  if(!raw||raw.schema_version!==1||raw.kind!==planSchema.kind)throw Error('請選擇 Cowork 產生的 A階段整合摘要.json；全部表單備份請使用「還原備份」。');
  const data={schema_version:1,kind:planSchema.kind};
- for(const k of ['project','version','owner']){data[k]=planClean(raw[k]??'');if(!data[k]||['〔填寫〕','待填','TODO'].includes(data[k]))throw Error('請由 Cowork 補齊教材名稱、提交版本與整合製作者。');}
+ for(const k of ['project','version','owner']){data[k]=planClean(raw[k]??'');if(!data[k]||['〔填寫〕','待填','TODO'].includes(data[k]))throw Error('請提供真實教材名稱、提交版本與整合製作者，不得猜填。');}
  if(!raw.summary||typeof raw.summary!=='object')throw Error('缺少五項整合摘要。');
- data.summary={};for(const f of planFields){let value=planClean(raw.summary[f.id]??'');if(f.id==='pending_decisions'&&!value)value='無';if(!value||['〔填寫〕','待填','TODO'].includes(value))throw Error('請補齊「'+f.title+'」。');data.summary[f.id]=value;}
+ data.summary={};for(const f of planFields){let value=planClean(raw.summary[f.id]??'');if(!value||['〔填寫〕','待填','TODO'].includes(value))throw Error('請摘錄原文並附定位；缺少寫待補，不自行補寫：「'+f.title+'」。');data.summary[f.id]=value;}
  return data;
 }
 async function planHash(data){

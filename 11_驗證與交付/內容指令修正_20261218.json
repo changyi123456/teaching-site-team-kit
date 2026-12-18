@@ -1,0 +1,375 @@
+{
+  "date": "2026-12-18",
+  "version": "1.6.2",
+  "changes": [
+    {
+      "file": "03_AI指令/A_一鍵規劃.txt",
+      "before": "一、整合來源並形成完整規劃",
+      "after": "一、依原文整併規劃並列出缺口"
+    },
+    {
+      "file": "03_AI指令/A_一鍵規劃.txt",
+      "before": "二、由 Cowork 先產生五項整合摘要",
+      "after": "二、由 Cowork 摘錄原文整併為五項摘要"
+    },
+    {
+      "file": "03_AI指令/A_一鍵規劃.txt",
+      "before": "summary 必須填寫以下五項內容，不只列原檔名或宣稱已完成：",
+      "after": "summary 逐項摘錄原文並附檔名與頁／表／欄位定位；不得以自己的話摘要。來源沒有的項目寫「待補：缺少項目與影響」，不得為填滿五項而補寫："
+    },
+    {
+      "file": "03_AI指令/A_一鍵規劃.txt",
+      "before": "流程與概略時間。",
+      "after": "保留原有流程名稱、編號與時間，不自行估計或重排教學環節。"
+    },
+    {
+      "file": "03_AI指令/A_一鍵規劃.txt",
+      "before": "區分已有、待補與待製作。",
+      "after": "只採用已提供的素材與腳本；缺少者列待提供，不自行生圖、配音、寫字幕或補腳本。"
+    },
+    {
+      "file": "03_AI指令/A_一鍵規劃.txt",
+      "before": "如採用保存／匯出，說明預計行為。這是需求，不宣稱功能已實作或測試。",
+      "after": "僅整併原件及既有公版的操作需求與文字，不新增教學互動、回饋或介面用語；需求不足列待補。這是原有需求對照，不宣稱功能已實作或測試。"
+    },
+    {
+      "file": "03_AI指令/A_一鍵規劃.txt",
+      "before": "可參考 09_示範走讀/A階段整合摘要_示例.json 的寫法，不能照搬其學科內容。",
+      "after": "09_示範走讀/A階段整合摘要_示例.json 僅示範「來源定位＋原文摘錄」格式，不提供改寫或另訂教學內容的授權。"
+    },
+    {
+      "file": "03_AI指令/B_一鍵UI製作.txt",
+      "before": "示範資料／假資料須明標；",
+      "after": "只使用原件或既有公版中的實際文字與素材，不自行編造示範題、假資料、圖說或提示；缺件列待補，不以新文字或新素材替代。"
+    },
+    {
+      "file": "03_AI指令/B_一鍵UI製作.txt",
+      "before": "要先核定的新教學規則列回 A 段。",
+      "after": "原件未載的教學規則列待補並回報內容提供者，不先撰寫草案。"
+    },
+    {
+      "file": "03_AI指令/C_一鍵完整網站.txt",
+      "before": "填入所有核定章節、真實素材、活動、評量及功能，共用 UI 與分頁程式。",
+      "after": "逐字採用原件中已提供的章節、素材、活動、評量與介面文字，依既有需求實作功能，共用 UI 與分頁程式；缺文、缺題、缺答案或缺提示均列待補，不自行補齊。"
+    },
+    {
+      "file": "03_AI指令/C_一鍵完整網站.txt",
+      "before": "AI、錄音、保存匯出等僅按已核定範圍實作，缺件與未實作不得說成完成。",
+      "after": "AI、錄音、保存匯出等僅按原有核定需求實作；AI 顯示內容只能引用既有原文，不產生新題、答案、解析或補充教材。缺件與未實作不得說成完成。"
+    },
+    {
+      "file": "03_AI指令/01_接收與盤點.md",
+      "before": "A 由 Cowork 先產生五項摘要 JSON 與規劃摘要.md",
+      "after": "A 由 Cowork 摘錄原文、附來源定位，整併為五項摘要 JSON 與規劃摘要.md"
+    },
+    {
+      "file": "03_AI指令/02_grill-me釐清.md",
+      "before": "依 grill me 只追問關鍵教學決策、每次一題，收斂規劃與同一 R01–R08；",
+      "after": "依 grill me 逐題核對原件的教學決策；缺漏與矛盾請內容提供者確認，不自行提出新目標、活動、題目或文字草案。整理原文對照與同一 R01–R08；"
+    },
+    {
+      "file": "03_AI指令/06_擴展完整網站.md",
+      "before": "依核定規劃與 UI 填全部內容及功能，",
+      "after": "依原件逐字整併全部已提供內容，按既有核定規劃與 UI 實作功能；缺少內容列待補，不自行補寫。"
+    },
+    {
+      "file": "03_AI指令/07_驗收與修正.md",
+      "before": "逐項驗收來源、內容、UI、分頁、裝置、真素材及主互動；",
+      "after": "逐字對照所有呈現文字與來源定位，無原文或與原文不同者回報；只修復轉錄、連結及程式錯誤，不自行修正文意或答案。逐項驗收 UI、分頁、裝置、真素材及主互動；"
+    },
+    {
+      "file": "03_AI指令/10_教材更新與維護.md",
+      "before": "已核定範圍內內容修正留 C；",
+      "after": "已核定範圍內只修復與原文不符的轉錄或呈現錯誤；原件本身有疑義回報，不自行改寫或訂正答案；"
+    },
+    {
+      "file": "04_Skills/teaching-material-intake/SKILL.md",
+      "before": "由你先寫五項整合摘要 JSON，並以 plan_summary.py 生成規劃摘要.md。",
+      "after": "逐項摘錄既有原文，附檔名與頁／表／欄位定位，整併為五項摘要 JSON，再以 plan_summary.py 輸出同內容規劃摘要.md；缺少目標、時間、任務、腳本或需求時寫待補，不自行推定或補寫。"
+    },
+    {
+      "file": "04_Skills/teaching-template-ui-designer/SKILL.md",
+      "before": "先替換一個真實代表性小節與核心操作；",
+      "after": "先逐字套入一個原件中的代表性小節與既有核心操作；標題、導覽、按鈕、圖說與操作提示均採用原件或既有公版文字，缺少則回報，不自行命名或補寫；"
+    },
+    {
+      "file": "04_Skills/teaching-site-build/SKILL.md",
+      "before": "依核定需求實作互動、媒體、保存或 AI，記初始／正常／錯誤／重設／完成與依據。",
+      "after": "依既有核定需求實作互動、媒體、保存或 AI，顯示文字逐字取自原件或既有公版。AI 只引用既有原文，不出新題、改寫解說或補充內容；素材、字幕、旁白及回饋缺漏回報，不自行製作。記初始／正常／錯誤／重設／完成與依據。"
+    },
+    {
+      "file": "04_Skills/teaching-site-review/SKILL.md",
+      "before": "依目標→來源→內容→活動→評量查核；",
+      "after": "逐字查核正文、標題、流程名詞、編號、題幹、答案、解析、圖說及介面文字，記原件檔名與頁／表／欄位定位；無原文者列待補，不以審核通過代替原文符合。依目標→來源→內容→活動→評量查核；"
+    },
+    {
+      "file": "04_Skills/grill-and-plan-zh-tw/SKILL.md",
+      "before": "- 每題附上明確建議與主要取捨，讓使用者能回應方案而非面對空白題目。",
+      "after": "- 教材問題先引用原件並指出缺漏或衝突，請內容提供者確認；不提供新目標、活動、題目、答案、文案或素材草案。技術實作選擇才附建議與取捨。"
+    },
+    {
+      "file": "04_Skills/grill-and-plan-zh-tw/SKILL.md",
+      "before": "- 區分已確認事項、查證事實、合理推論、暫定假設及尚未決定事項。",
+      "after": "- 已確認事項與查證事實須附來源。教材內容不以推論或假設補足，未知列待補。"
+    },
+    {
+      "file": "04_Skills/grill-and-plan-zh-tw/SKILL.md",
+      "before": "- 保持有用而非無止境；可逆、低風險且不影響下游的細節可記為暫定假設。",
+      "after": "- 只有可逆的技術細節可記為暫定假設；教材用語、流程、編號、題目與答案不得假定。"
+    },
+    {
+      "file": "04_Skills/grill-and-plan-zh-tw/SKILL.md",
+      "before": "用一句話重述目標與預期成果。缺少的背景若能自行查得，先查而不是詢問。",
+      "after": "引用使用者或原件中的目標與預期成果，不換詞重述。背景先查提供的資料；外部查證僅記為核對證據，不自行併入教材或網站。"
+    },
+    {
+      "file": "04_Skills/grill-and-plan-zh-tw/SKILL.md",
+      "before": "建議：<推薦答案>",
+      "after": "原文／依據：<來源定位與逐字摘錄>\n待確認：<缺漏或衝突；技術選擇才附建議>"
+    },
+    {
+      "file": "04_Skills/grill-and-plan-zh-tw/SKILL.md",
+      "before": "- 建議應根據已知證據、風險與使用者目標，不為了保持中立而模糊。",
+      "after": "- 技術建議須有依據；教材缺漏只回報，收到內容提供者的明確原文後才可採用。"
+    },
+    {
+      "file": "04_Skills/grill-and-plan-zh-tw/SKILL.md",
+      "before": "可逆的小細節不必全部問完；以清楚標示的暫定假設處理。",
+      "after": "可逆的技術小細節可標暫定；教材缺漏維持待補，不因結束訪談而補寫。"
+    },
+    {
+      "file": "04_Skills/grill-and-plan-zh-tw/SKILL.md",
+      "before": "- 保留決策理由與主要取捨，不只列出結論。",
+      "after": "- 教材決策及目標逐字摘錄原件或內容提供者原文並附定位；技術理由與取捨另記，不混作教材文字。"
+    },
+    {
+      "file": "04_Skills/grill-and-plan-zh-tw/SKILL.md",
+      "before": "- 對尚未確認的內容明確標示「暫定」或「未決」。",
+      "after": "- 教材來源不足標「待補」；不撰寫暫定教材。技術選擇可標「暫定」或「未決」。"
+    },
+    {
+      "file": "04_Skills/grill-and-plan-zh-tw/references/decision-brief-template.md",
+      "before": "依題目刪除不適用章節。不要為了填滿模板而虛構內容。",
+      "after": "依題目刪除不適用章節。教材目標、流程、評量與文字只作原文摘錄並附來源定位；缺漏列待補，不以推論或假設填滿模板。"
+    },
+    {
+      "file": "04_Skills/grill-and-plan-zh-tw/references/decision-brief-template.md",
+      "before": "- 仍屬推論的內容",
+      "after": "- 尚待查核的技術推論；教材缺漏另列待補，不撰寫推論內容"
+    },
+    {
+      "file": "04_Skills/grill-and-plan-zh-tw/references/decision-brief-template.md",
+      "before": "使用可觀察的結果撰寫；適合時採用 Given／When／Then。",
+      "after": "教學判準摘錄原件，不另撰寫；技術驗收可依實際需求記可觀察結果，適合時採用 Given／When／Then。"
+    },
+    {
+      "file": "04_Skills/grill-and-plan-zh-tw/references/decision-brief-template.md",
+      "before": "- **暫定**：可逆且目前不阻擋規劃的預設。",
+      "after": "- **暫定**：僅限可逆的技術預設；教材文字、教學流程與答案不得暫定。"
+    },
+    {
+      "file": "04_Skills/grill-and-plan-zh-tw/references/interview-lenses.md",
+      "before": "只載入與目前題目相關的段落。這些面向用來發現遺漏，不是逐項詢問的問卷。",
+      "after": "只載入與目前題目相關的段落。教材問題引用原件並回報缺漏，不用這些面向創作教學目標、流程、評量或文案；技術面向依既有需求釐清。"
+    },
+    {
+      "file": "04_Skills/teaching-site-build/references/工作約定.md",
+      "before": "A 規劃只做文件、來源、目標、課程結構、素材及主要互動需求，不寫網頁。",
+      "after": "A 規劃只整併原件中已有的來源、目標、課程結構、素材及互動需求，逐項附原文與定位；缺件列待補，不另訂目標、估計時間、設計活動或撰寫腳本，不寫網頁。"
+    },
+    {
+      "file": "04_Skills/teaching-site-build/references/工作約定.md",
+      "before": "未知、AI 草案與未測均明記。",
+      "after": "未知與未測均明記；未經內容提供者確認的既有 AI 草案列待確認，不採用、不續寫。"
+    },
+    {
+      "file": "04_Skills/teaching-site-build/references/工作約定.md",
+      "before": "產生 work/規劃成果/A階段整合摘要.json",
+      "after": "摘錄原文並附來源定位，整併為 work/規劃成果/A階段整合摘要.json"
+    },
+    {
+      "file": "04_Skills/teaching-site-review/references/工作約定.md",
+      "before": "A 規劃只做文件、來源、目標、課程結構、素材及主要互動需求，不寫網頁。",
+      "after": "A 規劃只整併原件中已有的來源、目標、課程結構、素材及互動需求，逐項附原文與定位；缺件列待補，不另訂目標、估計時間、設計活動或撰寫腳本，不寫網頁。"
+    },
+    {
+      "file": "04_Skills/teaching-site-review/references/工作約定.md",
+      "before": "未知、AI 草案與未測均明記。",
+      "after": "未知與未測均明記；未經內容提供者確認的既有 AI 草案列待確認，不採用、不續寫。"
+    },
+    {
+      "file": "04_Skills/teaching-site-review/references/工作約定.md",
+      "before": "產生 work/規劃成果/A階段整合摘要.json",
+      "after": "摘錄原文並附來源定位，整併為 work/規劃成果/A階段整合摘要.json"
+    },
+    {
+      "file": "04_Skills/teaching-material-intake/references/工作約定.md",
+      "before": "A 規劃只做文件、來源、目標、課程結構、素材及主要互動需求，不寫網頁。",
+      "after": "A 規劃只整併原件中已有的來源、目標、課程結構、素材及互動需求，逐項附原文與定位；缺件列待補，不另訂目標、估計時間、設計活動或撰寫腳本，不寫網頁。"
+    },
+    {
+      "file": "04_Skills/teaching-material-intake/references/工作約定.md",
+      "before": "未知、AI 草案與未測均明記。",
+      "after": "未知與未測均明記；未經內容提供者確認的既有 AI 草案列待確認，不採用、不續寫。"
+    },
+    {
+      "file": "04_Skills/teaching-material-intake/references/工作約定.md",
+      "before": "產生 work/規劃成果/A階段整合摘要.json",
+      "after": "摘錄原文並附來源定位，整併為 work/規劃成果/A階段整合摘要.json"
+    },
+    {
+      "file": "04_Skills/teaching-template-ui-designer/references/工作約定.md",
+      "before": "A 規劃只做文件、來源、目標、課程結構、素材及主要互動需求，不寫網頁。",
+      "after": "A 規劃只整併原件中已有的來源、目標、課程結構、素材及互動需求，逐項附原文與定位；缺件列待補，不另訂目標、估計時間、設計活動或撰寫腳本，不寫網頁。"
+    },
+    {
+      "file": "04_Skills/teaching-template-ui-designer/references/工作約定.md",
+      "before": "未知、AI 草案與未測均明記。",
+      "after": "未知與未測均明記；未經內容提供者確認的既有 AI 草案列待確認，不採用、不續寫。"
+    },
+    {
+      "file": "04_Skills/teaching-template-ui-designer/references/工作約定.md",
+      "before": "產生 work/規劃成果/A階段整合摘要.json",
+      "after": "摘錄原文並附來源定位，整併為 work/規劃成果/A階段整合摘要.json"
+    },
+    {
+      "file": "04_Skills/teaching-template-ui-designer/references/內容適配與驗收.md",
+      "before": "圖說與圖片維持可理解關係；",
+      "after": "圖說與圖片依原件配對，不自行改寫圖說或補替代文字；缺少者回報。"
+    },
+    {
+      "file": "04_Skills/teaching-template-ui-designer/references/內容適配與驗收.md",
+      "before": "確認順序與內容完整。",
+      "after": "確認原文、順序及內容完整，流程名詞、編號與所有介面文字逐字對應來源；不得濃縮、重組語句或另命標題。"
+    },
+    {
+      "file": "02_審核與清單/教學網站規劃與審核書.md",
+      "before": "新增／AI 補寫內容須可追溯，審核結果由審核者提供。",
+      "after": "所有呈現內容只可逐字摘錄及整併既有原文並附定位；不得新增或 AI 補寫。來源不足列待補，審核結果由審核者提供。"
+    },
+    {
+      "file": "02_審核與清單/教學網站規劃與審核書.md",
+      "before": "〔填寫可觀察行為〕",
+      "after": "〔摘錄原有目標並附定位；缺少列待補〕"
+    },
+    {
+      "file": "02_審核與清單/教學網站規劃與審核書.md",
+      "before": "原文件、製作者整理、AI 草案均須分清。",
+      "after": "原文摘錄與製作對照須分清；未經內容提供者確認的既有草案列待確認，不採用、不續寫。"
+    },
+    {
+      "file": "02_審核與清單/教學網站規劃與審核書.md",
+      "before": "缺件替代",
+      "after": "原件中的替代方案／待補"
+    },
+    {
+      "file": "02_審核與清單/教學網站規劃與審核書.md",
+      "before": "已有／待製作／待確認",
+      "after": "已有／待提供／待確認"
+    },
+    {
+      "file": "02_審核與清單/教學網站規劃與審核書.md",
+      "before": "## R07 新增內容與待決事項",
+      "after": "## R07 原文缺漏與待決事項"
+    },
+    {
+      "file": "02_審核與清單/教學網站規劃與審核書.md",
+      "before": "| 內容 ID | 新增／改寫的內容 | 原因 | 依據或無依據聲明 | 影響 | 審核決定 |",
+      "after": "| 內容 ID | 缺漏／衝突或文字差異 | 原件檔名與定位 | 影響位置 | 需提供者確認事項 | 處理狀態 |"
+    },
+    {
+      "file": "02_審核與清單/教學網站規劃與審核書.md",
+      "before": "| N01 | 〔填寫，標示 AI 或製作者草案〕 | 〔填寫〕 | 〔填寫〕 | 〔填寫〕 | 待審 |",
+      "after": "| N01 | 〔只列實際缺漏或差異，不填新文案〕 | 〔填寫；缺來源明記〕 | 〔填寫〕 | 〔填寫〕 | 待提供者確認 |"
+    },
+    {
+      "file": "01_講解與流程/04_Cowork設定與能力檢查.md",
+      "before": "圖像及影片工具屬可選，無工具時先使用核定現有素材或文字／靜態替代。",
+      "after": "只能使用已提供的圖像、影片、文字與替代素材；缺件回報內容提供者，不以生圖、改寫文字或新腳本替代。"
+    },
+    {
+      "file": "05_共用網站母版/資料規格.md",
+      "before": "分段與分頁、保留語意、來源定位",
+      "after": "依原文分段與分頁，不刪改語句，記來源定位"
+    },
+    {
+      "file": "05_共用網站母版/資料規格.md",
+      "before": "播放、字幕、比例、失效替代",
+      "after": "播放既有影片與字幕、維持比例；缺件及失效回報"
+    },
+    {
+      "file": "05_共用網站母版/資料規格.md",
+      "before": "公開與內部答案區分，錯誤／重試／回饋實作",
+      "after": "答案與回饋逐字取自原件；缺少列待補，不自行出題或寫解析"
+    },
+    {
+      "file": "10_新專案工作區/work/規劃成果/README.md",
+      "before": "再依 A階段整合摘要.json 範本寫五項摘要。",
+      "after": "再依 A階段整合摘要.json 範本逐字摘錄原文、附來源定位，整併為五項摘要；來源不足填待補，不自行補寫。"
+    },
+    {
+      "file": "04_Skills/安裝與使用.md",
+      "before": "先從入口執行",
+      "after": "本次五個安裝 ZIP 已同步修正內容限制；已安裝舊版者須更新，舊檔不會自動同步。\n\n先從入口執行"
+    },
+    {
+      "file": "tools/plan_summary.py",
+      "before": "請由 Cowork 補齊摘要基本資料：",
+      "after": "請提供真實專案基本資料，不得猜填："
+    },
+    {
+      "file": "tools/plan_summary.py",
+      "before": "        if field['id'] == 'pending_decisions' and not value:\n            value = '無'\n",
+      "after": ""
+    },
+    {
+      "file": "tools/plan_summary.py",
+      "before": "raise ValueError('請補齊：' + field['title'])",
+      "after": "raise ValueError('請摘錄原文並附定位；缺少寫待補，不自行補寫：' + field['title'])"
+    },
+    {
+      "file": "tools/forms.js",
+      "before": "if(f.id==='pending_decisions'&&!value)value='無';",
+      "after": ""
+    },
+    {
+      "file": "tools/forms.js",
+      "before": "請由 Cowork 補齊教材名稱、提交版本與整合製作者。",
+      "after": "請提供真實教材名稱、提交版本與整合製作者，不得猜填。"
+    },
+    {
+      "file": "tools/forms.js",
+      "before": "throw Error('請補齊「'+f.title+'」。')",
+      "after": "throw Error('請摘錄原文並附定位；缺少寫待補，不自行補寫：「'+f.title+'」。')"
+    },
+    {
+      "file": "tools/operator.js",
+      "before": "請根據整合後的教材，先產生「A 階段：教材整合與網站規劃摘要」，由團隊核對後送審。",
+      "after": "請逐字摘錄既有原文並附來源定位，整併為「A 階段：教材整合與網站規劃摘要」；不改寫、不新增，來源不足寫待補，由團隊核對後送審。"
+    },
+    {
+      "file": "tools/operator.js",
+      "before": "待補與需決定事項：沒有則寫無。",
+      "after": "待補與需決定事項：逐項檢查後確實沒有才寫無，未明寫待補；不補寫教材。"
+    }
+  ],
+  "schema_help_fields": [
+    "content_structure",
+    "teaching_flow",
+    "learning_tasks",
+    "media_scripts",
+    "web_interactions"
+  ],
+  "R07": "保留編號與儲存鍵，改為原文缺漏與待決事項",
+  "original_curriculum_modified": false,
+  "validation": {
+    "instruction_files_reviewed": 74,
+    "skill_packages_verified": 5,
+    "verbatim_example_excerpts": 9,
+    "ABC_copy_download_passed": true,
+    "R07_export_passed": true,
+    "summary_import_export_preserves_verbatim_text": true,
+    "blank_pending_rejected_without_changing_draft": true,
+    "source_files_unchanged": 87
+  }
+}
