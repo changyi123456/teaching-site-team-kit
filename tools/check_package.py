@@ -90,7 +90,7 @@ else:
  form_data=json.loads(embedded_forms[1])
  if form_data.get('review_zip_limits')!=BROWSER_LIMITS:errors.append('Browser/producer ZIP limits differ')
  if form_data.get('plan_summary')!=SCHEMA or form_data.get('plan_contract_sha256')!=hashlib.sha256((root/'tools/plan-summary-schema.json').read_bytes()).hexdigest():errors.append('Stale A summary schema or fingerprint')
- if any(x in portal for x in ['id="form-picker"','id="form-fields"','id="export-form"','id="import-forms"','id="copy-submission"']):errors.append('Obsolete editable form controls remain on workbench')
+ if any(x in portal for x in ['id="form-picker"','id="form-fields"','id="export-form"','id="import-forms"','id="copy-submission"','id="plan-reviewer"','id="plan-review-date"','id="plan-reviewed"','id="export-plan-confirmed"']):errors.append('Obsolete editable/confirmation controls remain on workbench')
  ids=re.findall(r'\bid="([^"]+)"',portal)
  if len(ids)!=len(set(ids)):errors.append('Duplicate element IDs on workbench')
 scaffold=json.loads((root/'10_新專案工作區/work/規劃成果/A階段整合摘要.json').read_text())
@@ -167,12 +167,17 @@ for d in (root/'04_Skills').iterdir():
    p=root/'04_Skills'/n
    if not p.exists() or p.read_bytes()!=z.read(n):errors.append('Skill ZIP content mismatch: '+n)
  skills.append(d.name)
-from package_submission import UI_REVIEW_NOTE
+from package_submission import UI_REVIEW_NOTE, PRODUCER_REVIEW_NOTE
 note_contract=json.loads((root/'tools/b-review-note-contract.json').read_text())
 if note_contract.get('optional_source')!='review/'+UI_REVIEW_NOTE or note_contract.get('review_path')!='審查文件/'+UI_REVIEW_NOTE:errors.append('B reviewer note path differs from packaging tool')
 for name in note_contract['rule_documents']:
  if UI_REVIEW_NOTE not in (root/name).read_text():errors.append('B reviewer-note rule missing: '+name)
 stats['b_reviewer_note_rule_documents']=len(note_contract['rule_documents'])
+note_contract=json.loads((root/'tools/producer-review-note-contract.json').read_text())
+if note_contract.get('optional_source')!='review/'+PRODUCER_REVIEW_NOTE or note_contract.get('review_path')!='審查文件/'+PRODUCER_REVIEW_NOTE:errors.append('Producer reviewer note path differs from packaging tool')
+for name in note_contract['rule_documents']:
+ if PRODUCER_REVIEW_NOTE not in (root/name).read_text():errors.append('Producer reviewer-note rule missing: '+name)
+stats['producer_reviewer_note_rule_documents']=len(note_contract['rule_documents'])
 from check_content_policy import audit
 policy=audit(root);stats['content_policy_instruction_files']=policy['instruction_files_checked'];errors.extend(policy['errors'])
 stats['skills']=skills;stats['errors']=errors

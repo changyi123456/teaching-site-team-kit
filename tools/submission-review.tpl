@@ -14,7 +14,7 @@ $('#title').textContent=M.project_name+'｜'+M.stage_label+' 審查';document.ti
 if(M.stage==='plan'){
  const deliverable=$('#deliverable'),documents=$('#documents');deliverable.before(documents);
  $('#documents h2').textContent='1. 先讀五項整合摘要';$('#deliverable h2').textContent='2. 版本與成果檔案';
- $('#documents .small').textContent='主摘要已由團隊核對。先確認教材、活動、任務、素材與網站互動是否串接，再視需要展開詳細附件；正式核定由你回覆。';
+ $('#documents .small').textContent='先確認教材、活動、任務、素材與網站互動是否串接，並查看製作者提出的待評估問題（如有）；正式核定由你回覆。';
  const technical=document.createElement('details'),label=document.createElement('summary');technical.id='delivery-details';label.textContent='版本與檔案校驗（需要時查看）';deliverable.before(technical);technical.append(label,deliverable);
  const first=$('.toc a[href="#deliverable"]'),second=$('.toc a[href="#documents"]');first.href='#documents';first.textContent='先讀整合摘要';second.href='#deliverable';second.textContent='版本與檔案';
  window.addEventListener('hashchange',()=>{if(location.hash==='#deliverable'){technical.open=true;technical.scrollIntoView();}});

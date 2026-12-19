@@ -46,7 +46,7 @@ async function review(file){
  if(JSON.stringify(data.manifest)!==JSON.stringify(manifest)||!Array.isArray(data.documents)||JSON.stringify(data.documents.map(d=>d.path))!==JSON.stringify(manifest.review_documents))throw Error('審查資料與送審版本不符');
  for(const d of data.documents)if(d.text!==text(get(d.path)))throw Error('審查文字與固定附件不一致：'+d.path);
  for(const n of manifest.attachments)get(n);
- if(manifest.stage==='plan'){const plan=await PlanContract.normalize(json('補充附件/A階段整合摘要.json'));if(plan.team_review.status!=='checked'||plan.version!==manifest.version||plan.team_review.content_sha256!==manifest.plan_summary?.content_sha256)throw Error('A 摘要與核對版本不符');}
+ if(manifest.stage==='plan'){const plan=await PlanContract.normalize(json('補充附件/A階段整合摘要.json'));if(plan.version!==manifest.version||await PlanContract.hash(plan)!==manifest.plan_summary?.content_sha256)throw Error('A 摘要與送審版本不符');}
  return {manifest,documents:data.documents,files,filename:file.name};
 }
 globalThis.ReviewZip={unzip,review,sha,text,safe};

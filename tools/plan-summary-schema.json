@@ -84,7 +84,7 @@
     "每題使用 questions 內示範的五個固定鍵；不得自訂替代欄位名稱，或補造回答及確認。",
     "clarification.project／version 與最外層 project／version 相同；version 為本次專案送審版本，不是封裝包版本。",
     "五項摘要與待補事項依原文整併；沒有資料留待補，不自行新增教材。",
-    "Cowork 交付給團隊核對的第一份 JSON 就須包含 clarification、summary 及 team_review；team_review.status=pending，其餘核對欄位留空。",
-    "網頁只顯示既有釐清紀錄，並於團隊實際核對後更新 team_review；不補寫釐清內容，也不自動改專案版本。"
+    "A JSON 須包含 clarification、summary 及保留欄位 team_review；新版 team_review.status=pending，其餘保留欄位留空，不另要求團隊確認或下載 JSON。",
+    "網頁僅上傳查看既有釐清紀錄與摘要，不改寫、不更新 team_review、不匯出 JSON。製作者可在打包 Prompt 選填需審核者評估的問題，原文收入審核資料 ZIP。"
   ]
 }

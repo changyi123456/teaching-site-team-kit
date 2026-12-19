@@ -18,7 +18,7 @@ python3 tools/fingerprint_project.py --project "/你的專案/新教材" --stage
 python3 tools/fingerprint_project.py --project "/你的專案/新教材" --stage site --version "site-001" --output "review/submissions/site-001"
 ```
 
-一次只執行本段那一行。plan 必須先有 grill me 逐題問答與使用者明確確認原文；舊摘要不會自動升成已確認。另需要 work/規劃成果 的來源盤點.md、缺口與決策.md、課程結構.json、素材清單.csv、規劃摘要.md 五個非空檔，另須團隊核對後的 A階段整合摘要.json，版本及 JSON／Markdown 內容一致。ui 需要 work/UI預覽 的 HTML，另收錄存在的 work/UI對照與差異.md、work/UI驗證。site 需要 site 的 HTML，另收錄存在的 work/成品驗證。工具只檢查檔案存在與完整性，不評判內容是否足以核定。
+一次只執行本段那一行。plan 必須先有 grill me 逐題問答與使用者明確確認原文；舊摘要不會自動升成已確認。另需要 work/規劃成果 的來源盤點.md、缺口與決策.md、課程結構.json、素材清單.csv、規劃摘要.md 五個非空檔，另須完整 A階段整合摘要.json，版本及 JSON／Markdown 內容一致。ui 需要 work/UI預覽 的 HTML，另收錄存在的 work/UI對照與差異.md、work/UI驗證。site 需要 site 的 HTML，另收錄存在的 work/成品驗證。工具只檢查檔案存在與完整性，不評判內容是否足以核定。
 
 每次使用新的 review/submissions 目錄，工具複製內容與當時審核書作固定快照並計算 SHA-256。
 
@@ -74,7 +74,7 @@ python3 tools/init_project.py --destination "/你的專案/光學練習" --name 
 python3 tools/build_release.py
 ```
 
-重建閱讀頁、工作台、Skill ZIP 與 SHA256SUMS，再檢查並產生 v1.7.7 工作包。為避免重複夾帶十月網站，下載包的歷史網站入口指向線上快照；儲存庫中的 77 個原站檔仍保留，最新 87 個來源檔完整入包。
+重建閱讀頁、工作台、Skill ZIP 與 SHA256SUMS，再檢查並產生 v1.7.8 工作包。為避免重複夾帶十月網站，下載包的歷史網站入口指向線上快照；儲存庫中的 77 個原站檔仍保留，最新 87 個來源檔完整入包。
 
 
 ## v1.7：A 先釐清確認，再整併五項摘要
@@ -82,16 +82,16 @@ python3 tools/build_release.py
 `plan-summary-schema.json` 是五項摘要的欄位與說明來源，表單、指令與打包依此對齊。
 
 1. Cowork 必須先用 grill me 每次一題、等待回答，最後取得使用者對釐清結果的明確確認；之後才依原文整併五項摘要，不補寫。
-2. A階段整合摘要.json 使用 schema_version=2，clarification 附真實逐題問答、來源、回答與確認原文及證據位置。team_review 維持 pending；執行下列工具產生閱讀版，交團隊核對。格式示例保持未確認，不能直接送審。
-3. 團隊核對後下載同名 JSON 交回，Cowork 再執行工具。規劃摘要.md 為唯一主要摘要，不重填 A 的通用送審表。
+2. A階段整合摘要.json 使用 schema_version=2，clarification 附真實逐題問答、來源、回答與確認原文及證據位置。team_review 為保留欄位維持 pending；產生閱讀版供團隊查看，格式示例未確認不能直接送審。
+3. 網站僅上傳查看，不再填確認或下載 JSON。製作者可在打包 Prompt 空白區選填待評估問題，隨審核 ZIP 呈現；規劃摘要.md 仍為唯一主摘要。
 
 ```sh
 python3 tools/plan_summary.py --project "/你的專案/新教材"
 ```
 
-團隊核對內容涵蓋教材名稱、版本、製作者、五項摘要與待決事項。指紋在工作台由瀏覽器產生，避免修改後沿用舊核對；這不能驗證人員身分或取代正式規劃核定。工具不會代填已核對。
+查看內容涵蓋教材名稱、版本、製作者、五項摘要與待決事項。打包工具固定內容指紋；查看不代表核定，也不寫入新的 team_review 紀錄。
 
-A 的 fingerprint_project.py／package_submission.py 先檢查 grill me 問答及使用者確認紀錄，再檢查團隊核對後 JSON、同版本與對應 Markdown，未完成就停止。審核包以五項摘要為第一份且預設展開，其他規劃明細與審核書收合於後。B／C 的送審摘要與驗收表由 Cowork 產生；網站已移除舊版表單備份及還原入口。
+A 的 fingerprint_project.py／package_submission.py 仍檢查 grill me 真實問答及使用者確認、同版本與 JSON／Markdown 一致；不要求網站團隊確認。審核包先展開五項摘要與本次製作者待評估問題（如有），其他附件收合。B／C 的摘要與驗收表由 Cowork 產生。
 
 ## A 產出格式對齊
 
@@ -102,16 +102,18 @@ python3 tools/sync_plan_contract.py --check
 python3 tools/plan_summary.py --project "/你的專案/新教材" --check-only
 ```
 
-第二個指令只驗證 A 成果，不改檔、不代填紀錄。第一份交回團隊核對的 JSON 就須含真實釐清紀錄與摘要；網頁不補寫 A 內容。本站不再提供全部表單備份／還原；摘要匯入欄不接受其他用途的 JSON。
+第二個指令只驗證 A 成果，不改檔、不代填紀錄。供團隊查看的第一份 JSON 就須含真實釐清紀錄與摘要；網頁不補寫 A 內容。本站不再提供全部表單備份／還原；摘要匯入欄不接受其他用途的 JSON。
 
 
 ## 角色與自動送審參數
 
-製作團隊使用 #submit-A／#submit-B 打包入口；審核者使用 #review-plan／#form-submission-B 匯入審核 ZIP，再配對成果 ZIP、下載回覆交回團隊。package_submission.py 的 --project-id／--version／--output 為可選內部參數；省略時由工具自動處理。A 沿用已核對 JSON 版本，B／C 依各段歷次交付自動遞增，不要求操作者手填。舊下載包用既有參數，由 Cowork 自動帶值，格式不變；tests/test 名稱帶 TEST_ONLY 的資料不作正式核定。
+製作團隊使用 #submit-A／#submit-B 打包入口；審核者使用 #review-plan／#form-submission-B 匯入審核 ZIP，再配對成果 ZIP、下載回覆交回團隊。package_submission.py 的 --project-id／--version／--output 為可選內部參數；省略時由工具自動處理。A 沿用本次摘要 JSON 版本，B／C 依各段歷次交付自動遞增，不要求操作者手填。舊下載包用既有參數，由 Cowork 自動帶值，格式不變；tests/test 名稱帶 TEST_ONLY 的資料不作正式核定。
 
 
-## v1.7.7 完整下載包同步
+## v1.7.8 完整下載包同步
 
 版本以 build_release.py 的 VERSION 為準，工作台與閱讀頁使用同一版本。建置會核對每個封裝檔的 SHA-256、解壓後重新檢查及執行 A／B 整合測試，並逐檔比對 03_AI指令、04_Skills 與 tools 是否和網站來源完全一致。下載檔名含版本，避免沿用舊檔快取；壓縮包不含歷史下載包，十月網站仍作線上參考。
 
 B 的 review/送審補充_可選擴充功能.md 若存在，package_submission.py 自動放入審核資料 ZIP 的審查文件與 review_documents，並以 primary 文件讓現有網站／離線閱讀頁預設展開。無檔案時不增加必填；原檔、固定文字、快照與完整性清單同樣校驗。
+
+製作者待評估問題（選填）：製作者直接在打包 Prompt 的空白區自行填寫。執行打包時將本次填寫原文存為 review/送審補充_製作者待評估問題.md，並加 --producer-questions-file review/送審補充_製作者待評估問題.md；審核資料 ZIP 的「審查文件」會收錄，審核者在既有「查看成果與證據」直接讀到全文。留白就不帶此參數，也不沿用舊問題檔。不由 AI 代寫、摘要或作結論，不把問題加入教材；C 如有填寫只隨整包交付，不新增網站審核。

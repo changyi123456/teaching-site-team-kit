@@ -43,9 +43,10 @@ class SubmissionWorkflowTests(unittest.TestCase):
  def run_tool(self,root,name,*args):
   r=subprocess.run([sys.executable,str(root/'tools'/name),*map(str,args)],text=True,capture_output=True)
   self.assertEqual(r.returncode,0,r.stderr);return json.loads(r.stdout)
- def package(self,stage,root=ROOT,legacy=False):
+ def package(self,stage,root=ROOT,legacy=False,extra=()):
   args=['--project',self.project,'--stage',stage,'--submitter','TEST_ONLY']
   if legacy:args+=['--project-id','TEST_ONLY-legacy','--version',self.plan['version'] if stage=='plan' else 'ui-001','--output',Path(self.temp.name)/('legacy-'+stage)]
+  args+=list(extra)
   result=self.run_tool(root,'package_submission.py',*args)
   out=Path(result['output']);return out/result['review_zip'],out/result['artifact_zip'],result
  def browser_contract(self,review,artifact,valid=True):
@@ -83,9 +84,42 @@ class SubmissionWorkflowTests(unittest.TestCase):
      p=dest/Path(*parts[1:]);p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(z.read(n))
   for stage in ('plan','ui'):
    with self.subTest(stage=stage):
-    if stage=='plan':self.run_tool(dest,'plan_summary.py','--project',self.project,'--check-only')
+    if stage=='plan':self.run_tool(dest,'plan_summary.py','--project',self.project)
     review,artifact,result=self.package(stage,root=dest,legacy=True)
     self.assertEqual(self.browser_contract(review,artifact)['stage'],stage)
+ def test_A_pending_summary_and_producer_questions_are_readable_verbatim(self):
+  name='送審補充_製作者待評估問題.md';target='審查文件/'+name
+  text='TEST_ONLY：Q1 的原文是否與活動頁一致？\n請審核者評估；這是問題，尚無核定結論。\n'
+  (self.project/'review'/name).write_text(text)
+  p=self.project/'work/規劃成果/A階段整合摘要.json'
+  data=fixture();p.write_text(json.dumps(data,ensure_ascii=False));before=p.read_bytes()
+  (p.parent/'規劃摘要.md').write_text(markdown(data))
+  for stage in ('plan','ui'):
+   with self.subTest(stage=stage):
+    review,artifact,_=self.package(stage,extra=['--producer-questions-file','review/'+name])
+    with zipfile.ZipFile(review) as z:
+     self.assertEqual(z.read(target).decode(),text)
+     manifest=json.loads(z.read('送審資訊.json'));self.assertIn(target,manifest['review_documents'])
+     integrity=json.loads(z.read('完整性清單.json'))
+     self.assertIn(target,[r['path'] for r in integrity['files']])
+     embedded=json.loads(re.search(r'<script id="submission-data" type="application/json">([\s\S]*?)</script>',z.read('開始審查.html').decode())[1])
+     note=next(d for d in embedded['documents'] if d['path']==target)
+     self.assertEqual(note['text'],text);self.assertTrue(note['primary'])
+     self.assertEqual(manifest['review_status'],'pending')
+     if stage=='plan':self.assertEqual(manifest['plan_summary']['team_review']['status'],'pending')
+    self.assertEqual(self.browser_contract(review,artifact)['stage'],stage)
+    with zipfile.ZipFile(artifact) as z:self.assertNotIn(name,z.namelist())
+  self.assertEqual(p.read_bytes(),before)
+ def test_blank_prompt_does_not_reuse_old_producer_questions(self):
+  name='送審補充_製作者待評估問題.md';target='審查文件/'+name
+  (self.project/'review'/name).write_text('TEST_ONLY：上一版問題，不應自動沿用。')
+  review,artifact,_=self.package('plan')
+  with zipfile.ZipFile(review) as z:self.assertNotIn(target,z.namelist())
+  self.assertEqual(self.browser_contract(review,artifact)['stage'],'plan')
+ def test_empty_explicit_producer_questions_are_rejected(self):
+  name='送審補充_製作者待評估問題.md';(self.project/'review'/name).write_text('  \n')
+  r=subprocess.run([sys.executable,str(ROOT/'tools/package_submission.py'),'--project',str(self.project),'--stage','plan','--submitter','TEST_ONLY','--producer-questions-file','review/'+name],capture_output=True,text=True)
+  self.assertNotEqual(r.returncode,0);self.assertIn('questions are empty',r.stderr)
  def test_B_extension_note_is_readable_in_review_zip_without_changing_A(self):
   text='TEST_ONLY 公版之外的可選擴充：知識卡。尚未實作，不是必備功能。\n'
   name='送審補充_可選擴充功能.md';target='審查文件/'+name

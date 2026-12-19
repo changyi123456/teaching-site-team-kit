@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "optional_source": "review/送審補充_製作者待評估問題.md",
+  "review_path": "審查文件/送審補充_製作者待評估問題.md",
+  "display_title": "製作者提出：需審核者評估的問題",
+  "activation_argument": "--producer-questions-file",
+  "rule_documents": [
+    "03_AI指令/A_一鍵規劃.txt",
+    "03_AI指令/A_一鍵規劃.md",
+    "03_AI指令/13_打包送審與接收回覆.txt",
+    "03_AI指令/13_打包送審與接收回覆.md",
+    "04_Skills/teaching-material-intake/SKILL.md",
+    "04_Skills/teaching-site-build/SKILL.md",
+    "04_Skills/teaching-site-review/SKILL.md",
+    "04_Skills/teaching-template-ui-designer/SKILL.md",
+    "04_Skills/teaching-site-build/references/工作約定.md",
+    "04_Skills/teaching-site-review/references/工作約定.md",
+    "04_Skills/teaching-material-intake/references/工作約定.md",
+    "04_Skills/teaching-template-ui-designer/references/工作約定.md",
+    "README.md",
+    "團隊操作者手冊.md",
+    "一鍵啟動指令.md",
+    "13_送審與分離交付/README.md",
+    "tools/README.md",
+    "10_新專案工作區/review/README.md",
+    "10_新專案工作區/專案規則.md",
+    "02_審核與清單/製作者送審摘要.md",
+    "02_審核與清單/製作者checklist.md"
+  ]
+}

@@ -30,7 +30,7 @@ A 階段必須先實際使用 grill-and-plan-zh-tw（grill me）逐題釐清，�
 1. 實際讀取並依 grill-and-plan-zh-tw/SKILL.md 與 references 工作，不把讀過文件或列出名稱當成已執行。
 2. 每次只提出一個實質問題，先附原文與來源定位，再指出缺漏、衝突或技術選擇，等待使用者回答後才問下一題。教材缺漏只請內容提供者補原文，不提出新目標、活動、題目、答案、文案或素材草案。
 3. 問答另用 CL01、CL02 編號，教材 Q1–Q7 等原編號保留。記錄每題問題、來源、回答原文與回答證據位置；未回答不得自填。若盤點沒有缺口，仍以一題核對既有來源、範圍與限制，不捏造問題，也不直接跳過。
-4. 逐題完成後，呈現釐清結果與仍待提供者補件的項目，請使用者明確確認「釐清結果已確認，可以整併五項摘要」。只確認將缺件保留待補，不授權 AI 補寫；不能把貼 A 指令、沉默、時間經過、團隊核對勾選或過去另一版本的通過當成這次確認。
+4. 逐題完成後，呈現釐清結果與仍待提供者補件的項目，請使用者明確確認「釐清結果已確認，可以整併五項摘要」。只確認將缺件保留待補，不授權 AI 補寫；不能把貼 A 指令、沉默、時間經過、查看摘要或過去另一版本的通過當成這次確認。
 5. 尚未取得明確確認就停止，next_action 記「等待 grill me 逐題回答／釐清結果確認」，維持 planning 與 reviews.plan.pending。可保存來源盤點與釐清問答，但不能先產出五項摘要、送審指紋或送審包。
 釐清紀錄須附每題問題、來源定位、使用者回答原文與證據位置，以及確認人、日期、確認原文與證據位置；與本次專案及版本相符後，寫入摘要 JSON 的 clarification。來源或範圍改變須重新釐清受影響事項並確認；既有有效紀錄可接續，不重問相同問題。
 
@@ -42,14 +42,15 @@ A 階段必須先實際使用 grill-and-plan-zh-tw（grill me）逐題釐清，�
 4. media_scripts：多模態素材與腳本。用在何處、用途、代表檔名或素材 ID、畫面／操作順序；只採用已提供的素材與腳本；缺少者列待提供，不自行生圖、配音、寫字幕或補腳本。
 5. web_interactions：網站架構與互動功能。入口、頁面串接及「學生操作→系統回應」；僅整併原件及既有公版的操作需求與文字，不新增教學互動、回饋或介面用語；需求不足列待補。這是原有需求對照，不宣稱功能已實作或測試。
 pending_decisions 只列缺件、衝突與需審核者決定事項；沒有則寫「無」。保留未知及草案性質，不能補造為已確認。
-team_review.status 保持 pending，其餘核對欄位留空；不得代填團隊已核對。執行 python3 tools/plan_summary.py --project 專案位置，由同一份 JSON 產生規劃摘要.md。09_示範走讀/A階段整合摘要_示例.json 僅示範「來源定位＋原文摘錄」格式，不提供改寫或另訂教學內容的授權。
+team_review 是保留欄位，status 保持 pending，其餘留空；不由 AI 或網頁新增核對紀錄。執行 python3 tools/plan_summary.py --project 專案位置，由同一份 JSON 產生規劃摘要.md。09_示範走讀/A階段整合摘要_示例.json 僅示範「來源定位＋原文摘錄」格式，不提供改寫或另訂教學內容的授權。
 
-四、交團隊核對，再送審
-先交付摘要 JSON 與閱讀用規劃摘要.md，說明團隊在「製作團隊：送審 → A 摘要核對」匯入 JSON、逐項核對、必要時修正，填核對人與日期並勾選確認，下載 A階段整合摘要.json 交回 Cowork。此時 next_action 記「等待團隊核對五項摘要」，保留 planning 與 reviews.plan.pending；尚未收到真實核對 JSON，就停在這裡，不先固定送審指紋或打包，不把團隊核對當正式規劃核定。
-收到團隊交回、可核對的 JSON 後，存回 work/規劃成果/A階段整合摘要.json，再執行 plan_summary.py，核對版本、內容指紋及其生成的規劃摘要.md。JSON 與摘要內容修改後須重新由團隊核對，不能沿用舊核對紀錄。若本次已附有效核對後 JSON，直接接續，不重問同一核對。
-更新製作者 checklist、同一審核書與缺口資料。A 的主要送審摘要就是規劃摘要.md，不另要求團隊重填 review/製作者送審摘要.md。以同一版本執行 tools/fingerprint_project.py --project 專案位置 --stage plan --version 摘要內部版本 --output review/submissions/A_摘要內部版本 固定本次規劃，再依 13_送審與分離交付/README.md 和 03_AI指令/13_打包送審與接收回覆.txt 用 package_submission.py 產生成果 ZIP＋審核 ZIP，並用 verify_submission.py 校驗。打包版本由工具讀取已核對 JSON，不另手填 --version；正式審核入口為本網站 #review-plan。
-審核包首先展開五項整合摘要，詳細來源、R01–R10 與 checklist 作附件。工具會先攔截缺少 grill me 逐題問答或使用者確認的摘要，再攔截未經團隊核對、核對後內容被改動或 JSON／Markdown 不一致的 A 成果；不要繞過檢查。
-狀態設 waiting_plan_review，正式審核維持 pending；回報「A 段整合摘要已由團隊核對，請審核規劃版本〔版本〕」，提供「A 規劃成果 ZIP＋A 審核資料 ZIP」與待決事項後停止；摘要 JSON 是前一步交回 Cowork 打包的資料，不是唯一送審檔。附給審核者使用的 A 審核網址，製作者只轉傳並等待，不自行進去填核定。規劃核定且負責人另啟動 B 才做 UI；不自動跨段或發布。
+四、交付摘要供查看，再以打包 Prompt 送審
+交付摘要 JSON 與閱讀用規劃摘要.md。團隊可在「製作團隊：送審 → A 摘要查看」上傳 JSON，閱讀釐清紀錄、五項摘要與待補事項；網頁僅供查看，不改內容、不填核對人、不下載核對 JSON。此時 next_action 記「查看摘要後執行 A 打包 Prompt」，保留 planning 與 reviews.plan.pending，停下等待團隊執行打包指令，不等待核對後 JSON。
+製作者可直接在打包 Prompt 的「需審核者評估的問題」空白區填寫，執行時將填寫原文收入 review/送審補充_製作者待評估問題.md，並隨本次審核資料 ZIP 顯示給審核者；留白就不收錄，不代寫問題或判定。這是審核補充，不新增或改寫教材內容。
+打包時先校驗 grill me 真實確認、摘要格式、內部版本及 JSON／Markdown 一致；team_review 為保留欄位，維持 pending 即可，不要求網站簽核。摘要或來源變更須重新釐清受影響事項並取得相應確認，由 Cowork 遞增內部版本，不改已提交的舊包。
+更新製作者 checklist、同一審核書與缺口資料。A 的主要送審摘要就是規劃摘要.md，不另要求團隊重填 review/製作者送審摘要.md。以同一版本執行 tools/fingerprint_project.py --project 專案位置 --stage plan --version 摘要內部版本 --output review/submissions/A_摘要內部版本 固定本次規劃，再依 13_送審與分離交付/README.md 和 03_AI指令/13_打包送審與接收回覆.txt 用 package_submission.py 產生成果 ZIP＋審核 ZIP，並用 verify_submission.py 校驗。打包版本由工具讀取 A JSON，不另手填 --version；正式審核入口為本網站 #review-plan。
+審核包首先展開五項整合摘要及製作者填寫的待評估問題（如有），詳細來源、R01–R10 與 checklist 作附件。工具仍攔截缺少 grill me 問答或使用者確認、版本不符及 JSON／Markdown 不一致；能打包不代表內容核定。
+打包完成設 waiting_plan_review，正式審核維持 pending。交「A 規劃成果 ZIP＋A 審核資料 ZIP」及審核網址給審核者，製作者不填通過或退修。規劃核定且負責人另啟動 B 才做 UI；不自動跨段或發布。
 
 【A 產出格式｜依既有 A 要求，完整欄位對照】
 本格式只完整列出既有 A 產出要求，不新增 A 階段工作；schema_version 固定為 2。
@@ -58,8 +59,8 @@ team_review.status 保持 pending，其餘核對欄位留空；不得代填團�
 每題使用 questions 內示範的五個固定鍵；不得自訂替代欄位名稱，或補造回答及確認。
 clarification.project／version 與最外層 project／version 相同；version 為本次專案送審版本，不是封裝包版本。
 五項摘要與待補事項依原文整併；沒有資料留待補，不自行新增教材。
-Cowork 交付給團隊核對的第一份 JSON 就須包含 clarification、summary 及 team_review；team_review.status=pending，其餘核對欄位留空。
-網頁只顯示既有釐清紀錄，並於團隊實際核對後更新 team_review；不補寫釐清內容，也不自動改專案版本。
+A JSON 須包含 clarification、summary 及保留欄位 team_review；新版 team_review.status=pending，其餘保留欄位留空，不另要求團隊確認或下載 JSON。
+網頁僅上傳查看既有釐清紀錄與摘要，不改寫、不更新 team_review、不匯出 JSON。製作者可在打包 Prompt 選填需審核者評估的問題，原文收入審核資料 ZIP。
 
 {
   "schema_version": 2,

@@ -121,24 +121,24 @@ for(const file of process.argv.slice(2))vm.runInContext(fs.readFileSync(file,'ut
             result=self.run_tool('package_submission.py','--project',str(project),'--project-id','test-only','--stage','plan','--version',data['version'],'--submitter','TEST_ONLY','--output',str(delivery),ok=False)
             self.assertIn('grill me',result.stderr);self.assertFalse(delivery.exists())
 
-            # With a complete synthetic confirmation, ordinary team review still applies.
+            # A complete clarification permits packaging; viewing adds no fake team signoff.
             data=fixture();(base/SCHEMA['filename']).write_text(json.dumps(data,ensure_ascii=False))
             self.run_tool('plan_summary.py','--project',str(project))
             self.assertEqual((base/'規劃摘要.md').read_text(),markdown(data))
-            self.run_tool('package_submission.py','--project',str(project),'--project-id','test-only','--stage','plan','--version',data['version'],'--submitter','TEST_ONLY','--output',str(delivery),ok=False)
-            self.assertFalse(delivery.exists())
-            data['team_review']={'status':'checked','reviewer':'TEST_ONLY','reviewed_at':'2026-12-18','content_sha256':content_hash(data)}
-            (base/SCHEMA['filename']).write_text(json.dumps(data,ensure_ascii=False))
-            self.run_tool('plan_summary.py','--project',str(project))
+            before=(base/SCHEMA['filename']).read_bytes()
             self.run_tool('fingerprint_project.py','--project',str(project),'--stage','plan','--version',data['version'],'--output',str(project/'review/submissions/positive'))
             self.run_tool('package_submission.py','--project',str(project),'--project-id','test-only','--stage','plan','--version',data['version'],'--submitter','TEST_ONLY','--output',str(project/'review/transfers/positive'))
             files=list((project/'review/transfers/positive').glob('*.zip'))
             review=next(p for p in files if '審核資料' in p.name);artifact=next(p for p in files if p!=review)
             self.assertTrue(verify(review,artifact)['valid'])
+            self.assertEqual((base/SCHEMA['filename']).read_bytes(),before)
             with zipfile.ZipFile(review) as z:
                 html=z.read('開始審查.html').decode()
                 self.assertIn('clarification_text',html);self.assertIn('TEST_ONLY',html)
                 self.assertIn('grill me 逐題釐清與使用者確認',z.read('審查文件/A階段教材整合摘要.md').decode())
+                manifest=json.loads(z.read('送審資訊.json'))
+                self.assertEqual(manifest['plan_summary']['team_review']['status'],'pending')
+                self.assertEqual(manifest['plan_summary']['content_sha256'],content_hash(data))
 
     def run_tool(self,script,*args,ok=True):
         result=subprocess.run([sys.executable,str(ROOT/'tools'/script),*args],capture_output=True,text=True)

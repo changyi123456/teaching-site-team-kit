@@ -137,4 +137,4 @@ A 階段必須先實際使用 grill-and-plan-zh-tw（grill me）逐題釐清，�
 
 ## 封裝包欄位銜接
 
-A 產出要求維持不變：實際交付是 A階段整合摘要.json；釐清紀錄 clarification 與五項 summary 在 Cowork 端先完成，team_review 保持 pending。完整欄位、空白範本與匯入檢查依 tools/plan-summary-schema.json 的 output_template；不得另造欄位格式。問題欄位固定為 id、question、source_refs、answer_quote、answer_evidence，確認資料照真實原文填入。tools/plan-summary-template.json 是由同一規格產生的空表，不是可直接匯入的完成成果。
+A 摘要格式仍為 schema_version=2：實際交付是 A階段整合摘要.json；釐清紀錄 clarification 與五項 summary 在 Cowork 端先完成，team_review 為保留欄位，保持 pending；網站只供上傳查看，不填確認或匯出 JSON。完整欄位、空白範本與匯入檢查依 tools/plan-summary-schema.json 的 output_template；不得另造欄位格式。問題欄位固定為 id、question、source_refs、answer_quote、answer_evidence，確認資料照真實原文填入。tools/plan-summary-template.json 是由同一規格產生的空表，不是可直接匯入的完成成果。

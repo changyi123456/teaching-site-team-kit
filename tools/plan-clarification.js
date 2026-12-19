@@ -21,7 +21,7 @@ function validate(raw,project,version){
 function lines(r){
  const out=['## grill me 逐題釐清與使用者確認','','確認人／日期：'+r.confirmed_by+'／'+r.confirmed_at,'確認原文：'+r.confirmation_quote,'確認證據：'+r.confirmation_evidence,''];
  for(const q of r.questions)out.push('### '+q.id,'','問題：'+q.question,'來源：'+q.source_refs,'回答原文：'+q.answer_quote,'回答證據：'+q.answer_evidence,'');
- out.push('此紀錄是摘要整併的前置確認，不代替團隊核對或正式規劃審核。','');return out;
+ out.push('此紀錄是摘要整併的前置確認，不代替正式規劃審核。','');return out;
 }
 globalThis.PlanClarification={validate,lines};
 })();

@@ -6,15 +6,16 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit, unquote
 from verify_submission import verify
-from plan_summary import clarification_lines, validate_snapshot, FIELDS
+from plan_summary import clarification_lines, validate_snapshot, content_hash, FIELDS
 
 TOOLS = Path(__file__).resolve().parent
 STAGES = {'plan': ('A', '規劃成果', 'work/規劃成果'), 'ui': ('B', 'UI預覽', 'work/UI預覽'), 'site': ('C', '完整網站', 'site')}
 COMMON = ['教學網站規劃與審核書.md', '製作者checklist.md', '製作者送審摘要.md']
 UI_REVIEW_NOTE = '送審補充_可選擴充功能.md'
+PRODUCER_REVIEW_NOTE = '送審補充_製作者待評估問題.md'
 IGNORED = {'.DS_Store', '__MACOSX', '__pycache__', '.git'}
 INTERNAL = {'input', 'private', 'review', 'work', 'node_modules', '.codex', '.claude'}
-PRIVATE_NAMES = set(COMMON + [UI_REVIEW_NOTE, '一致性與功能驗收表.md', '團隊表單備份.json', '專案狀態.json', '審核回覆.json', 'A階段整合摘要.json', '規劃摘要.md'])
+PRIVATE_NAMES = set(COMMON + [UI_REVIEW_NOTE, PRODUCER_REVIEW_NOTE, '一致性與功能驗收表.md', '團隊表單備份.json', '專案狀態.json', '審核回覆.json', 'A階段整合摘要.json', '規劃摘要.md'])
 BROWSER_LIMITS = {'zip_bytes':160*1024*1024, 'file_count':5000, 'entry_bytes':64*1024*1024, 'total_bytes':256*1024*1024}
 REVIEW_BASE = 'https://changyi123456.github.io/teaching-site-team-kit/開始使用.html'
 
@@ -55,7 +56,7 @@ def read_tree(base, public=False):
 
 
 def automatic_identity(project, stage, project_id=None, version=None):
-    """Keep technical identifiers internal; A's checked JSON is never rewritten here."""
+    """Keep technical identifiers internal; A's source JSON is never rewritten here."""
     saved = path_in(project, 'work/送審識別.json')
     metadata = json.loads(saved.read_text()) if saved.is_file() else {}
     plan_path = path_in(project, 'work/規劃成果/A階段整合摘要.json')
@@ -133,6 +134,7 @@ def main():
     ap.add_argument('--project', required=True); ap.add_argument('--project-id', help='Optional legacy override; normally automatic')
     ap.add_argument('--stage', required=True, choices=STAGES); ap.add_argument('--version', help='Optional legacy override; normally automatic')
     ap.add_argument('--submitter', required=True); ap.add_argument('--output', help='Optional new folder; normally project/review/transfers/<stage-version>')
+    ap.add_argument('--producer-questions-file', help='Optional UTF-8 file relative to project, inside review; include current producer questions verbatim')
     args = ap.parse_args()
     try:
         project = Path(args.project).expanduser().resolve()
@@ -167,7 +169,7 @@ def main():
                               'clarification_text':'\n'.join(clarification_lines(plan_summary['clarification'])),
                               'summary_sections': [{'title': f['title'], 'text': plan_summary['summary'][f['id']]} for f in FIELDS],
                               'summary_meta': '教材：' + plan_summary['project'] + '　版本：' + plan_summary['version'] +
-                                  '　團隊核對：' + plan_summary['team_review']['reviewer'] + '／' + plan_summary['team_review']['reviewed_at']})
+                                  '　整合製作者：' + plan_summary['owner']})
             target = '補充附件/A階段整合摘要.json'
             review_content[target] = content['A階段整合摘要.json']; attachments.append(target)
         names = COMMON[:2] if args.stage == 'plan' else COMMON + ['一致性與功能驗收表.md']
@@ -186,6 +188,20 @@ def main():
                     review_content[target] = raw
                     documents.append({'title': '公版之外的可選擴充（送審備註）', 'path': target,
                                       'text': raw.decode('utf-8'), 'primary': True})
+        if args.producer_questions_file:
+            relative = Path(args.producer_questions_file)
+            if relative.is_absolute() or len(relative.parts) < 2 or relative.parts[0] != 'review':
+                raise ValueError('Producer questions must be a relative file inside project/review')
+            note = path_in(project, args.producer_questions_file)
+            if not note.resolve().is_relative_to((project / 'review').resolve()):
+                raise ValueError('Producer questions must stay inside project/review')
+            if not note.is_file(): raise ValueError('Producer review questions file missing')
+            raw = note.read_bytes()
+            if not raw.strip(): raise ValueError('Producer review questions are empty: ' + PRODUCER_REVIEW_NOTE)
+            target = '審查文件/' + PRODUCER_REVIEW_NOTE
+            review_content[target] = raw
+            documents.append({'title': '製作者提出：需審核者評估的問題', 'path': target,
+                              'text': raw.decode('utf-8'), 'primary': True})
         # Planning text is readable in the review entry; the separate artifact ZIP remains authoritative.
         if args.stage=='plan':
             for name, raw in content.items():
@@ -223,8 +239,8 @@ def main():
                                   'No approval or publication. JSON forms backup is included only if exported into review.']}
             if args.stage == 'plan':
                 manifest['plan_summary'] = {'path': '審查文件/A階段教材整合摘要.md',
-                    'content_sha256': plan_summary['team_review']['content_sha256'],
-                    'team_review': plan_summary['team_review'], 'note': 'Team content check, not formal plan approval.'}
+                    'content_sha256': content_hash(plan_summary),
+                    'team_review': plan_summary['team_review'], 'note': 'Summary integrity only; viewing is not formal plan approval.'}
             review_content['送審資訊.json'] = json_text(manifest).encode()
             review_content['公開檔案清單.md'] = ('# 本次成果檔案清單\n\n'+ '\n'.join('- '+r['path'] for r in records)+'\n').encode()
             blank = {'schema_version':1, 'submission_id':sid, 'stage':args.stage, 'version':args.version,

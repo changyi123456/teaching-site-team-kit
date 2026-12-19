@@ -11,7 +11,7 @@
 </head>
 <body>
 <a class="skip" href="#main">跳至操作內容</a>
-<header class="topbar"><a class="brand" href="#workflow">教材網站・團隊工作台</a><span>工作包 v__KIT_VERSION__ · 網頁 2026.12.18</span><a class="library-link" href="文件總覽.html">完整文件</a></header>
+<header class="topbar"><a class="brand" href="#workflow">教材網站・團隊工作台</a><span>工作包 v__KIT_VERSION__ · 網頁 2026.12.19</span><a class="library-link" href="文件總覽.html">完整文件</a></header>
 <div class="workbench">
   <aside class="rail" aria-label="工作台導覽">
     <div class="rail-title">這次要做什麼？</div>
@@ -40,10 +40,10 @@
       </div>
       <div id="stage-panel" role="tabpanel" aria-labelledby="tab-A" tabindex="0">
         <div class="stage-top"><div><p id="stage-boundary" class="boundary"></p><h3 id="stage-title"></h3><p id="stage-description"></p></div><div class="stage-action"><button class="primary" id="copy-prompt" type="button">複製 A 段完整指令</button><button class="text-button" id="download-prompt" type="button">下載 TXT</button></div></div>
-        <div id="a-required-flow" class="required-flow"><strong>A 必須依序完成</strong><ol><li>盤點原件</li><li>grill me 逐題釐清</li><li>使用者明確確認</li><li>整併五項摘要</li><li>團隊核對與送審</li></ol><p>每次一題，等回答再繼續。未確認不能先整併摘要；教材內容仍只採用既有原文。</p></div><div class="review-stop"><b id="stage-stop-title"></b><p id="stage-stop-body"></p></div>
+        <div id="a-required-flow" class="required-flow"><strong>A 必須依序完成</strong><ol><li>盤點原件</li><li>grill me 逐題釐清</li><li>使用者明確確認</li><li>整併五項摘要</li><li>查看摘要與送審</li></ol><p>每次一題，等回答再繼續。未確認不能先整併摘要；教材內容仍只採用既有原文。</p></div><div class="review-stop"><b id="stage-stop-title"></b><p id="stage-stop-body"></p></div>
         <details id="prompt-details"><summary>查看完整指令</summary><label class="sr-only" for="prompt-preview">本段完整指令</label><textarea id="prompt-preview" readonly spellcheck="false" rows="16"></textarea><a id="original-prompt-link" href="03_AI指令/A_一鍵規劃.html">閱讀指令說明</a></details>
         <details class="stage-more"><summary>本段要交的檔案與參考文件</summary><div class="work-columns"><section><h4>完成後交付</h4><ul id="stage-deliverables" class="deliverable-list"></ul></section><section><h4>需要時查閱</h4><ul id="stage-reading" class="link-list"></ul></section></div></details>
-        <p class="stage-next"><a href="#form-submission-A" data-submission-link>製作團隊：A 摘要核對</a><a href="#submit-A" data-package-link>製作團隊：A 打包送審 →</a></p>
+        <p class="stage-next"><a href="#form-submission-A" data-submission-link>製作團隊：A 摘要查看</a><a href="#submit-A" data-package-link>製作團隊：A 打包送審 →</a></p>
       </div>
       <p id="action-status" class="action-status" role="status" aria-live="polite"></p>
       <noscript><p>請直接開啟 <a href="03_AI指令/A_一鍵規劃.html">A 規劃</a>、<a href="03_AI指令/B_一鍵UI製作.html">B UI</a>、<a href="03_AI指令/C_一鍵完整網站.html">C 完整網站</a>，手動複製指令。</p></noscript>
@@ -65,17 +65,17 @@
       <div class="quick-actions"><a class="download-kit" href="07_範例網頁封包/最新範例.html">開啟最新範例</a><a href="05_共用網站母版/site/preview.html">操作 UI 公版 ↗</a></div>
       <div class="example-files"><h2>範例實際檔名</h2>__EXAMPLE_LINKS__</div>
       <details><summary>流水線對照與原件缺件</summary><p><a href="06_原始公版與範本/最新範例說明.html">核對結果</a> · <a href="06_原始公版與範本/流水線文件對照.csv">文件對照 CSV</a> · <a href="06_原始公版與範本/來源素材對照.csv">素材對照 CSV</a></p><p class="small">原件提及的逐項圖像腳本尚未收錄；可操作素材與缺件分開列示。AI Ready Data 是欄位草案。</p></details>
-      <details><summary>共用範本與 Skills</summary><p><a href="05_共用網站母版/site/index.html#downloads">共用素材表與交付範本</a> · <a href="12_教師素材交付包/README.html">教師補件說明</a> · <a href="04_Skills/安裝與使用.html">Skills 使用方式</a></p><ul class="skill-list"><li><span>釐清決策</span><a href="04_Skills/安裝用ZIP/grill-and-plan-zh-tw.zip?v=20261218-roles" download>ZIP</a></li><li><span>教材整合</span><a href="04_Skills/安裝用ZIP/teaching-material-intake.zip?v=20261218-roles" download>ZIP</a></li><li><span>UI 設計</span><a href="04_Skills/安裝用ZIP/teaching-template-ui-designer.zip?v=20261218-roles" download>ZIP</a></li><li><span>網站製作</span><a href="04_Skills/安裝用ZIP/teaching-site-build.zip?v=20261218-roles" download>ZIP</a></li><li><span>實測驗收</span><a href="04_Skills/安裝用ZIP/teaching-site-review.zip?v=20261218-roles" download>ZIP</a></li></ul></details>
+      <details><summary>共用範本與 Skills</summary><p><a href="05_共用網站母版/site/index.html#downloads">共用素材表與交付範本</a> · <a href="12_教師素材交付包/README.html">教師補件說明</a> · <a href="04_Skills/安裝與使用.html">Skills 使用方式</a></p><ul class="skill-list"><li><span>釐清決策</span><a href="04_Skills/安裝用ZIP/grill-and-plan-zh-tw.zip?v=20261219-viewer" download>ZIP</a></li><li><span>教材整合</span><a href="04_Skills/安裝用ZIP/teaching-material-intake.zip?v=20261219-viewer" download>ZIP</a></li><li><span>UI 設計</span><a href="04_Skills/安裝用ZIP/teaching-template-ui-designer.zip?v=20261219-viewer" download>ZIP</a></li><li><span>網站製作</span><a href="04_Skills/安裝用ZIP/teaching-site-build.zip?v=20261219-viewer" download>ZIP</a></li><li><span>實測驗收</span><a href="04_Skills/安裝用ZIP/teaching-site-review.zip?v=20261219-viewer" download>ZIP</a></li></ul></details>
       <details><summary>舊版參考</summary><p><a href="07_範例網頁封包/干涉與繞射_原站快照/index.html">十月網站快照</a>只用來觀察整合方式，內容與檔名以本次最新範例為準。</p></details>
     </section>
 
     <section id="forms" data-screen="forms" aria-labelledby="forms-title">
-      <p id="forms-role" class="eyebrow">製作團隊操作</p><h1 id="forms-title">A 摘要核對</h1>
+      <p id="forms-role" class="eyebrow">製作團隊操作</p><h1 id="forms-title">A 摘要查看</h1>
       <div id="a-review">
-        <p class="plan-flow">1 匯入 JSON → 2 核對摘要 → 3 下載 JSON</p><p class="small">這是送審前的團隊核對。正式通過或退修由審核者填寫。</p>
-        <section class="plan-step"><h2>1. 匯入 A 摘要</h2><label class="fill-field"><span>A階段整合摘要.json</span><input id="import-plan-summary" type="file" accept=".json,application/json"></label><p id="plan-import-status" class="action-status" role="status" aria-live="polite"></p><p id="plan-import-meta" class="small"></p><div class="quick-actions"><button id="clear-plan-summary" type="button" class="text-button" hidden>清除本次摘要</button><button id="undo-plan-clear" type="button" class="text-button" hidden>復原上一步</button></div></section>
-        <section id="plan-review-content" class="plan-step" hidden><h2>2. 核對內容</h2><details><summary>grill me 釐清與確認紀錄</summary><pre id="plan-clarification-record"></pre></details><div id="plan-summary-content"></div></section>
-        <section id="plan-review-confirm" class="plan-step" hidden><h2>3. 確認並匯出</h2><div class="plan-review-people"><label class="fill-field"><span>團隊核對人</span><input id="plan-reviewer" type="text" autocomplete="name"></label><label class="fill-field"><span>核對日期</span><input id="plan-review-date" type="date"></label></div><label class="confirmation"><input id="plan-reviewed" type="checkbox"><span>我已核對摘要與來源，缺漏已列明。</span></label><button id="export-plan-confirmed" class="primary" type="button" disabled>核對完成，下載送審 JSON</button><p class="small">下載後交回 Cowork，再到<a href="#submit-A">製作團隊：A 打包送審</a>。</p></section>
+        <p class="plan-flow">上傳 JSON → 查看摘要 → 填打包 Prompt、送審</p><p class="small">這頁只供閱讀。有需審核者評估的問題，填在打包 Prompt 的選填區；正式通過或退修由審核者填寫。</p>
+        <section class="plan-step"><h2>1. 匯入 A 摘要</h2><label class="fill-field"><span>A階段整合摘要.json</span><input id="import-plan-summary" type="file" accept=".json,application/json"></label><p id="plan-import-status" class="action-status" role="status" aria-live="polite"></p><p id="plan-import-meta" class="small"></p><div class="quick-actions"><button id="clear-plan-summary" type="button" class="text-button" hidden>清除本次摘要</button></div></section>
+        <section id="plan-review-content" class="plan-step" hidden><h2>2. 查看內容</h2><details><summary>grill me 釐清與確認紀錄</summary><pre id="plan-clarification-record"></pre></details><div id="plan-summary-content"></div></section>
+        <p><a href="#submit-A">查看完成，前往 A 打包送審 →</a></p>
       </div>
       <div id="package-review" hidden>
         <p>由指定審核者操作；製作團隊交件後等待回覆。</p><p id="package-focus" class="small"></p><p class="plan-flow">1 匯入審核 ZIP → 2 核對成果 ZIP → 3 下載審核回覆</p>
@@ -91,7 +91,7 @@
     <section id="review" data-screen="review" aria-labelledby="review-title">
       <p class="eyebrow">製作團隊操作</p><h1 id="review-title">打包與送審</h1>
       <div class="review-stage-tabs" aria-label="選擇打包段落"><a href="#submit-A" data-package-stage="A">A 規劃送審</a><a href="#submit-B" data-package-stage="B">B UI 送審</a><a href="#submit-C" data-package-stage="C">C 整包交付</a></div>
-      <ol class="simple-steps"><li id="package-prepare">A：先核對摘要，下載 JSON 交回 Cowork。</li><li>複製下方本段指令，交 Cowork 自查並打包；代號與版本自動處理。</li><li id="package-handoff">將成果 ZIP、審核資料 ZIP 與審核入口一起交給審核者。</li></ol>
+      <ol class="simple-steps"><li id="package-prepare">A：先上傳查看摘要。</li><li>複製下方本段指令；需審核者評估的問題可填在 Prompt 選填區，再執行打包。</li><li id="package-handoff">將成果 ZIP、審核資料 ZIP 與審核入口一起交給審核者。</li></ol>
       <p class="review-stop">本次打包：<strong id="review-stage">A 規劃</strong>。交件後等待審核者回覆，製作團隊不填通過或退修。</p>
       <div class="form-toolbar"><button class="primary" type="button" id="copy-package">複製本段打包送審指令</button></div>
       <p id="review-status" class="action-status" role="status" aria-live="polite"></p>

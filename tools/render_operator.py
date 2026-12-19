@@ -18,12 +18,12 @@ stages={
    link('教師需要補交什麼','12_教師素材交付包/README.html','核心文本、答案規準、真實素材與來源。'),
    link('R01–R10 空白審核書','02_審核與清單/教學網站規劃與審核書.html','A 先填規劃；UI 畫面與成品測試留後段。')],
   'deliverables':[
-   delivery('五項整合摘要：團隊核對後送審','work/規劃成果/A階段整合摘要.json、規劃摘要.md'),
+   delivery('五項整合摘要：查看後打包送審','work/規劃成果/A階段整合摘要.json、規劃摘要.md'),
    delivery('來源、缺口、素材與課程結構','work/規劃成果/'),
    delivery('同一份規劃與審核書','review/教學網站規劃與審核書.md'),
    delivery('自查與規劃版本','review/製作者checklist.md、review/submissions/')],
   'state':'waiting_plan_review','stopTitle':'A 完成後：停下，送規劃審核',
-  'stopBody':'釐清未確認就停下；確認後才能整併摘要，再交團隊核對與正式審核。'},
+  'stopBody':'釐清未確認就停下；確認後才能整併摘要，再供團隊查看與正式審核。'},
  'B':{
   'short':'UI','title':'正式公版 UI 預覽','file':'B_一鍵UI製作','boundary':'開始條件｜規劃已核定，且負責人明確啟動 B',
   'description':'把正文、圖片、題目與原互動整合成一個代表性小節，實測後送審。',
