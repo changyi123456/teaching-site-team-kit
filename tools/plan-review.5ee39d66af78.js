@@ -12,7 +12,9 @@ function render(){
  $('#plan-clarification-record').textContent=PlanClarification.lines(data.clarification).join('\n');
  for(const [i,f] of C.fields.entries()){
   const section=document.createElement('section'),h=document.createElement('h3'),p=document.createElement('div');
-  h.textContent=(i+1)+'. '+f.title;p.textContent=data.summary[f.id];p.className='plan-source-text';section.append(h,p);list.append(section);
+  h.textContent=(i+1)+'. '+f.title;p.textContent=data.summary[f.id];p.className='plan-source-text';section.append(h);
+  if(f.id===C.schema.pending_field.id){const hint=document.createElement('p');hint.className='small';hint.textContent=f.help;section.append(hint);}
+  section.append(p);list.append(section);
  }
 }
 $('#import-plan-summary').addEventListener('change',async e=>{
