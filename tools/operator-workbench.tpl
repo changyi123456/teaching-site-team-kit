@@ -24,11 +24,7 @@
       <p class="lead">先下載並解壓縮，讓 Cowork 讀取封裝包與教材。</p>
       <div class="quick-actions"><a class="download-kit" id="kit-download" href="downloads/teaching-site-kit-v__KIT_VERSION__.zip" download>下載工作包 v__KIT_VERSION__</a><a href="#resources">看最新教學範例 ↗</a></div>
       <p class="small">下載包內的 Prompt、Skills 與工具已和本網站同步。第一次使用，先完成<a href="#setup">首次設定</a>；已設定可直接選下方段落。</p>
-      <details class="project-settings"><summary>填入資料夾位置（選填，會帶入指令）</summary><div class="settings-fields">
-        <label>封裝包位置<input id="kit-path" type="text" autocomplete="off" placeholder="解壓縮後的資料夾"></label>
-        <label>教師教材資料位置<input id="materials-path" type="text" autocomplete="off" placeholder="你的教材資料夾，或按下方使用本包範例"></label><button class="secondary" id="use-example" type="button">使用本包最新範例</button>
-        <label>專案位置<input id="project-path" type="text" autocomplete="off" placeholder="A 新建；B、C 沿用同一專案"></label>
-      </div><p class="small">留白可在 Cowork 補填；本頁不讀取資料夾，重新整理後不保留路徑。</p></details>
+
     </section>
 
     <section id="workflow" data-screen="work" aria-labelledby="workflow-title">

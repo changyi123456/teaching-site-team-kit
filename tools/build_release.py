@@ -9,7 +9,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '1.7.9'
+VERSION = '1.7.10'
 PREFIX = '跨科教材網站製作封裝包_v' + VERSION
 HISTORY = '07_範例網頁封包/干涉與繞射_原站快照'
 SKIP = {'.git', '.DS_Store', '__MACOSX', '__pycache__'}

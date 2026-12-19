@@ -4,18 +4,10 @@ const data=JSON.parse(document.getElementById('operator-data').textContent);
 const $=s=>document.querySelector(s), tabs=[...document.querySelectorAll('[data-stage]')];
 let stage=/^#[ABC]$/.test(location.hash)?location.hash.slice(1):'A';
 let actionSerial=0;
-const value=id=>$(id).value.trim();
 const set=(node,text)=>{node.textContent=text;};
-function bindPaths(source){
- const bindings={'封裝包位置：':value('#kit-path'),'教師教材資料位置：':value('#materials-path'),'專案位置：':value('#project-path')};
- return source.split('\n').map(line=>{
-  const key=Object.keys(bindings).find(prefix=>line.startsWith(prefix));
-  return key&&bindings[key]?key+bindings[key]:line;
- }).join('\n');
-}
-function promptText(){return bindPaths(data.stages[stage].prompt);}
-function setupText(){return bindPaths(data.setup);}
-function packageText(){return bindPaths(data.package_prompt).replaceAll('〔段落〕',stage).replaceAll('〔工具階段〕',data.stages[stage].tool_stage).replaceAll('〔審核入口〕',data.stages[stage].review_url);}
+function promptText(){return data.stages[stage].prompt;}
+function setupText(){return data.setup;}
+function packageText(){return data.package_prompt.replaceAll('〔段落〕',stage).replaceAll('〔工具階段〕',data.stages[stage].tool_stage).replaceAll('〔審核入口〕',data.stages[stage].review_url);}
 function withContentRule(text){const rule=data.content_use_rule||'';return !rule||text.includes('不得擅自創作、新增、改寫、換詞或補寫')?text:rule+'\n\n'+text;}
 function renderPackagePreview(){
  const node=$('#package-preview'),text=packageText(),start=text.indexOf('以下空白區由製作者自行填寫'),marker='【製作者填寫區結束】',end=text.indexOf(marker,start);
@@ -83,7 +75,6 @@ function route(){
 
 }
 window.addEventListener('hashchange',route);
-['#kit-path','#materials-path','#project-path'].forEach(id=>$(id).addEventListener('input',()=>{actionSerial++;updateText();}));
 async function clipboardWrite(text){
  let copied=false;
  try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);copied=true;}}catch{/* Try the local-file fallback. */}
@@ -109,7 +100,6 @@ $('#download-prompt').addEventListener('click',()=>{
  const blob=new Blob([promptText()],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=stage+'_'+data.stages[stage].title+'_指令.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);set($('#action-status'),'已準備 '+stage+' 段指令 TXT 下載；請依瀏覽器提示儲存。');
 });
 $('#copy-package').addEventListener('click',()=>copyText(packageText(),$('#package-preview'),$('#package-details'),stage+' 段打包送審完整指令',$('#review-status')));
-$('#use-example').addEventListener('click',()=>{$('#materials-path').value='封裝包內 '+data.example_root;actionSerial++;updateText();});
 $('#copy-setup').addEventListener('click',()=>copyText(setupText(),$('#setup-preview'),$('#setup-details'),'首次設定完整指令',$('#setup-status')));
 $('#download-setup').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([setupText()],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='0_首次設定與Skills就緒.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);set($('#setup-status'),'已準備首次設定 TXT 下載；請貼到 Cowork 執行。');});
 if(location.protocol==='file:'){$('#kit-download').href='https://changyi123456.github.io/teaching-site-team-kit/';$('#kit-download').removeAttribute('download');set($('#kit-download'),'線上版本與下載');}
