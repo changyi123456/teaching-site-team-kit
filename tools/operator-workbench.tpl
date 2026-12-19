@@ -95,7 +95,7 @@
       <p class="review-stop">本次打包：<strong id="review-stage">A 規劃</strong>。交件後等待審核者回覆，製作團隊不填通過或退修。</p>
       <div class="form-toolbar"><button class="primary" type="button" id="copy-package">複製本段打包送審指令</button></div>
       <p id="review-status" class="action-status" role="status" aria-live="polite"></p>
-      <details id="package-details"><summary>查看打包指令</summary><label class="sr-only" for="package-preview">本段打包指令</label><textarea id="package-preview" readonly rows="14"></textarea></details>
+      <details id="package-details"><summary>查看打包指令</summary><pre id="package-preview" class="package-prompt-preview" tabindex="0" aria-label="本段打包指令"></pre></details>
       <p class="small">收到回覆後交回 Cowork 校驗。退修留在原段修改；通過後由負責人另啟動下一段。C 直接交整包，發布另行授權。</p>
       <p><a href="13_送審與分離交付/README.html">完整交付說明</a> · <a href="03_AI指令/11_換對話接續.html">換人接續</a></p>
     </section>

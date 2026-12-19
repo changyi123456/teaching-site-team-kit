@@ -17,7 +17,14 @@ function promptText(){return bindPaths(data.stages[stage].prompt);}
 function setupText(){return bindPaths(data.setup);}
 function packageText(){return bindPaths(data.package_prompt).replaceAll('〔段落〕',stage).replaceAll('〔工具階段〕',data.stages[stage].tool_stage).replaceAll('〔審核入口〕',data.stages[stage].review_url);}
 function withContentRule(text){const rule=data.content_use_rule||'';return !rule||text.includes('不得擅自創作、新增、改寫、換詞或補寫')?text:rule+'\n\n'+text;}
-function updateText(){set($('#action-status'),'');set($('#setup-status'),'');set($('#review-status'),'');$('#setup-preview').value=setupText();$('#package-preview').value=packageText();$('#prompt-preview').value=promptText();}
+function renderPackagePreview(){
+ const node=$('#package-preview'),text=packageText(),start=text.indexOf('以下空白區由製作者自行填寫'),marker='【製作者填寫區結束】',end=text.indexOf(marker,start);
+ node.replaceChildren();
+ if(start<0||end<0){node.textContent=text;return;}
+ const highlighted=document.createElement('span');highlighted.className='producer-fill-region';highlighted.textContent=text.slice(start,end+marker.length);
+ node.append(document.createTextNode(text.slice(0,start)),highlighted,document.createTextNode(text.slice(end+marker.length)));
+}
+function updateText(){set($('#action-status'),'');set($('#setup-status'),'');set($('#review-status'),'');$('#setup-preview').value=setupText();renderPackagePreview();$('#prompt-preview').value=promptText();}
 function render(changeHash=false){
  actionSerial++;
  const s=data.stages[stage];
@@ -95,7 +102,7 @@ async function copyText(text,textarea,details,label,statusNode=$('#action-status
  text=withContentRule(text);const serial=++actionSerial,copied=await clipboardWrite(text);
  if(serial!==actionSerial)return;
  if(copied){set(statusNode,'已複製'+label+'。'+(label.includes('完整指令')?'請貼到 Cowork 執行；本頁尚未啟動工作。':label.includes('摘要要求')?'請貼到 Cowork；先 grill me 逐題釐清與使用者確認，再整併摘要供團隊查看。':'請填寫真實成果後交給審核者。'));}
- else{details.open=true;textarea.focus();textarea.select();set(statusNode,'無法自動複製，已選取'+label+'，請按 Ctrl/Cmd+C 手動複製。');}
+ else{details.open=true;textarea.focus();if(typeof textarea.select==='function')textarea.select();else{const range=document.createRange(),selection=window.getSelection();range.selectNodeContents(textarea);selection.removeAllRanges();selection.addRange(range);}set(statusNode,'無法自動複製，已選取'+label+'，請按 Ctrl/Cmd+C 手動複製。');}
 }
 $('#copy-prompt').addEventListener('click',()=>copyText(promptText(),$('#prompt-preview'),$('#prompt-details'),stage+' 段完整指令'));
 $('#download-prompt').addEventListener('click',()=>{
