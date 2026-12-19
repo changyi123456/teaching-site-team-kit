@@ -13,6 +13,7 @@ STAGES = {'plan': ('A', '規劃成果', 'work/規劃成果'), 'ui': ('B', 'UI預
 COMMON = ['教學網站規劃與審核書.md', '製作者checklist.md', '製作者送審摘要.md']
 UI_REVIEW_NOTE = '送審補充_可選擴充功能.md'
 PRODUCER_REVIEW_NOTE = '送審補充_製作者待評估問題.md'
+PRODUCER_NOTE_CONTRACT = json.loads((TOOLS/'producer-review-note-contract.json').read_text())
 IGNORED = {'.DS_Store', '__MACOSX', '__pycache__', '.git'}
 INTERNAL = {'input', 'private', 'review', 'work', 'node_modules', '.codex', '.claude'}
 PRIVATE_NAMES = set(COMMON + [UI_REVIEW_NOTE, PRODUCER_REVIEW_NOTE, '一致性與功能驗收表.md', '團隊表單備份.json', '專案狀態.json', '審核回覆.json', 'A階段整合摘要.json', '規劃摘要.md'])
@@ -200,7 +201,8 @@ def main():
             if not raw.strip(): raise ValueError('Producer review questions are empty: ' + PRODUCER_REVIEW_NOTE)
             target = '審查文件/' + PRODUCER_REVIEW_NOTE
             review_content[target] = raw
-            documents.append({'title': '製作者提出：需審核者評估的問題', 'path': target,
+            title = PRODUCER_NOTE_CONTRACT['a_stage']['display_title'] if args.stage=='plan' else PRODUCER_NOTE_CONTRACT['display_title']
+            documents.append({'title': title, 'path': target,
                               'text': raw.decode('utf-8'), 'primary': True})
         # Planning text is readable in the review entry; the separate artifact ZIP remains authoritative.
         if args.stage=='plan':

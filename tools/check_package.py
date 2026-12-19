@@ -56,6 +56,7 @@ else:
   prompt=(root/'03_AI指令'/(data['stages'][stage]['file']+'.txt')).read_text()
   if data['stages'][stage]['prompt']!=prompt:errors.append('Stale embedded prompt: '+stage)
  if data.get('package_prompt')!=(root/'03_AI指令/13_打包送審與接收回覆.txt').read_text():errors.append('Stale embedded packing prompt')
+ if data['stages']['A'].get('package_prompt')!=(root/'03_AI指令/A_打包送審.txt').read_text():errors.append('Stale A manual-report packing prompt')
  from package_submission import STAGES, BROWSER_LIMITS
  for key,(letter,_,_) in STAGES.items():
   if data['stages'][letter].get('tool_stage')!=key:errors.append('Packing stage mapping differs: '+letter)
@@ -72,7 +73,7 @@ for skill in (root/'04_Skills').glob('*/SKILL.md'):
  if '不得擅自創作、新增、改寫、換詞或補寫' not in skill.read_text():errors.append('Missing content-use rule in skill: '+skill.parent.name)
 if not (root/'10_新專案工作區/00_內容使用與網站製作限制.txt').is_file():errors.append('Missing content-use rule in project scaffold')
 
-for name in ['A_一鍵規劃','B_一鍵UI製作','C_一鍵完整網站','0_首次設定與Skills就緒','13_打包送審與接收回覆']:
+for name in ['A_一鍵規劃','A_打包送審','B_一鍵UI製作','C_一鍵完整網站','0_首次設定與Skills就緒','13_打包送審與接收回覆']:
  txt=(root/'03_AI指令'/(name+'.txt')).read_text().strip()
  md=(root/'03_AI指令'/(name+'.md')).read_text()
  if txt not in md:errors.append('TXT and Markdown prompt differ: '+name)

@@ -55,6 +55,7 @@ for letter,s in stages.items():
  s['tool_stage']=next(key for key,value in STAGES.items() if value[0]==letter)
  s['review_url']=REVIEW_BASE+('#review-plan' if letter=='A' else '#form-submission-B') if letter!='C' else 'C 直接交付完整網站、素材與驗收紀錄整包，不另填網站審核表'
  s['prompt']=(root/'03_AI指令'/(s['file']+'.txt')).read_text()
+ if letter=='A':s['package_prompt']=(root/'03_AI指令/A_打包送審.txt').read_text()
  s['document']='03_AI指令/'+s['file']+'.html'
  s['deliverables'].append(delivery('配對的成果 ZIP＋審核 ZIP','review/transfers/本段版本/'))
 def encode(value):

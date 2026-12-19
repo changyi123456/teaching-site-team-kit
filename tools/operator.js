@@ -7,10 +7,10 @@ let actionSerial=0;
 const set=(node,text)=>{node.textContent=text;};
 function promptText(){return data.stages[stage].prompt;}
 function setupText(){return data.setup;}
-function packageText(){return data.package_prompt.replaceAll('〔段落〕',stage).replaceAll('〔工具階段〕',data.stages[stage].tool_stage).replaceAll('〔審核入口〕',data.stages[stage].review_url);}
+function packageText(){return (data.stages[stage].package_prompt||data.package_prompt).replaceAll('〔段落〕',stage).replaceAll('〔工具階段〕',data.stages[stage].tool_stage).replaceAll('〔審核入口〕',data.stages[stage].review_url);}
 function withContentRule(text){const rule=data.content_use_rule||'';return !rule||text.includes('不得擅自創作、新增、改寫、換詞或補寫')?text:rule+'\n\n'+text;}
 function renderPackagePreview(){
- const node=$('#package-preview'),text=packageText(),start=text.indexOf('以下空白區由製作者自行填寫'),marker='【製作者填寫區結束】',end=text.indexOf(marker,start);
+ const node=$('#package-preview'),text=packageText(),start=text.indexOf('以下空白區'),marker='【製作者填寫區結束】',end=text.indexOf(marker,start);
  node.replaceChildren();
  if(start<0||end<0){node.textContent=text;return;}
  const highlighted=document.createElement('span');highlighted.className='producer-fill-region';highlighted.textContent=text.slice(start,end+marker.length);
@@ -30,8 +30,9 @@ function render(changeHash=false){
  document.querySelectorAll('[data-package-link]').forEach(a=>{a.href='#submit-'+stage;a.textContent='製作團隊：'+stage+(stage==='C'?' 整包交付 →':' 打包送審 →');});
  document.querySelectorAll('[data-submission-link]').forEach(a=>{a.hidden=stage!=='A';a.href='#form-submission-A';a.textContent='製作團隊：A 摘要查看';});
  const prepare=$('#package-prepare'),handoff=$('#package-handoff');prepare.replaceChildren();handoff.replaceChildren();
- if(stage==='A'){const a=document.createElement('a');a.href='#form-submission-A';set(a,'A 摘要查看');prepare.append('先到',a,'上傳閱讀；有疑問可填在下方打包 Prompt 的選填區。');}
+ if(stage==='A'){const a=document.createElement('a');a.href='#form-submission-A';set(a,'A 摘要查看');prepare.append('先到',a,'閱讀並查核事實；看完待審事項後，可在下方 Prompt 手工回報不同結果、解讀或意見。');}
  else set(prepare,stage==='B'?'由 Cowork 完成代表性 UI、自查文件與實測紀錄；網站不重填製作者表單。':'由 Cowork 完成完整網站、素材與全站實測紀錄。');
+ set($('#package-note-help'),stage==='A'?'複製下方本段指令；查核回報或待審事項意見可填在 Prompt 選填區，再執行打包。':'複製下方本段指令；需審核者評估的問題可填在 Prompt 選填區，再執行打包。');
  if(stage==='C')set(handoff,'將完整網站、必要素材與驗收紀錄整包交給收件者；本網站不另填 C 審核表。');
  else{const b=document.createElement('button');b.type='button';b.className='text-button';b.dataset.shareReviewer=stage;set(b,'複製給審核者的 '+stage+' 審核網址');b.addEventListener('click',copyReviewerLink);handoff.append(stage==='A'?'將「A 規劃成果 ZIP＋A 審核資料 ZIP」交給審核者。':'將「B UI 預覽 ZIP＋B 審核資料 ZIP」交給審核者。',b);}
  const reading=$('#stage-reading');reading.replaceChildren();

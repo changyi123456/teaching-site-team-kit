@@ -105,6 +105,7 @@ class SubmissionWorkflowTests(unittest.TestCase):
      embedded=json.loads(re.search(r'<script id="submission-data" type="application/json">([\s\S]*?)</script>',z.read('開始審查.html').decode())[1])
      note=next(d for d in embedded['documents'] if d['path']==target)
      self.assertEqual(note['text'],text);self.assertTrue(note['primary'])
+     self.assertEqual(note['title'],'製作者查核回報與待審事項意見' if stage=='plan' else '製作者提出：需審核者評估的問題')
      self.assertEqual(manifest['review_status'],'pending')
      if stage=='plan':self.assertEqual(manifest['plan_summary']['team_review']['status'],'pending')
     self.assertEqual(self.browser_contract(review,artifact)['stage'],stage)

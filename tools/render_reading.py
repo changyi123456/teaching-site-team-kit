@@ -34,7 +34,7 @@ def markdown(text,source):
   if s.startswith('```'):
    code=[];i+=1
    while i<len(lines) and not lines[i].startswith('```'):code.append(lines[i]);i+=1
-   raw='\n'.join(code);start=raw.find('以下空白區由製作者自行填寫');marker='【製作者填寫區結束】';end=raw.find(marker,start)
+   raw='\n'.join(code);start=raw.find('以下空白區');marker='【製作者填寫區結束】';end=raw.find(marker,start)
    markup=html.escape(raw)
    if start>=0 and end>=0:markup=html.escape(raw[:start])+'<span class="producer-fill-region">'+html.escape(raw[start:end+len(marker)])+'</span>'+html.escape(raw[end+len(marker):])
    out.append('<button class="copy" type="button">複製這段指令</button><pre><code>'+markup+'</code></pre>');i+=1;continue

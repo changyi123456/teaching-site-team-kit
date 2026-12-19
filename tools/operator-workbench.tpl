@@ -68,7 +68,7 @@
     <section id="forms" data-screen="forms" aria-labelledby="forms-title">
       <p id="forms-role" class="eyebrow">製作團隊操作</p><h1 id="forms-title">A 摘要查看</h1>
       <div id="a-review">
-        <p class="plan-flow">上傳 JSON → 查看摘要 → 填打包 Prompt、送審</p><p class="small">這頁只供閱讀。有需審核者評估的問題，填在打包 Prompt 的選填區；正式通過或退修由審核者填寫。</p>
+        <p class="plan-flow">上傳 JSON → 查看摘要 → 填打包 Prompt、送審</p><p class="small">這頁只供閱讀。完成事實查核並看完待審事項後，可在A打包Prompt手工回報不同結果、解讀或意見；正式通過或退修由審核者填寫。</p>
         <section class="plan-step"><h2>1. 匯入 A 摘要</h2><label class="fill-field"><span>A階段整合摘要.json</span><input id="import-plan-summary" type="file" accept=".json,application/json"></label><p id="plan-import-status" class="action-status" role="status" aria-live="polite"></p><p id="plan-import-meta" class="small"></p><div class="quick-actions"><button id="clear-plan-summary" type="button" class="text-button" hidden>清除本次摘要</button></div></section>
         <section id="plan-review-content" class="plan-step" hidden><h2>2. 查看內容</h2><details><summary>grill me 釐清與確認紀錄</summary><pre id="plan-clarification-record"></pre></details><div id="plan-summary-content"></div></section>
         <p><a href="#submit-A">查看完成，前往 A 打包送審 →</a></p>
@@ -87,7 +87,7 @@
     <section id="review" data-screen="review" aria-labelledby="review-title">
       <p class="eyebrow">製作團隊操作</p><h1 id="review-title">打包與送審</h1>
       <div class="review-stage-tabs" aria-label="選擇打包段落"><a href="#submit-A" data-package-stage="A">A 規劃送審</a><a href="#submit-B" data-package-stage="B">B UI 送審</a><a href="#submit-C" data-package-stage="C">C 整包交付</a></div>
-      <ol class="simple-steps"><li id="package-prepare">A：先上傳查看摘要。</li><li>複製下方本段指令；需審核者評估的問題可填在 Prompt 選填區，再執行打包。</li><li id="package-handoff">將成果 ZIP、審核資料 ZIP 與審核入口一起交給審核者。</li></ol>
+      <ol class="simple-steps"><li id="package-prepare">A：先上傳查看摘要。</li><li id="package-note-help">複製下方本段指令；需審核者評估的問題可填在 Prompt 選填區，再執行打包。</li><li id="package-handoff">將成果 ZIP、審核資料 ZIP 與審核入口一起交給審核者。</li></ol>
       <p class="review-stop">本次打包：<strong id="review-stage">A 規劃</strong>。交件後等待審核者回覆，製作團隊不填通過或退修。</p>
       <div class="form-toolbar"><button class="primary" type="button" id="copy-package">複製本段打包送審指令</button></div>
       <p id="review-status" class="action-status" role="status" aria-live="polite"></p>

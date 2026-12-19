@@ -1,0 +1,51 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A階段打包送審與人工查核回報｜教材網站製作封裝包</title><link rel="icon" href="../tools/team-icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../tools/reading.css"></head><body><nav class="top"><a href="../開始使用.html">教材網站製作封裝包</a><small>Cowork · 跨科共用 · v1.7.12</small></nav><main class="layout"><div class="docmeta">03_AI指令/A_打包送審.md · <a href="A_打包送審.md">原始 Markdown</a></div><article><h1>A階段打包送審與人工查核回報</h1><p>先查核事實並讀完待審事項，再自行填寫查核結果或意見；審核決定由審核者回覆。</p><button class="copy" type="button">複製這段指令</button><pre><code>請打包A段已完成成果。這是製作團隊的交件操作，不代填審核結果、不擴充功能、不發布。
+
+教材呈現與網站製作限制
+更新日期：2026-12-18
+
+後續教材呈現與網站製作，僅得依現有內容整併、編排與呈現；所有用字、用詞、語句與內容，不得擅自創作、新增、改寫、換詞或補寫。
+
+流程名稱、編號、題目、選項、答案、解析、圖說、導覽、按鈕及操作提示均適用。
+整併須保留原文語句、原意及原有條件，不得以片段拼接成新語句。
+缺漏或矛盾先回報內容提供者確認，不得自行推論或補足。
+本限制適用所有表格、教材、素材與網頁，以及人工或AI工具參與的製作流程。
+
+封裝包位置：〔填寫〕
+專案位置：〔填寫〕
+製作者：〔填寫；已有真實姓名或既有專案負責人則沿用〕
+本次段落：A
+工具階段：plan
+收件入口：https://changyi123456.github.io/teaching-site-team-kit/開始使用.html#review-plan
+
+<span class="producer-fill-region">以下空白區供製作者完成事實查核、讀完「需要審核者決定」事項後手工填寫（選填）。可回報查核後的不同結果，或對待審事項的不同解讀／意見；請附項目編號、回查位置與依據。留白略過，AI不代寫。
+【製作者填寫：查核結果與待審事項意見】
+
+
+
+【製作者填寫區結束】</span>
+
+先讀 13_送審與分離交付/README.md、本段狀態及同一份 R01–R10。專案代號、送審版本與輸出位置由工具自動處理，不要求操作者填寫、不在打包時重編 A 摘要。只執行上方本次段落的規則，其餘段落僅供對照。對照固定為 A=plan、B=ui、C=site；段落與實際成果不符就停止回報，不猜另一段。
+
+A 的 JSON 在網站只供上傳查看，不需要確認、下載或交回核對 JSON。正式送審交工具產生的「A 規劃成果 ZIP＋A 審核資料 ZIP」，不是只交摘要 JSON。先執行 tools/plan_summary.py --project 專案位置 --check-only，核對 schema_version=2、grill me 真實紀錄、使用者確認及內部版本，再用 plan_summary.py --project 專案位置 產生同內容規劃摘要.md。team_review 是保留欄位，新版維持 pending 即可。缺真實釐清紀錄、JSON／摘要不符就停止，不補造確認。打包沿用 A JSON 的內部 version，不改原 JSON；A 不另要求通用製作者送審摘要。
+A待補事項應依A產出要求逐項交代回查位置、具體缺失或矛盾與處理方式；缺原文須註明，不代寫、不補猜，不在打包時改成籠統清單。仍沿用pending_decisions文字欄位，不另造JSON格式或要求製作者重填表單。
+B：收 work/UI預覽、work/UI對照與差異.md、work/UI驗證，以及 review 的審核書、製作者 checklist、送審摘要、預覽驗收表。這些製作者文件由 Cowork 依實測產生，不回網站填舊表單。
+C：收 site、work/成品驗證 與 review 的全站驗收及部署交接說明，完整網頁、素材、實測紀錄整包交付；本網站不另填 C 審核表。
+
+製作者填寫區有內容時，逐字保存為 review/送審補充_製作者待評估問題.md，使用新版 package_submission.py 時另加 --producer-questions-file review/送審補充_製作者待評估問題.md。區塊留白就不加此參數，即使專案留有舊問題檔也不沿用；不要求製作者另填網頁表單或另交問題。這些文字只供審核評估，不寫進教材或學生網頁，不視為審核結論。C 如有填寫則隨整包交付供收件者查看，不新增網站 C 審核步驟。舊工具不支援此參數時，改用本次新版工具，不手組 ZIP 或宣稱已收錄。
+
+先實際讀取 tools/package_submission.py 及 --help，再使用工具。新版支援自動識別時，執行 tools/package_submission.py --project 專案位置 --stage plan --submitter 製作者。早期下載包若仍必填 --project-id、--version、--output，則由 Cowork 自動沿用既有送審專案代號；新案以專案名稱產生可用檔名代號。A 的版本逐字讀 A 摘要 JSON；B／C 掃描本段交付清單後遞增 ui-001／site-001。輸出到尚不存在的 review/transfers/本段內部版本，將自動取得的值傳給舊工具參數；不能要求操作者補填代號或版本。格式仍完全沿用原工具，不改 JSON 鍵名、manifest 或壓縮方式。若直接讀本 TXT，先以本次段落替換工具階段：A=plan、B=ui、C=site。不要加要求使用者提供代號或版本的欄位。A 版本只讀取本次 A 摘要；B／C 由工具依該段既有交付自動遞增，既有送審包不得覆寫。
+只採工具產生的成果 ZIP＋審核資料 ZIP，不讓 AI 手組 manifest、改鍵名或重壓縮成果 ZIP。A／B 每包不超過160 MiB、5000檔、單檔64 MiB、解壓總量256 MiB，壓縮僅用 ZIP stored／deflate；依網站共用規格檢查，超出就列明原因，不宣稱可匯入。只有 site 可公開，原件與 review/private/work 不混入公開網站。
+
+A／B 兩次格式核對都要做（C 只核對整包完整性及真實驗收原文，不要求網站回覆 JSON）：
+1. 製作者打包後，使用 tools/verify_submission.py --review 審核資料ZIP --artifact 成果ZIP 核對固定格式、檔案清單與指紋；按交付清單的段落與收件入口實測網站匯入。A 到 #review-plan，B 到 #form-submission-B，依序選審核 ZIP、配對成果 ZIP。不能把成果 ZIP 或摘要 JSON 選進審核 ZIP 欄，也不能用其他段的包。無法操作瀏覽器就明記「網站匯入未測」，不把 CLI 校驗當成網站實測。
+2. 審核者下載回覆後，製作團隊以同一工具加 --reply 真實回覆JSON 核對送審編號、階段、版本、成果及文件指紋。審核者回覆傳回製作團隊，由團隊交回 Cowork；不自動核定，也不把技術測試當指定人審核。
+
+新版交付清單會自動列 A／B 的正確審核網址；早期工具則由 Cowork 在交件說明附上本指令的收件入口，不改原 manifest。A／B 審核者在本網站匯入兩個 ZIP、查看內容與證據，再填通過／退修並下載審核回覆 JSON；包內「開始審查.html」只作離線備援，不是另一個必經流程。C 直接交完整網站與驗收資料，不另要求網站回覆 JSON。
+完成回報時明列「供製作團隊查看的 JSON」與「給審核者的兩個 ZIP」，交件檔名以工具輸出為準。附一段可轉傳給審核者的訊息，含本段審核網址，明寫由審核者開啟，製作者不進去填通過或退修。回報檔案位置、校驗結果、網站匯入已測／未測及限制，停在本段；製作團隊交件後等待審核者。退修留原段修改並重新交件；A 內容若變更，由 Cowork 自動建立新的摘要內部版本並重新取得受影響事項的釐清確認，不能改動已提交的舊包。通過後仍由負責人另啟動下一段，發布另行授權。
+B 送審備註必須在審核包內可讀：有公版之外且原件已提供的可選擴充時，整理為 review/送審補充_可選擴充功能.md，列來源、接入方式、已做／未做與限制，並在製作者送審摘要註明。新版 package_submission.py 會將它收入審核資料 ZIP 的「審查文件」，固定指紋並登錄為可讀文件。製作者須匯入本次審核 ZIP 與配對成果 ZIP，確認現有「查看成果與證據」內的「公版之外的可選擴充（送審備註）」可直接讀到全文；不得只另附在 ZIP 外或放進學生頁。無適用項目可省略，不補造內容、不將選配變必做；原教案與核定規劃的必要要求仍照常核對。
+
+製作者填寫區有內容時，必須再核對 ZIP 內「審查文件/送審補充_製作者待評估問題.md」與填寫原文逐字一致、列入審查文件清單及完整性指紋；實測本次網站審核入口的「查看成果與證據」能直接讀到「製作者查核回報與待審事項意見」全文。不得只放在 ZIP 外、被摘要取代或自動加上評估結論。
+
+【A 人工查核回報規則】
+A人工註記是製作者完成事實查核，並讀完「需要審核者決定」事項後的手工回報區。可回報與摘要不同的查核結果，或對待審事項的不同解讀、補充意見；填寫時附對應項目編號、回查位置與依據。只逐字收入製作者本人填寫的原文，AI不代寫查核結果或意見，不自動覆寫A摘要，也不把回報當成審核結論。留白就略過、不帶入舊註記；仍隨本次審核資料ZIP供審核者閱讀。
+【A 人工查核回報規則結束】</code></pre></article></main><script>document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const t=b.nextElementSibling.innerText;try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t)}else{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();if(!document.execCommand('copy'))throw Error();a.remove()}b.textContent='已複製'}catch{b.textContent='請選取下方文字手動複製'}}));</script></body></html>
