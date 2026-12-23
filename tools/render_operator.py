@@ -25,7 +25,7 @@ stages={
   'state':'waiting_plan_review','stopTitle':'A 完成後：停下，送規劃審核',
   'stopBody':'釐清未確認就停下；確認後才能整併摘要，再供團隊查看與正式審核。'},
  'B':{
-  'short':'UI','title':'正式公版 UI 預覽','file':'B_一鍵UI製作','boundary':'開始條件｜規劃已核定，且負責人明確啟動 B',
+  'short':'UI','title':'正式公版 UI 預覽','file':'B_一鍵UI製作','boundary':'開始條件｜A 通過回覆 JSON 與原兩個 ZIP 核對一致，且負責人明確啟動 B',
   'description':'把正文、圖片、題目與原互動整合成一個代表性小節，實測後送審。',
   'reading':[
    link('操作正式 UI 公版','05_共用網站母版/site/preview.html','課程分組導覽＋中央整合教材＋單一助教；原互動融入共用介面。'),
