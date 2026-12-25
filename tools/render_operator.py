@@ -38,7 +38,7 @@ stages={
   'state':'waiting_ui_review','stopTitle':'B 完成後：停下，送 UI 審核',
   'stopBody':'交預覽與實測紀錄；有可選擴充備註須隨審核 ZIP 直接可讀。核定後，再啟動 C。'},
  'C':{
-  'short':'完整網站','title':'完整網站製作與驗收','file':'C_一鍵完整網站','boundary':'開始條件｜A、B 通過回覆 JSON 各與原兩個 ZIP 核對一致，且負責人明確啟動 C',
+  'short':'完整網站','title':'完整網站製作與驗收','file':'C_一鍵完整網站','boundary':'開始條件｜B 通過回覆 JSON 與 B 原兩個 ZIP 核對一致，且負責人明確啟動 C',
   'description':'依核定 UI 完成所有章節與功能，實測後交付網站。',
   'reading':[
    link('一致性與功能驗收表','02_審核與清單/一致性與功能驗收表.html','製作者記真實結果，未測如實標明。'),
