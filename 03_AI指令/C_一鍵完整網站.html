@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>C｜一鍵完整網站｜教材網站製作封裝包</title><link rel="icon" href="../tools/team-icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../tools/reading.css"></head><body><nav class="top"><a href="../開始使用.html">教材網站製作封裝包</a><small>Cowork · 跨科共用 · v1.7.12</small></nav><main class="layout"><div class="docmeta">03_AI指令/C_一鍵完整網站.md · <a href="C_一鍵完整網站.md">原始 Markdown</a></div><article><h1>C｜一鍵完整網站</h1><p>填入位置後複製下段。本指令只執行本段；每段完成皆停下，等待審核及下一段明確啟動。</p><button class="copy" type="button">複製這段指令</button><pre><code>請執行 C 段：完整教材網站製作與驗收。
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>C｜一鍵完整網站｜教材網站製作封裝包</title><link rel="icon" href="../tools/team-icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../tools/reading.css"></head><body><nav class="top"><a href="../開始使用.html">教材網站製作封裝包</a><small>Cowork · 跨科共用 · v1.7.12</small></nav><main class="layout"><div class="docmeta">03_AI指令/C_一鍵完整網站.md · <a href="C_一鍵完整網站.md">原始 Markdown</a></div><article><h1>C｜一鍵完整網站</h1><p>提供 A、B 審核回覆 JSON 與各自原兩個 ZIP 的位置後複製下段；兩段都須核對已通過、版本與內容一致，並讀取審核意見後才能製作完整網站。每段完成皆停下，等待下一段明確啟動。</p><button class="copy" type="button">複製這段指令</button><pre><code>請執行 C 段：完整教材網站製作與驗收。
 
 教材呈現與網站製作限制
 更新日期：2026-12-18
@@ -13,15 +13,29 @@
 
 封裝包位置：〔填寫〕
 專案位置：〔填寫 A、B 段同一專案〕
-UI 審核回覆：〔填寫檔案位置，或提供審核者對指定版本的原文〕
+A 審核回覆 JSON：〔填寫審核者回傳的原始 JSON 檔案位置，必須提供〕
+A 審核資料 ZIP：〔原本送審的審核資料 ZIP 位置，可由同專案交付清單定位〕
+A 規劃成果 ZIP：〔與上述審核資料配對的原本規劃成果 ZIP 位置，可由同專案交付清單定位〕
+B 審核回覆 JSON：〔填寫 UI 審核者回傳的原始 JSON 檔案位置，必須提供〕
+B 審核資料 ZIP：〔原本送審的 B 審核資料 ZIP 位置，可由同專案交付清單定位〕
+B UI 預覽 ZIP：〔與上述 B 審核資料配對的原本 UI 預覽 ZIP 位置，可由同專案交付清單定位〕
 
 先讀封裝包「團隊操作者手冊.md」、「一鍵啟動指令.md」、01_講解與流程/11_一鍵工作流程與共同開發.md，以及專案規則、work/專案狀態.json、專案狀態.md、變更紀錄及實際審核回覆。沿用已確認決定；狀態檔不是通過證據，不得代替審核者核定。
 本段必要 skill 文件：04_Skills/teaching-site-build/SKILL.md、04_Skills/teaching-template-ui-designer/SKILL.md、04_Skills/teaching-site-review/SKILL.md。先從本封裝包實際讀取，並解析同目錄下的 references；已安裝也核對來源版本。未安裝時直接依文件工作，標為文件模式，不呼叫不存在的 skill 工具、不宣稱已安裝。無法讀到必要文件時先處理該缺口。
-使用者採用跨科、Cowork，UI 契約 three-zone-20261218 只固定「左側導覽＋中央翻頁教材＋右側助教」及左右自適應分頁。official-template-20261007 為程式來源版本；原始快照不修改。參考站的課程分組導覽、中央整合教材及單一右側助教為製作方向；配色與工具列可調整，不能只套三個空框。讀不到必要檔案先指出缺口；無瀏覽器就標未測，不偽造測試與截圖。能力不足時繼續能獨立完成的工作。
+使用者採用跨科、Cowork，UI 契約 three-zone-20261218 只固定「左側導覽＋中央翻頁教材＋右側助教」及左右自適應分頁。official-template-20261007 為程式來源版本；原始快照不修改。參考站的課程分組導覽、中央整合教材及單一右側助教為製作方向；配色與工具列可調整，不能只套三個空框。讀不到必要檔案先指出缺口；無瀏覽器就標未測，不偽造測試與截圖。能力不足時只處理資料讀取與缺口回報，不得略過下方 C 啟動核對先製作完整網站。
 最新教學範例以 06_原始公版與範本/範例索引.json、流水線文件對照.csv 及 最新範例說明.md 為準。原件在 06_原始公版與範本/光的干涉與繞射：01–08、09多模態輔助教材/素材/09A_多模態輔助教材素材清單.docx、09多模態輔助教材/腳本圖片/09B_多模態輔助教材需求腳本.docx、AI_Ready_Data_資料表.docx。04 的實際檔名是 04_延伸學習資源（新）.docx。AI Ready 是欄位草案，L 編號與原檔名保留，工程 ID 另建對照；缺少的圖像腳本不以舊版補成已交。十月舊站只參考整合方法。若本案使用其他教材，以本案實際來源為準。
 本次只執行指定一段，修訂時仍留在本段。結束後交付檔案與待審問題，更新狀態並停止；收到通過也不自動啟動下一段，除非使用者明確下達下一段指令。換人接手沿同份 R01–R10，不重問既有決策。
 
-開始前核對 A 段規劃與 B 段 UI 均有真實通過回覆、指定版本及相符附件指紋。缺任何一項就留在相應審核點，列缺件；不能把 C 段指令本身當作核定。已提供可核對的回覆則記錄，不重問。
+【C 啟動前必做核對｜A、B 全部符合才可製作完整網站】
+1. 必須實際讀取 A 審核回覆 JSON 與 A 原本兩個 ZIP，並讀取 B 審核回覆 JSON 與 B 原本兩個 ZIP。即使前段狀態已記通過，仍須讀取原始檔案核對。回覆必須是指定審核者回傳的原始 JSON，不接受口頭通過、貼上的審核原文、狀態檔或 A 摘要 JSON 替代；不得自行補造、修改回覆或重壓縮原兩包來湊配對。檔案位置可從同專案既有交付清單取得，不另要求製作者填代號或版本。
+2. 先讀工具及 --help，然後必須實際分別執行以下兩次校驗；將各位置替換為本次真實檔案路徑，不能只閱讀指令就宣稱已核對：
+python3 &quot;〔封裝包位置〕/tools/verify_submission.py&quot; --review &quot;〔A 審核資料 ZIP〕&quot; --artifact &quot;〔A 規劃成果 ZIP〕&quot; --reply &quot;〔A 審核回覆 JSON〕&quot; --require-approved
+python3 &quot;〔封裝包位置〕/tools/verify_submission.py&quot; --review &quot;〔B 審核資料 ZIP〕&quot; --artifact &quot;〔B UI 預覽 ZIP〕&quot; --reply &quot;〔B 審核回覆 JSON〕&quot; --require-approved
+3. 兩次指令都必須成功結束且回報 valid=true、reply_decision=approved；A 的 stage 必須為 plan，B 的 stage 必須為 ui。各自核對回覆與原兩包的 submission_id、stage、version、artifact_sha256、review_snapshot_sha256 一致；A、B 的版本分別核對，不要求兩段版本字串相同。確認兩段都屬目前同一專案，B 製作紀錄所沿用的 A 版本與本次 A 核定版本一致，且目前 work/規劃成果、work/UI預覽 分別與各自核定成果 ZIP 的內容、版本一致。段落錯誤、待審、退修、版本或指紋不符、檔案缺少或已變更、無法執行校驗，都不得開始 C。
+4. 完整讀取 A、B 兩份回覆中的 reviewer、reviewed_at、scope、comments 與 next_action。將審核者的核定範圍、限制、修改意見與待補事項帶入 C 製作依據，保留原文；不能只看到 approved 就忽略審核內容，也不能自行擴大核定範圍或改寫教材。兩段意見若互相矛盾、無法判讀或需要改動已核定規劃／UI，先回報並等待釐清。next_action 不會自動啟動 C，仍須負責人明確下達本段指令。
+5. A 未通過或不符就停在 waiting_plan_review；A 已核對成功但 B 未通過或不符，就停在 waiting_ui_review。列明缺件或實際校驗錯誤，不得複製 UI 預覽至 site、建立或修改成品，也不得先擴展部分小節。A、B 全部符合後，才依既有 reviews.plan／reviews.ui 欄位保存回覆原文、版本與實際核對結果，再開始本段；已提供且核對成功的通過證據不重複詢問。
+【C 啟動前必做核對結束】
+
 使用 teaching-site-build、teaching-template-ui-designer 與 teaching-site-review。以核定的 work/UI預覽 為起點建立 site；已有成品則先核對版本再接續。逐字採用原件中已提供的章節、素材、活動、評量與介面文字，依既有需求實作功能，共用 UI 與分頁程式；缺文、缺題、缺答案或缺提示均列待補，不自行補齊。規劃規則改動回 A，主要版面或操作改動回 B，不自行擴張。
 移除不需公開的範本指南與演示佔位，site/index.html 直接進入教材；教師內部答案、input/private/work/review 不放入 site。AI、錄音、保存匯出等僅按原有核定需求實作；AI 顯示內容只能引用既有原文，不產生新題、答案、解析或補充教材。缺件與未實作不得說成完成。
 依一致性驗收表實測全部小節、長文、真素材、導覽、翻頁、跨裝置及核定互動的正常／錯誤／重設／完成情境。修正後重測受影響項目，記真實證據與未測限制。用來源→目標→教材→活動→評量核對學科內容。
